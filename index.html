@@ -67,6 +67,12 @@ a{color:var(--main)}
 .btn2{display:inline-flex;align-items:center;font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--river);background:var(--river);color:#fff;cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
 .btn2.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
 .btn2:disabled{opacity:.6}
+#propuesta{background:#ffd34d;color:#0b3a4f;padding:10px max(5vw,16px)}
+#propuesta .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}#propuesta span{flex:1 1 16em}
+#propuesta .btn2.ghost{color:#0b3a4f;border-color:#0b3a4f}
+#permdlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;z-index:10;padding:max(16px,env(safe-area-inset-top)) 16px 16px;overflow:auto}
+#permdlg[hidden]{display:none!important}
+#permdlg .dlg{background:var(--bg);color:var(--ink);border-radius:12px;padding:20px;max-width:520px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px;padding-bottom:max(clamp(20px,3vw,40px),env(safe-area-inset-bottom))}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){header .wrap{grid-template-columns:minmax(0,1fr)}.seg button,.btn{padding:0 10px}}
@@ -101,6 +107,22 @@ html.pdf #offline{display:none}
   </div>
 </div></header>
 <p id="offline" role="status" hidden></p>
+<div id="propuesta" hidden><div class="wrap"><span>🔔 <b>Activá los avisos de crecida</b>: la app te avisa en el celular si hay riesgo en CJNE.</span> <button class="btn2" id="propon">Activar</button> <button class="btn2 ghost" id="propno" aria-label="Ahora no">Ahora no</button></div></div>
+<div id="permdlg" hidden role="dialog" aria-modal="true" aria-labelledby="permt"><div class="dlg">
+  <h2 id="permt">Permitir notificaciones</h2>
+  <div id="perm1">
+    <p>Para avisarte de una crecida, la app necesita permiso para mandarte notificaciones.</p>
+    <p><b>Cuando toques “Continuar”, Chrome te va a preguntar con un aviso chico <u>abajo de la pantalla</u>. Tocá “Permitir”.</b> El aviso desaparece solo en unos segundos, así que estate atento.</p>
+    <p><button class="btn2" id="permgo">Continuar</button> <button class="btn2 ghost" id="permcancel">Ahora no</button></p>
+  </div>
+  <div id="perm2" hidden>
+    <p id="perm2t"><b>Chrome no recibió respuesta.</b> Seguramente el aviso apareció abajo y se fue antes de que lo vieras.</p>
+    <p><button class="btn2" id="permretry">Probar de nuevo</button></p>
+    <p>Si tampoco lo ves: <a class="btn2 ghost" id="permchrome" href="#">Abrir en Chrome para permitir</a></p>
+    <details><summary>O permitilas a mano</summary><p class="mute">Abrí Chrome → ⋮ → Configuración → Configuración de sitios → Notificaciones → maberben-design.github.io → Permitir. Si no figura, entrá a la app desde Chrome, tocá el candado al lado de la dirección → Permisos → Notificaciones → Permitir. Después volvé a la app y tocá “Activar”.</p></details>
+    <p><button class="btn2 ghost" id="permclose">Cerrar</button></p>
+  </div>
+</div></div>
 
 <section id="status" class="band"><div class="wrap">
   <p id="headline">Cargando datos del INA…</p>
@@ -212,7 +234,7 @@ html.pdf #offline{display:none}
 const API='https://alerta.ina.gob.ar/a5';
 const OFF=0.40, FA=1.17, FB=0.68, THR=3.00, RED=3.50, LAG=60*60e3, TZ='America/Argentina/Buenos_Aires', H=3600e3;
 const CACHE_KEY='pdlp-cache-v1';
-const APP_VERSION='9 (25/12)';
+const APP_VERSION='10 (25/12)';
 const $=id=>document.getElementById(id);
 let view='pal', D=null;
 try{view=localStorage.getItem('pdlp-view')||'pal'}catch(e){}
@@ -657,22 +679,38 @@ async function swListo(){
   try{return await conTope(navigator.serviceWorker.ready,8000,'preparar la app')}
   catch(e){const r=await conTope(navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}),8000,'registrar la app');return await conTope(navigator.serviceWorker.ready,8000,'preparar la app (2º intento)').catch(()=>r)}
 }
+// Pedido de permiso con explicación previa: Chrome para Android lo pregunta con un aviso chico abajo que se va solo.
+const dlg=x=>{$('permdlg').hidden=!x;if(x){$('perm1').hidden=x!==1;$('perm2').hidden=x!==2}};
+async function pedirPermiso(){
+  // Se llama directo desde el toque del botón (Chrome exige un toque para mostrar el pedido).
+  let perm=Notification.permission;
+  if(perm==='default'){try{perm=await conTope(Promise.resolve(Notification.requestPermission()),45000,'permiso')}catch(e){perm=Notification.permission}}
+  return perm;
+}
+async function permGo(){
+  $('permgo').disabled=$('permretry').disabled=true;$('perm2t').innerHTML='Esperando la respuesta de Chrome… mirá <b>abajo de la pantalla</b> y tocá “Permitir”.';
+  if(!$('perm1').hidden)$('perm1').querySelector('p b').textContent='Esperando… mirá abajo de la pantalla y tocá “Permitir”.';
+  const perm=await pedirPermiso();
+  $('permgo').disabled=$('permretry').disabled=false;
+  if(perm==='granted'){dlg(0);await activar();return}
+  dlg(2);
+  $('perm2t').innerHTML=perm==='denied'?'<b>Las notificaciones quedaron bloqueadas para esta app.</b> Hay que permitirlas a mano (abajo) o desde Chrome.':'<b>Chrome no recibió respuesta.</b> Seguramente el aviso apareció abajo y se fue antes de que lo vieras.';
+  $('permretry').hidden=perm==='denied';
+}
 async function bgOn(){
+  if(Notification.permission==='granted')return activar();
+  // Primero se explica qué va a pasar; el pedido real sale del botón “Continuar”.
+  if(Notification.permission==='denied'){dlg(2);$('perm2t').innerHTML='<b>Las notificaciones están bloqueadas para esta app.</b> Hay que permitirlas a mano (abajo) o desde Chrome.';$('permretry').hidden=true;return}
+  const b1=$('perm1').querySelector('p b');b1.innerHTML='Cuando toques “Continuar”, Chrome te va a preguntar con un aviso chico <u>abajo de la pantalla</u>. Tocá “Permitir”.';
+  $('permretry').hidden=false;dlg(1);
+}
+async function activar(){
   const horas=+$('bgh').value,notas=[];let paso='';$('bgon').disabled=true;
   const msg=t=>{$('bgmsg').textContent=t};
   try{
-    paso='permiso de notificaciones';msg('Activando… (1/4: '+paso+')');
-    let perm=Notification.permission;
-    const AYUDA='Chrome no mostró el cartel para permitir notificaciones (a veces lo esconde). Permitilas así: abrí Chrome → ⋮ → Configuración → Configuración de sitios → Notificaciones → maberben-design.github.io → Permitir. Después cerrá y volvé a abrir la app y tocá de nuevo “Activar monitoreo”.';
-    if(perm==='denied'){notas.push('Las notificaciones están bloqueadas para esta app. '+AYUDA);return}
-    if(perm!=='granted'){
-      try{perm=await conTope(Promise.resolve(Notification.requestPermission()),12000,paso)}
-      catch(e){perm=Notification.permission;if(perm!=='granted'){notas.push(AYUDA);return}}
-    }
-    if(perm!=='granted'){notas.push('Sin permiso para notificaciones: no se activó el monitoreo. '+AYUDA);return}
-    paso='preparar la app';msg('Activando… (2/4: '+paso+')');
+    paso='preparar la app';msg('Activando… (1/3: '+paso+')');
     const reg=await swListo();
-    paso='revisión con la app cerrada';msg('Activando… (3/4: '+paso+')');
+    paso='revisión con la app cerrada';msg('Activando… (2/3: '+paso+')');
     let modo='abierta',motivo='';
     try{
       if('periodicSync' in reg){
@@ -681,7 +719,7 @@ async function bgOn(){
         else motivo='Chrome no dio permiso para revisar en segundo plano ('+st+')';
       }else motivo='este navegador no permite revisar en segundo plano';
     }catch(e){motivo='Chrome no lo permitió: '+(e.message||e.name||e)}
-    paso='guardar';msg('Activando… (4/4: '+paso+')');
+    paso='guardar';msg('Activando… (3/3: '+paso+')');
     const E=await conTope(robot(),10000,'leer los datos del monitor').catch(()=>null);
     const P=await conTope(prefs(),5000,paso);
     // Se toma el aviso vigente como ya visto: solo se notifican los avisos nuevos.
@@ -689,13 +727,28 @@ async function bgOn(){
     try{await conTope(reg.showNotification('Monitor de mareas - CJNE',{body:'Monitoreo activado: te aviso acá si hay riesgo de crecida en CJNE.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'mareas-test'}),5000,'notificación de prueba')}
     catch(e){notas.push('No se pudo mostrar la notificación de prueba ('+(e.message||e)+').')}
   }catch(e){notas.push('No se pudo activar el monitoreo: '+(e.message||e)+' (paso: '+paso+').')}
-  finally{$('bgon').disabled=false;bgUI(notas.join(' '))}
+  finally{$('bgon').disabled=false;await bgUI(notas.join(' '));propuestaUI()}
 }
+// Cartel de arriba: la app propone activar los avisos mientras el monitoreo esté apagado.
+async function propuestaUI(){
+  let on=false;try{on=!!(await prefs()).on}catch(e){}
+  let no=0;try{no=+localStorage.getItem('pdlp-propno')||0}catch(e){}
+  const ok='serviceWorker' in navigator&&'Notification' in window;
+  $('propuesta').hidden=!ok||on||Date.now()-no<3*24*3600e3;
+}
+$('propon').onclick=()=>{$('bgh').value=$('bgh').value||'3';bgOn()};
+$('propno').onclick=()=>{try{localStorage.setItem('pdlp-propno',Date.now())}catch(e){}$('propuesta').hidden=true};
+$('permgo').onclick=permGo;$('permretry').onclick=permGo;
+$('permcancel').onclick=$('permclose').onclick=()=>dlg(0);
+// Abre la app en una pestaña común de Chrome, donde el pedido de permiso se ve en la barra de direcciones.
+$('permchrome').href='intent://'+location.host+location.pathname+'?permitir=1#Intent;scheme=https;package=com.android.chrome;end';
+if(/[?&]permitir=1/.test(location.search))setTimeout(()=>{if(Notification.permission!=='granted')bgOn()},1500);
+propuestaUI();
 async function bgOff(){
   let extra='';
   try{const P=await prefs();await prefs({...P,on:false})}catch(e){extra='No se pudo desactivar ('+(e.message||e)+').'}
   try{const reg=await navigator.serviceWorker.ready;if('periodicSync' in reg)await reg.periodicSync.unregister('mareas')}catch(e){}
-  bgUI(extra);
+  bgUI(extra);propuestaUI();
 }
 // Con la app abierta también se revisa: si el robot emitió un aviso nuevo, se notifica igual que en segundo plano.
 async function bgCheck(){
