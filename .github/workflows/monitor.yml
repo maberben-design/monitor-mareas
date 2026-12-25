@@ -1,0 +1,36 @@
+name: Monitor de mareas - CJNE
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # cada 30 minutos (GitHub puede demorarlo unos minutos)
+  workflow_dispatch: {}       # botón "Run workflow" para correrlo a mano
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar INA, SHN, SMN y viento
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT: ${{ vars.TELEGRAM_CHAT }}
+          TELEGRAM_LINK: ${{ vars.TELEGRAM_LINK }}
+          APP_URL: https://maberben-design.github.io/monitor-mareas/
+        run: python3 monitor/monitor.py
+      - name: Guardar los datos para la app
+        run: |
+          git config user.name "monitor-mareas"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -q -m "Datos $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1

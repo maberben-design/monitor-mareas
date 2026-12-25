@@ -95,6 +95,7 @@ html.pdf #offline{display:none}
     <button class="btn" id="refresh">Actualizar</button>
     <button class="btn" id="pdf">PDF</button>
     <button class="btn primary" id="install" hidden>Instalar app</button>
+    <a class="btn" id="subscribe" hidden target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Recibir avisos</a>
   </div>
 </div></header>
 <p id="offline" role="status" hidden></p>
@@ -327,17 +328,36 @@ function readCache(){try{return JSON.parse(localStorage.getItem(CACHE_KEY)||'nul
 function showOffline(t){const el=$('offline');el.hidden=!t;el.textContent=t||''}
 
 let loading=false;
+// Datos del robot: GitHub los revisa cada 30 minutos (INA, SHN, SMN, viento) y los deja en data/estado.json.
+// Así los avisos oficiales se ven aunque el teléfono no pueda leer esas páginas.
+async function robot(){
+  try{const r=await fetch('data/estado.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return null;const j=await r.json();return j&&j.leido?j:null}catch(e){return null}
+}
+const robotFc=E=>({forecast_date:E.corrida,series:['main','p05','p95'].map(q=>({qualifier:q,pronosticos:(E.serie[q]||[]).map((v,i)=>v==null?null:[new Date(Date.parse(E.serie.t0)+i*H).toISOString(),0,v]).filter(Boolean)}))});
+const robotOb=E=>(E.medido||[]).map(([t,v])=>({timestart:t,valor:v}));
+const robotSh=E=>E.shn&&E.shn.estado!=='nd'?{...E.shn,src:(E.shn.src||'SHN')+', revisado por el monitor a las '+hm(new Date(E.revisado||E.leido))}:null;
+const robotAl=E=>E.smn&&Array.isArray(E.smn.items)?E.smn.items.map(a=>({...a,on:new Date(a.on),ex:new Date(a.ex)})):null;
+
 async function load(){
   if(loading)return;loading=true;
   try{
   const now=new Date();
+  const E=await robot();
+  const fresco=E&&now-Date.parse(E.revisado||E.leido)<3*H;
+  if(E&&E.suscribir){const b=$('subscribe');b.href=E.suscribir;b.hidden=false}
   const ts=new Date(now-24*H).toISOString().slice(0,19)+'Z', te=now.toISOString().slice(0,19)+'Z';
   const [fc,ob,wf,wn,al,sh]=await Promise.allSettled([
     getJSON(API+'/sim/calibrados/432/corridas/last?series_id=26202&includeProno=true&group_by_qualifier=true&timestart='+new Date(Math.floor(+now/H)*H-3*H).toISOString().slice(0,19)+'Z&timeend='+new Date(Math.floor(+now/H)*H+73*H).toISOString().slice(0,19)+'Z'),
     getJSON(API+'/getObservaciones?tipo=puntual&series_id=52&timestart='+ts+'&timeend='+te),
-    windForecast(),windNow(),smnAlerts(),shnAlerts()
+    windForecast(),windNow(),
+    // Si el robot revisó hace poco, sus avisos oficiales mandan; si no, se intenta leerlos desde el teléfono.
+    fresco&&E.smn&&E.smn.estado!=='nd'?Promise.resolve({items:robotAl(E)}):smnAlerts(),
+    fresco&&E.shn&&E.shn.estado!=='nd'?Promise.resolve(robotSh(E)):shnAlerts()
   ]);
   let fcv=fc.status==='fulfilled'?fc.value:null, obv=ob.status==='fulfilled'?ob.value:null, cached=null;
+  // Si el robot tiene una corrida más nueva o lecturas más recientes, se usan las del robot.
+  if(E&&E.serie&&(!fcv||Date.parse(E.corrida)>Date.parse(fcv.forecast_date)))fcv=robotFc(E);
+  if(E&&E.medido&&E.medido.length){const lr=Date.parse(E.medido[E.medido.length-1][0]),lt=obv&&obv.length?Math.max(...obv.map(o=>Date.parse(o.timestart))):0;if(lr>lt)obv=robotOb(E)}
   if(fcv){saveCache({t:now.toISOString(),fc:fcv,ob:obv||[],wind:wf.status==='fulfilled'?wf.value:null});showOffline('')}
   else{
     cached=readCache();
@@ -354,7 +374,8 @@ async function load(){
   const wnow=wn.status==='fulfilled'?wn.value:(wfv?wfv.c:null);
   D={sh:sh.status==='fulfilled'?sh.value:null,al:al.status==='fulfilled'?al.value.items:null,now,run:new Date(fcv.forecast_date),S,obs,wind,wnow,wsrc:wfv?wfv.src:'sin datos'};
   render();
-  $('updated').textContent='Última actualización: '+day(now)+' '+hm(now)+'. Se actualiza sola cada 10 minutos mientras la app está abierta, y cada vez que la volvés a abrir.';
+  const rv=E?' El monitor en la nube revisó por última vez el '+day(new Date(E.revisado||E.leido))+' a las '+hm(new Date(E.revisado||E.leido))+' (revisa cada 30 minutos, aunque nadie tenga la app abierta).':'';
+  $('updated').textContent='Última actualización: '+day(now)+' '+hm(now)+'. Se actualiza sola cada 10 minutos mientras la app está abierta, y cada vez que la volvés a abrir.'+rv;
   }finally{loading=false}
 }
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
