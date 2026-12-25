@@ -208,7 +208,7 @@ html.pdf #offline{display:none}
       </div>
       <p class="mute" id="bgmsg" role="status"></p>
       <p class="mute" style="font-size:13px" id="bgver"></p>
-      <p class="mute" style="font-size:13px">Android decide el momento exacto de cada revisión para cuidar la batería: puede tardar más que lo elegido, sobre todo si usás poco la app o tenés el ahorro de batería activado. Funciona con la app instalada (ícono en la pantalla de inicio).</p>
+      <p class="mute" style="font-size:13px">Con la app cerrada, Chrome decide cuándo revisar para cuidar la batería: deja pasar al menos unas 12 horas entre revisiones, aunque elijas menos, y revisa menos si usás poco la app o tenés el ahorro de batería activado. Con la app abierta revisa con la frecuencia elegida. Para enterarte a tiempo de una crecida, usá además las notificaciones al instante o Telegram cuando estén disponibles. Funciona con la app instalada (ícono en la pantalla de inicio).</p>
     </div>
     <div id="pushbox" hidden>
       <h3 class="wh">Notificaciones al instante</h3>
@@ -238,7 +238,7 @@ html.pdf #offline{display:none}
 const API='https://alerta.ina.gob.ar/a5';
 const OFF=0.40, FA=1.17, FB=0.68, THR=3.00, RED=3.50, LAG=60*60e3, TZ='America/Argentina/Buenos_Aires', H=3600e3;
 const CACHE_KEY='pdlp-cache-v1';
-const APP_VERSION='11 (25/12)';
+const APP_VERSION='12 (25/12)';
 const $=id=>document.getElementById(id);
 let view='pal', D=null;
 try{view=localStorage.getItem('pdlp-view')||'pal'}catch(e){}
@@ -670,7 +670,7 @@ async function bgUI(extra){
   if(on){
     st.push('✅ Monitoreo ACTIVADO: revisa cada '+P.horas+' h'+(P.modo==='abierta'?' mientras la app está abierta ('+(P.motivo||'este teléfono no deja revisar con la app cerrada')+')':', aunque la app esté cerrada')+'.');
     if(P.ultima)st.push('Última revisión: '+day(new Date(P.ultima))+' a las '+hm(new Date(P.ultima))+(P.ultimaFondo?' (la última con la app cerrada: '+day(new Date(P.ultimaFondo))+' '+hm(new Date(P.ultimaFondo))+')':'')+'.');
-    if(P.prueba)st.push('🧪 Prueba pendiente desde las '+hm(new Date(P.prueba))+': cerrá la app y esperá; te llega una notificación cuando Android haga la próxima revisión automática (con '+P.horas+' h elegida'+(P.horas>1?'s':'')+', suele llegar entre '+P.horas+' y '+(P.horas*2)+' h, a veces más).');
+    if(P.prueba)st.push('🧪 Prueba pendiente desde las '+hm(new Date(P.prueba))+': cerrá la app y esperá; te llega una notificación cuando Android haga la próxima revisión automática (puede tardar 12 horas o más: Chrome deja pasar al menos unas 12 horas entre revisiones automáticas).');
     if(P.pruebaOk)st.push('🧪 La última prueba con la app cerrada funcionó: '+day(new Date(P.pruebaOk))+' a las '+hm(new Date(P.pruebaOk))+'.');
     if(Notification.permission!=='granted')st.push('⚠️ Pero las notificaciones están bloqueadas: habilitalas en Ajustes del teléfono → Apps → Mareas CJNE (o Chrome) → Notificaciones.');
   }else{
