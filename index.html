@@ -629,40 +629,52 @@ async function pushTest(){
 }
 // ---------- Monitoreo en este celular (sincronización periódica de Chrome) ----------
 async function prefs(p){const c=await caches.open('mareas-prefs');if(p){await c.put('prefs',new Response(JSON.stringify(p)));return p}const r=await c.match('prefs');return r?r.json():{}}
-async function bgUI(){
+async function bgUI(extra){
   const ok='serviceWorker' in navigator&&'Notification' in window&&'caches' in window;
   if(!ok){$('bgbox').hidden=true;return}
   const P=await prefs().catch(()=>({}));
   if(P.horas)$('bgh').value=String(P.horas);
-  const on=!!P.on&&Notification.permission==='granted';
+  const on=!!P.on;
   $('bgon').textContent=on?'Guardar cambio':'Activar monitoreo';$('bgoff').hidden=!on;
   const st=[];
-  if(on)st.push('Monitoreo activado: revisa cada '+P.horas+' h'+(P.modo==='abierta'?' mientras la app está abierta (este teléfono no permite revisar con la app cerrada)':'')+'.');
-  if(on&&P.ultima)st.push('Última revisión: '+day(new Date(P.ultima))+' a las '+hm(new Date(P.ultima))+'.');
-  if(!on&&Notification.permission==='denied')st.push('Las notificaciones están bloqueadas para esta app. Habilitalas en Ajustes del teléfono → Apps → Mareas CJNE (o Chrome) → Notificaciones.');
+  if(on){
+    st.push('✅ Monitoreo ACTIVADO: revisa cada '+P.horas+' h'+(P.modo==='abierta'?' mientras la app está abierta ('+(P.motivo||'este teléfono no deja revisar con la app cerrada')+')':', aunque la app esté cerrada')+'.');
+    if(P.ultima)st.push('Última revisión: '+day(new Date(P.ultima))+' a las '+hm(new Date(P.ultima))+'.');
+    if(Notification.permission!=='granted')st.push('⚠️ Pero las notificaciones están bloqueadas: habilitalas en Ajustes del teléfono → Apps → Mareas CJNE (o Chrome) → Notificaciones.');
+  }else{
+    st.push('Monitoreo desactivado.');
+    if(Notification.permission==='denied')st.push('Las notificaciones están bloqueadas para esta app: habilitalas en Ajustes del teléfono → Apps → Mareas CJNE (o Chrome) → Notificaciones, y volvé a tocar “Activar monitoreo”.');
+  }
+  if(extra)st.push(extra);
   $('bgmsg').textContent=st.join(' ');
 }
 async function bgOn(){
-  const msg=$('bgmsg'),horas=+$('bgh').value;$('bgon').disabled=true;
+  const horas=+$('bgh').value;let extra='';$('bgon').disabled=true;$('bgmsg').textContent='Activando…';
   try{
     const perm=await Notification.requestPermission();
-    if(perm!=='granted'){msg.textContent='Sin permiso para notificaciones: no se activó el monitoreo.';return}
+    if(perm!=='granted'){extra='Sin permiso para notificaciones: no se activó el monitoreo.';return}
     const reg=await navigator.serviceWorker.ready;
-    let modo='abierta';
+    let modo='abierta',motivo='';
     if('periodicSync' in reg){
       let st='granted';try{st=(await navigator.permissions.query({name:'periodic-background-sync'})).state}catch(e){}
-      if(st==='granted'){await reg.periodicSync.register('mareas',{minInterval:horas*3600e3});modo='fondo'}
-    }
+      if(st==='granted'){
+        try{await reg.periodicSync.register('mareas',{minInterval:horas*3600e3});modo='fondo'}
+        catch(e){motivo='Chrome no lo permitió: '+(e.message||e.name||e)}
+      }else motivo='Chrome no dio permiso para revisar en segundo plano; suele pasar si la app no está instalada desde Chrome';
+    }else motivo='este navegador no permite revisar en segundo plano';
     // Se toma el aviso vigente como ya visto: solo se notifican los avisos nuevos.
     const E=await robot();const P=await prefs();
-    await prefs({...P,on:true,horas,modo,visto:P.visto||(E&&E.ultimo_aviso&&E.ultimo_aviso.emitido)||null,ultima:new Date().toISOString()});
-    await reg.showNotification('Monitor de mareas - CJNE',{body:'Monitoreo activado: te aviso acá si hay riesgo de crecida en CJNE.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'mareas-test'});
-  }catch(e){msg.textContent='No se pudo activar el monitoreo ('+(e.message||e)+').'}
-  finally{$('bgon').disabled=false;bgUI()}
+    await prefs({...P,on:true,horas,modo,motivo,visto:P.visto||(E&&E.ultimo_aviso&&E.ultimo_aviso.emitido)||null,ultima:new Date().toISOString()});
+    try{await reg.showNotification('Monitor de mareas - CJNE',{body:'Monitoreo activado: te aviso acá si hay riesgo de crecida en CJNE.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'mareas-test'})}
+    catch(e){extra='No se pudo mostrar la notificación de prueba ('+(e.message||e)+').'}
+  }catch(e){extra='No se pudo activar el monitoreo ('+(e.message||e)+').'}
+  finally{$('bgon').disabled=false;bgUI(extra)}
 }
 async function bgOff(){
-  try{const reg=await navigator.serviceWorker.ready;if('periodicSync' in reg)await reg.periodicSync.unregister('mareas');const P=await prefs();await prefs({...P,on:false})}catch(e){}
-  $('bgmsg').textContent='Monitoreo desactivado.';bgUI();
+  let extra='';
+  try{const P=await prefs();await prefs({...P,on:false})}catch(e){extra='No se pudo desactivar ('+(e.message||e)+').'}
+  try{const reg=await navigator.serviceWorker.ready;if('periodicSync' in reg)await reg.periodicSync.unregister('mareas')}catch(e){}
+  bgUI(extra);
 }
 // Con la app abierta también se revisa: si el robot emitió un aviso nuevo, se notifica igual que en segundo plano.
 async function bgCheck(){
