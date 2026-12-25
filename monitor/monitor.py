@@ -439,7 +439,9 @@ def main():
                          "smn": "hay" if al else ("sin" if smn_d else last.get("smn", "nd")), "texto": txt.split("\n")[0]})
         last["enviado"] = sent
         save(AVISO, last)
-        estado["ultimo_aviso"] = {"emitido": iso(now), "texto": txt.split("\n")[0]}
+        cuerpo = "" if tipo == "cese" else " ".join(A["why"])[:300]
+        last["cuerpo"] = cuerpo; save(AVISO, last)
+        estado["ultimo_aviso"] = {"emitido": iso(now), "texto": txt.split("\n")[0], "cuerpo": cuerpo, "tipo": tipo}
     else:
         # Pronóstico viejo y sin novedad: aviso corto, a lo sumo dos veces por día (08 y 20 h).
         lt = loc(now)
@@ -447,7 +449,9 @@ def main():
             try: telegram(mensaje(now, run, A, sh, smn_d, V, "viejo"))
             except Exception as e: print("Telegram falló:", e)
             last["viejo_aviso"] = lt.strftime("%Y-%m-%dT%H"); save(AVISO, last)
-        if last.get("emitido"): estado["ultimo_aviso"] = {"emitido": last["emitido"], "texto": last.get("texto", "")}
+        if last.get("emitido"):
+            em = max([x for x in (last.get("emitido"), last.get("cese")) if x])
+            estado["ultimo_aviso"] = {"emitido": em, "texto": last.get("texto", "") if em == last.get("emitido") else "✅ El SHN levantó el aviso de crecida para el Río de la Plata.", "cuerpo": last.get("cuerpo", "") if em == last.get("emitido") else ""}
         top = A["top"]
         print("Sin aviso nuevo:", A["level"], "| pico", m(cj(top["v"])) if top else "–", "en CJNE | corrida", dia(run), hm(run), "|", " ".join(A["info"]))
     save(ESTADO, estado)

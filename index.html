@@ -64,6 +64,9 @@ a{color:var(--main)}
 .wh{font:600 18px/1.2 Barlow,sans-serif;margin:18px 0 8px}
 .widget{overflow-x:auto;border:1px solid var(--rule);border-radius:8px;background:#fff;min-height:60px}
 .note{background:light-dark(#fff4d6,#3a2f0c);border-radius:8px;padding:10px 12px}
+.btn2{display:inline-flex;align-items:center;font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--river);background:var(--river);color:#fff;cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
+.btn2.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn2:disabled{opacity:.6}
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px;padding-bottom:max(clamp(20px,3vw,40px),env(safe-area-inset-bottom))}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){header .wrap{grid-template-columns:minmax(0,1fr)}.seg button,.btn{padding:0 10px}}
@@ -95,7 +98,6 @@ html.pdf #offline{display:none}
     <button class="btn" id="refresh">Actualizar</button>
     <button class="btn" id="pdf">PDF</button>
     <button class="btn primary" id="install" hidden>Instalar app</button>
-    <a class="btn" id="subscribe" hidden target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Recibir avisos</a>
   </div>
 </div></header>
 <p id="offline" role="status" hidden></p>
@@ -162,6 +164,24 @@ html.pdf #offline{display:none}
 <script id="wg_fwdg_800162_100_1796385200000"> (function (window, document) { var loader = function () { var arg = ["s=800162" ,"m=100","uid=wg_fwdg_800162_100_1796385200000","ai=0" ,"wj=kmh" ,"tj=c" ,"waj=m" ,"tij=cm" ,"odh=0" ,"doh=24" ,"fhours=72" ,"hrsm=2" ,"vt=forecasts" ,"lng=es" ,"idbs=1" ,"p=WINDSPD,GUST,SMER,TMPE"]; var script = document.createElement("script"); var tag = document.getElementsByTagName("script")[0]; script.src = "https://www.windguru.cz/js/widget.php?"+(arg.join("&")); tag.parentNode.insertBefore(script, tag); }; window.addEventListener ? window.addEventListener("load", loader, false) : window.attachEvent("onload", loader); })(window, document); </script>
     </div>
     <p class="mute">Fuente: Windguru, modelo propio (WG), punto en las islas del Delta a unos 10 km de CJNE. Filas, de arriba abajo: velocidad del viento (km/h), ráfagas (km/h), dirección y temperatura (°C). La flecha apunta <b>hacia donde va</b> el viento: ↖ es viento del sudeste (sudestada), ↑ del sur, ↘ del noroeste. Cuanto más intenso el color, más fuerte el viento. <a href="https://www.windguru.cz/800162" target="_blank" rel="noopener">Abrir en Windguru</a> (ahí está también la estación que mide el viento en vivo en El Nonono).</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="avisos" style="padding-top:0" hidden><div class="wrap">
+  <div class="card">
+    <h2>Avisos al celular</h2>
+    <p>Un monitor en la nube revisa el río cada 30 minutos, aunque nadie tenga la app abierta. Cuando hay riesgo de crecida en CJNE (semáforo amarillo o rojo, o cuando el SHN levanta su aviso) te puede avisar. Elegí una forma, o las dos:</p>
+    <div id="pushbox" hidden>
+      <h3 class="wh">En esta app</h3>
+      <p class="mute" id="pushtxt">La notificación llega como la de cualquier app, aunque la tengas cerrada. No hace falta cuenta ni dar datos.</p>
+      <p class="tools2"><button class="btn2" id="pushon">Activar avisos</button> <button class="btn2 ghost" id="pushtest" hidden>Probar</button> <button class="btn2 ghost" id="pushoff" hidden>Desactivar</button></p>
+      <p class="mute" id="pushmsg" role="status"></p>
+    </div>
+    <div id="tgbox" hidden>
+      <h3 class="wh">Por Telegram</h3>
+      <p class="mute">Si usás Telegram, unite al canal y te llega cada aviso ahí.</p>
+      <p><a class="btn2" id="tglink" target="_blank" rel="noopener">Unirme al canal de Telegram</a></p>
     </div>
   </div>
 </div></section>
@@ -344,7 +364,7 @@ async function load(){
   const now=new Date();
   const E=await robot();
   const fresco=E&&now-Date.parse(E.revisado||E.leido)<3*H;
-  if(E&&E.suscribir){const b=$('subscribe');b.href=E.suscribir;b.hidden=false}
+  if(E&&E.suscribir&&!CFG.telegram){CFG.telegram=E.suscribir;avisosUI()}
   const ts=new Date(now-24*H).toISOString().slice(0,19)+'Z', te=now.toISOString().slice(0,19)+'Z';
   const [fc,ob,wf,wn,al,sh]=await Promise.allSettled([
     getJSON(API+'/sim/calibrados/432/corridas/last?series_id=26202&includeProno=true&group_by_qualifier=true&timestart='+new Date(Math.floor(+now/H)*H-3*H).toISOString().slice(0,19)+'Z&timeend='+new Date(Math.floor(+now/H)*H+73*H).toISOString().slice(0,19)+'Z'),
@@ -549,6 +569,56 @@ async function makePdf(){
   finally{btn.disabled=false}
 }
 $('pdf').onclick=()=>{makePdf()};
+
+// ---------- Avisos al celular ----------
+let CFG={push:'',telegram:''};
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const PUSH=()=>CFG.push.replace(/\/$/,'');
+const b64=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
+async function pushSub(){if(!pushOK())return null;const r=await navigator.serviceWorker.ready;return r.pushManager.getSubscription()}
+async function avisosUI(){
+  $('tgbox').hidden=!CFG.telegram;if(CFG.telegram)$('tglink').href=CFG.telegram;
+  $('pushbox').hidden=!CFG.push;
+  $('avisos').hidden=!CFG.telegram&&!CFG.push;
+  if(!CFG.push)return;
+  if(!pushOK()){$('pushon').hidden=true;$('pushtxt').textContent='Este navegador no permite notificaciones de páginas web. En Android usá Chrome; en iPhone, primero instalá la app (Compartir → Agregar a inicio) y abrila desde el ícono.';return}
+  const sub=await pushSub().catch(()=>null);
+  const on=!!sub&&Notification.permission==='granted';
+  $('pushon').hidden=on;$('pushtest').hidden=!on;$('pushoff').hidden=!on;
+  if(on)$('pushmsg').textContent='Avisos activados en este celular.';
+  else if(Notification.permission==='denied')$('pushmsg').textContent='Las notificaciones están bloqueadas para esta app. Habilitalas en Ajustes del teléfono → Apps → Chrome (o Mareas CJNE) → Notificaciones, y volvé a tocar “Activar avisos”.';
+}
+async function pushOn(){
+  const msg=$('pushmsg');$('pushon').disabled=true;msg.textContent='Activando…';
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){msg.textContent='Sin permiso para notificaciones: no se activaron los avisos.';return}
+    const reg=await navigator.serviceWorker.ready;
+    const {key}=await (await fetch(PUSH()+'/vapid',{cache:'no-store'})).json();
+    let sub=await reg.pushManager.getSubscription();
+    if(sub&&sub.options&&sub.options.applicationServerKey){const a=new Uint8Array(sub.options.applicationServerKey),b=b64(key);if(a.length!==b.length||a.some((x,i)=>x!==b[i])){await sub.unsubscribe();sub=null}}
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)});
+    const r=await fetch(PUSH()+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});
+    if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'HTTP '+r.status);
+    msg.textContent='Listo: avisos activados. Tocá “Probar” para ver cómo llegan.';
+  }catch(e){msg.textContent='No se pudieron activar los avisos ('+(e.message||e)+'). Probá de nuevo más tarde.'}
+  finally{$('pushon').disabled=false;avisosUI()}
+}
+async function pushOff(){
+  const msg=$('pushmsg');
+  try{const sub=await pushSub();if(sub){await fetch(PUSH()+'/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}
+    msg.textContent='Avisos desactivados en este celular.'}catch(e){msg.textContent='No se pudo desactivar ('+(e.message||e)+').'}
+  avisosUI();
+}
+async function pushTest(){
+  const msg=$('pushmsg');$('pushtest').disabled=true;msg.textContent='Mandando un aviso de prueba…';
+  try{const sub=await pushSub();const r=await fetch(PUSH()+'/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});const j=await r.json();
+    msg.textContent=j.ok?'Aviso de prueba enviado: tendría que llegarte en unos segundos.':'No se pudo mandar la prueba ('+(j.error||'el servicio no respondió')+'). Tocá “Activar avisos” de nuevo.';if(!j.ok)avisosUI()}
+  catch(e){msg.textContent='No se pudo mandar la prueba ('+(e.message||e)+').'}
+  finally{$('pushtest').disabled=false}
+}
+$('pushon').onclick=pushOn;$('pushoff').onclick=pushOff;$('pushtest').onclick=pushTest;
+fetch('config.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(c=>{for(const k of ['push','telegram'])if(c&&c[k])CFG[k]=c[k];avisosUI()}).catch(()=>{});
 
 // Instalación como app: Chrome avisa cuando se puede instalar y aparece el botón.
 let installEvt=null;
