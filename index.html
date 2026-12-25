@@ -73,6 +73,9 @@ a{color:var(--main)}
 #permdlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;z-index:10;padding:max(16px,env(safe-area-inset-top)) 16px 16px;overflow:auto}
 #permdlg[hidden]{display:none!important}
 #permdlg .dlg{background:var(--bg);color:var(--ink);border-radius:12px;padding:20px;max-width:520px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.sem{display:flex;gap:10px;align-items:flex-start}.dot{flex:none;width:16px;height:16px;border-radius:50%;margin-top:4px}
+.semlist{margin:2px 0 10px 26px;padding-left:18px}.semlist li{margin:3px 0}
+.formula{font:700 clamp(24px,3vw,30px)/1.2 "Barlow Condensed",sans-serif;margin:10px 0}.formula span{font:500 16px Barlow,sans-serif;color:var(--mute);margin:0 12px}
 footer{border-top:1px solid var(--rule);color:var(--mute);font-size:14px;padding-bottom:max(clamp(20px,3vw,40px),env(safe-area-inset-bottom))}
 @media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){header .wrap{grid-template-columns:minmax(0,1fr)}.seg button,.btn{padding:0 10px}}
@@ -177,7 +180,7 @@ html.pdf #offline{display:none}
     <h2>Pronóstico de viento</h2>
     <div id="omblock" hidden>
       <h3 class="wh" id="omtitle">Resumen por día</h3>
-      <div class="scroll"><table><thead><tr><th>Día</th><th>Dirección del máximo</th><th>Viento máx.</th><th>Ráfagas máx.</th></tr></thead><tbody id="wind"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Día</th><th>Dirección</th><th>Viento</th><th>Ráfagas</th></tr></thead><tbody id="wind"></tbody></table></div>
       <p class="mute" id="wsrc"></p>
     </div>
     <div id="wgblock">
@@ -193,43 +196,50 @@ html.pdf #offline{display:none}
 <section class="band" id="avisos" style="padding-top:0"><div class="wrap">
   <div class="card">
     <h2>Avisos al celular</h2>
-    <p>Un monitor en la nube revisa el río cada 30 minutos, aunque nadie tenga la app abierta. Cuando hay riesgo de crecida en CJNE (semáforo amarillo o rojo, o cuando el SHN levanta su aviso) emite un aviso, y la app te lo puede hacer llegar al celular.</p>
+    <p>Te llega una notificación, aunque tengas la app cerrada, cuando el semáforo pasa a amarillo o rojo y cuando el SHN levanta su aviso de crecida.</p>
     <div id="bgbox">
-      <h3 class="wh">Monitoreo en este celular</h3>
-      <p class="mute" id="bgtxt">La app revisa sola cada tantas horas, aunque esté cerrada, y te manda una notificación si hay un aviso nuevo de crecida. No hace falta cuenta ni otra app.</p>
-      <p><label for="bgh" style="font-weight:600">Revisar cada </label>
-        <select id="bgh" style="font:600 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)">
-          <option value="1">1 hora</option><option value="3" selected>3 horas</option><option value="6">6 horas</option><option value="12">12 horas</option>
-        </select></p>
-      <p><button class="btn2" id="bgon">Activar monitoreo</button> <button class="btn2 ghost" id="bgoff" hidden>Desactivar</button></p>
-      <div id="bgtest" hidden>
-        <p style="margin-bottom:0"><b>Probar</b></p>
-        <p><button class="btn2 ghost" id="bgnow">Probar notificación del celular</button> <button class="btn2 ghost" id="bgbg">Probar con la app cerrada</button></p>
-      </div>
+      <p><button class="btn2" id="bgon">Activar avisos</button> <button class="btn2 ghost" id="bgoff" hidden>Desactivar avisos</button></p>
       <p class="mute" id="bgmsg" role="status"></p>
-      <p class="mute" style="font-size:13px" id="bgver"></p>
-      <p class="mute" style="font-size:13px">Con la app cerrada, Chrome decide cuándo revisar para cuidar la batería: deja pasar al menos unas 12 horas entre revisiones, aunque elijas menos, y revisa menos si usás poco la app o tenés el ahorro de batería activado. Con la app abierta revisa con la frecuencia elegida. Para enterarte a tiempo de una crecida, usá además las notificaciones al instante o Telegram cuando estén disponibles. Funciona con la app instalada (ícono en la pantalla de inicio).</p>
-    </div>
-    <div id="pushbox" hidden>
-      <h3 class="wh">Notificaciones al instante</h3>
-      <p class="mute" id="pushtxt">La notificación llega como la de cualquier app, aunque la tengas cerrada. No hace falta cuenta ni dar datos.</p>
-      <p class="tools2"><button class="btn2" id="pushon">Activar avisos</button> <button class="btn2 ghost" id="pushtest" hidden>Probar aviso al instante</button> <button class="btn2 ghost" id="pushoff" hidden>Desactivar</button></p>
-      <p class="mute" id="pushmsg" role="status"></p>
     </div>
     <div id="tgbox" hidden>
-      <h3 class="wh">Por Telegram</h3>
-      <p class="mute">Si usás Telegram, unite al canal y te llega cada aviso ahí.</p>
-      <p><a class="btn2" id="tglink" target="_blank" rel="noopener">Unirme al canal de Telegram</a></p>
+      <p><a class="btn2 ghost" id="tglink" target="_blank" rel="noopener">También por Telegram</a></p>
     </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap cols">
+  <div class="card">
+    <h2>Qué significa el semáforo</h2>
+    <p class="sem"><i class="dot" style="background:var(--ok)"></i><span><b>Verde · Sin alerta.</b> En las próximas 72 horas el río no llegaría a 3,00 m en CJNE y no hay avisos oficiales de crecida.</span></p>
+    <p class="sem"><i class="dot" style="background:var(--warn)"></i><span><b>Amarillo · Atención.</b> Puede haber crecida: conviene estar atento. Se enciende con cualquiera de estas situaciones:</span></p>
+    <ul class="semlist">
+      <li>Hidrografía Naval (SHN) emitió un aviso o alerta de crecida para el Río de la Plata.</li>
+      <li>El SMN tiene una alerta por crecida, sudestada o viento en la zona.</li>
+      <li>El pronóstico del INA da más de 3,00 m en CJNE.</li>
+      <li>En el escenario más alto del INA, el agua pasaría los 3,50 m en CJNE.</li>
+      <li>El río viene más alto que lo previsto en dos lecturas seguidas, con 3 horas de diferencia, y sigue subiendo.</li>
+    </ul>
+    <p class="sem"><i class="dot" style="background:var(--bad)"></i><span><b>Rojo · Alerta de crecida.</b> El pronóstico del INA da más de 3,50 m en CJNE en las próximas 72 horas.</span></p>
+    <p class="mute">Es una estimación práctica a partir de datos oficiales, no un aviso oficial.</p>
+  </div>
+  <div class="card">
+    <h2>Cómo se calcula la altura en CJNE</h2>
+    <p>Se parte de la altura del INA en San Fernando (SF) y se usa <b>la mayor</b> de estas dos cuentas:</p>
+    <p class="formula">1,17 + 0,68 × SF<span>o</span>SF + 0,40 m</p>
+    <p>El agua llega a CJNE <b>1 hora después</b> que a San Fernando.</p>
+    <p class="mute">La primera cuenta sale de lecturas hechas en el club y es la que vale hasta SF 2,40 m. Desde ahí (unos 2,81 m en CJNE) se usa la segunda, por seguridad, porque todavía no hay lecturas del club con crecida.</p>
+    <table><thead><tr><th>San Fernando</th><th>CJNE</th><th></th></tr></thead><tbody>
+      <tr><td>1,00 m</td><td>1,85 m</td><td></td></tr>
+      <tr><td>2,00 m</td><td>2,53 m</td><td></td></tr>
+      <tr><td>2,60 m</td><td>3,00 m</td><td>amarillo</td></tr>
+      <tr class="hot"><td>3,10 m</td><td>3,50 m</td><td>rojo</td></tr>
+    </tbody></table>
   </div>
 </div></section>
 
 <footer class="band"><div class="wrap">
   <p id="pdfmsg" class="mute" role="status"></p>
-  <p id="updated">Se actualiza sola cada 10 minutos mientras la app está abierta, y cada vez que la volvés a abrir.</p>
-  <p>Semáforo: rojo si el pico central del INA en las próximas 72 h supera 3,50 m en CJNE; amarillo si hay aviso o alerta de crecida vigente del SHN, alerta del SMN por crecida, sudestada o viento en la zona, pico central sobre 3,00 m, escenario alto (p95) sobre 3,50 m, o el río medido viene por encima de la banda en dos lecturas seguidas (3 horas de diferencia) y sigue subiendo. Es una estimación práctica, no un dato oficial.</p>
-  <p id="formula" style="font-size:12px"></p>
-  <p id="appver" style="font-size:12px"></p>
+  <p id="updated"></p>
 </div></footer>
 
 <script src="html-to-image.js"></script>
@@ -238,7 +248,7 @@ html.pdf #offline{display:none}
 const API='https://alerta.ina.gob.ar/a5';
 const OFF=0.40, FA=1.17, FB=0.68, THR=3.00, RED=3.50, LAG=60*60e3, TZ='America/Argentina/Buenos_Aires', H=3600e3;
 const CACHE_KEY='pdlp-cache-v1';
-const APP_VERSION='14 (25/12)';
+const APP_VERSION='15 (26/12)';
 const $=id=>document.getElementById(id);
 let view='pal', D=null;
 try{view=localStorage.getItem('pdlp-view')||'pal'}catch(e){}
@@ -432,10 +442,11 @@ async function load(){
   if(wfv&&cached&&wf.status!=='fulfilled')wfv={...wfv,f:(wfv.f||[]).map(w=>({...w,t:new Date(w.t)})),c:null};
   const wind=wfv?wfv.f:[];
   const wnow=wn.status==='fulfilled'?wn.value:(wfv?wfv.c:null);
-  D={sh:sh.status==='fulfilled'?sh.value:null,al:al.status==='fulfilled'?al.value.items:null,now,run:new Date(fcv.forecast_date),S,obs,wind,wnow,wsrc:wfv?wfv.src:'sin datos'};
+  const vdias=!wind.length&&E&&E.viento&&E.viento.dias?E.viento.dias:null;
+  D={vdias,sh:sh.status==='fulfilled'?sh.value:null,al:al.status==='fulfilled'?al.value.items:null,now,run:new Date(fcv.forecast_date),S,obs,wind,wnow,wsrc:wfv?wfv.src:vdias?'Open-Meteo':'sin datos'};
   render();
-  const rv=E?' El monitor en la nube revisó por última vez el '+day(new Date(E.revisado||E.leido))+' a las '+hm(new Date(E.revisado||E.leido))+' (revisa cada 30 minutos, aunque nadie tenga la app abierta).':'';
-  $('updated').textContent='Última actualización: '+day(now)+' '+hm(now)+'. Se actualiza sola cada 10 minutos mientras la app está abierta, y cada vez que la volvés a abrir.'+rv;
+  const rv=E?' · Monitor en la nube: revisó a las '+hm(new Date(E.revisado||E.leido))+' del '+day(new Date(E.revisado||E.leido)):'';
+  $('updated').textContent='Actualizado: '+day(now)+' '+hm(now)+rv+'.';
   }finally{loading=false}
 }
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -453,7 +464,8 @@ function analyse(){
   if(last){const c=obs.filter(x=>x.t<=+last.t-3*H+15*60e3).pop();if(c&&+last.t-c.t<=3.5*H)o3={...c,hi:at(S.p95,c.t)}}
   const days={};
   for(const w of wind){if(w.t<now-3*H)continue;const k=day(w.t);(days[k]=days[k]||[]).push(w)}
-  const wdays=Object.entries(days).slice(0,3).map(([k,a])=>{const mx=a.reduce((x,y)=>y.s>x.s?y:x);return{k,s:mx.s,d:mx.d,g:Math.max(...a.map(x=>x.g))}});
+  let wdays=Object.entries(days).slice(0,3).map(([k,a])=>{const mx=a.reduce((x,y)=>y.s>x.s?y:x);return{k,s:mx.s,d:mx.d,g:Math.max(...a.map(x=>x.g))}});
+  if(!wdays.length&&D.vdias)wdays=D.vdias.slice(0,3).map(w=>({k:w.dia,s:w.vel,dn:w.dir,g:w.raf}));
   const top=peaks.reduce((a,p)=>!a||p.v>a.v?p:a,null),pico=top?aCJ(top.v):-9;
   const hiPk=peaks.filter(p=>aCJ(p.hi)>RED).reduce((a,p)=>!a||p.hi>a.hi?p:a,null);
   const why=[];let level='ok';
@@ -501,10 +513,10 @@ function render(){
   if(wn){$('nowW').textContent=(isFinite(wn.d)?dirName(wn.d):'Variable')+' '+Math.round(wn.s)+' km/h';$('nowWL').textContent='Viento'+(isFinite(wn.g)?', ráfagas '+Math.round(wn.g)+' km/h':'')+'. Fuente: '+wn.src+', '+hm(new Date(wn.t))}
   $('omblock').hidden=!A.wdays.length;
   $('omtitle').textContent=D.wsrc+', CJNE: resumen por día';
-  $('wsrc').textContent='Fuente: '+D.wsrc+' (modelo meteorológico). Solo informativo: el semáforo no usa el viento del modelo; el viento solo cuenta si el SMN emite una alerta por viento para la zona.';
+  $('wsrc').textContent='Fuente: '+D.wsrc+' (modelo meteorológico), máximos de cada día. Solo informativo: para el semáforo cuenta el viento solo si el SMN emite una alerta para la zona.';
   $('peaks').innerHTML=A.peaks.map(p=>'<tr'+(aCJ(p.v)>THR?' class="hot"':'')+'><td>'+parts(p.t).weekday.replace('.','')+' '+parts(p.t).day+' · '+hm(p.t)+'</td><td>'+p.v.toFixed(2).replace('.',',')+'</td><td>'+p.lo.toFixed(2).replace('.',',')+'–'+p.hi.toFixed(2).replace('.',',')+'</td><td>'+aCJ(p.v).toFixed(2).replace('.',',')+'</td></tr>').join('')||'<tr><td colspan="4">Sin datos</td></tr>';
   $('run').textContent='Corrida del INA: '+day(D.run)+' '+hm(D.run)+'. La hora de CJNE es 1 hora después de San Fernando.';
-  $('wind').innerHTML=A.wdays.map(w=>'<tr><td>'+w.k+'</td><td>'+dirName(w.d)+'</td><td>'+Math.round(w.s)+' km/h</td><td>'+(isFinite(w.g)?Math.round(w.g)+' km/h':'–')+'</td></tr>').join('')||'<tr><td colspan="4">Sin datos</td></tr>';
+  $('wind').innerHTML=A.wdays.map(w=>'<tr><td>'+w.k+'</td><td>'+(w.dn||dirName(w.d))+'</td><td>'+Math.round(w.s)+' km/h</td><td>'+(isFinite(w.g)?Math.round(w.g)+' km/h':'–')+'</td></tr>').join('')||'<tr><td colspan="4">Sin datos</td></tr>';
   const hb=$('shnbox');
   hb.hidden=false;
   if(D.sh===null){hb.innerHTML='<b>SHN: no se pudo leer; suele pasar cuando el sitio de Hidrografía Naval está caído o sin conexión.</b> No se sabe si hay un aviso vigente. El último aviso publicado se puede ver en <a href="https://copernicus.com.ar/sudestada" target="_blank" rel="noopener">Copernicus</a> (no oficial).'}
@@ -513,7 +525,8 @@ function render(){
   else{const f=D.sh.sf;let cj='';
     if(f&&isFinite(f.h)){const mt=/^(\d{1,2}):(\d{2})$/.exec(f.hora);let hc=f.hora;if(mt){const mm=(+mt[1]*60+ +mt[2]+60)%1440;hc=String(Math.floor(mm/60)).padStart(2,'0')+':'+String(mm%60).padStart(2,'0')}
       cj='<br><b>San Fernando: '+esc(m(f.h))+' a las '+esc(f.hora)+' del '+esc(f.fecha)+' → CJNE ≈'+esc(m(aCJ(f.h)))+' hacia las '+esc(hc)+'.</b>'}
-    hb.innerHTML='<b>SHN: '+esc(D.sh.title)+'.</b>'+cj+'<br>'+esc(D.sh.desc.replace(D.sh.title,'').slice(0,500))+'<br><small>Consultado a las '+esc(hm(D.now))+', '+esc(D.sh.src)+'.</small>'}
+    const dsc=D.sh.desc.replace(D.sh.title,'').split(/Se estiman las siguientes alturas/i)[0].replace(/^[\s\d\/:.HS-]+/,'').trim();
+    hb.innerHTML='<b>SHN: '+esc(D.sh.title)+'.</b>'+cj+(dsc?'<br>'+esc(dsc.charAt(0)+dsc.slice(1).toLowerCase()).slice(0,400):'')+'<br><small>Consultado a las '+esc(hm(D.now))+', '+esc(D.sh.src)+'.</small>'}
   const sb=$('smnbox');
   sb.hidden=false;
   if(D.al===null){sb.textContent='SMN: sus alertas no se pueden leer desde esta app, porque el SMN no deja que otras páginas las consulten. Miralas en el link de abajo.'}
@@ -521,7 +534,6 @@ function render(){
   else{sb.innerHTML='<b>SMN: hay alerta para la zona.</b><br>'+D.al.map(a=>esc(a.ev||a.hd)+' ('+esc(a.where)+'): desde '+esc(day(a.on)+' '+hm(a.on))+' hasta '+esc(day(a.ex)+' '+hm(a.ex))+(a.desc?'. '+esc(a.desc.slice(0,220)):'')).join('<br>')}
   $('chartTitle').textContent=pal?'Nivel en CJNE (estimado)':'Nivel en San Fernando';
   $('chartSrc').textContent=(pal?'Gráfico propio: datos del INA en San Fernando (pronóstico y mediciones), llevados a CJNE.':'Gráfico propio: datos del INA en San Fernando, sin ajustes.')+' Corrida '+day(D.run)+' '+hm(D.run)+'.';
-  $('formula').textContent=formulaTxt();
   draw();
 }
 
@@ -618,43 +630,19 @@ const b64=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+'
 async function pushSub(){if(!pushOK())return null;const r=await navigator.serviceWorker.ready;return r.pushManager.getSubscription()}
 async function avisosUI(){
   $('tgbox').hidden=!CFG.telegram;if(CFG.telegram)$('tglink').href=CFG.telegram;
-  $('pushbox').hidden=!CFG.push;
-  if(!CFG.push)return;
-  if(!pushOK()){$('pushon').hidden=true;$('pushtxt').textContent='Este navegador no permite notificaciones de páginas web. En Android usá Chrome; en iPhone, primero instalá la app (Compartir → Agregar a inicio) y abrila desde el ícono.';return}
-  const sub=await pushSub().catch(()=>null);
-  const on=!!sub&&Notification.permission==='granted';
-  $('pushon').hidden=on;$('pushtest').hidden=!on;$('pushoff').hidden=!on;
-  if(on)$('pushmsg').textContent='Avisos activados en este celular.';
-  else if(Notification.permission==='denied')$('pushmsg').textContent='Las notificaciones están bloqueadas para esta app. Habilitalas en Ajustes del teléfono → Apps → Chrome (o Mareas CJNE) → Notificaciones, y volvé a tocar “Activar avisos”.';
 }
+// Registra este celular en el servidor de avisos (notificaciones al instante). Lanza un error si no se puede.
 async function pushOn(){
-  // Sin permiso todavía: se pasa por la pantalla que explica el pedido de Chrome (después se activa todo junto).
-  if(Notification.permission!=='granted')return bgOn();
-  const msg=$('pushmsg');$('pushon').disabled=true;msg.textContent='Activando…';
-  try{
-    const reg=await swListo();
-    const {key}=await conTope(fetch(PUSH()+'/vapid',{cache:'no-store'}).then(r=>r.json()),15000,'contactar el servidor de avisos');
-    let sub=await reg.pushManager.getSubscription();
-    if(sub&&sub.options&&sub.options.applicationServerKey){const a=new Uint8Array(sub.options.applicationServerKey),b=b64(key);if(a.length!==b.length||a.some((x,i)=>x!==b[i])){await sub.unsubscribe();sub=null}}
-    if(!sub)sub=await conTope(reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)}),20000,'registrar este celular en Chrome');
-    const r=await fetch(PUSH()+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});
-    if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'HTTP '+r.status);
-    msg.textContent='Listo: avisos al instante activados. Tocá “Probar aviso al instante” para ver cómo llegan.';
-  }catch(e){msg.textContent='No se pudieron activar los avisos ('+(e.message||e)+'). Probá de nuevo más tarde.'}
-  finally{$('pushon').disabled=false;avisosUI()}
+  const reg=await swListo();
+  const {key}=await conTope(fetch(PUSH()+'/vapid',{cache:'no-store'}).then(r=>r.json()),15000,'contactar el servidor de avisos');
+  let sub=await reg.pushManager.getSubscription();
+  if(sub&&sub.options&&sub.options.applicationServerKey){const a=new Uint8Array(sub.options.applicationServerKey),b=b64(key);if(a.length!==b.length||a.some((x,i)=>x!==b[i])){await sub.unsubscribe();sub=null}}
+  if(!sub)sub=await conTope(reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)}),20000,'registrar este celular en Chrome');
+  const r=await fetch(PUSH()+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});
+  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'HTTP '+r.status);
 }
 async function pushOff(){
-  const msg=$('pushmsg');
-  try{const sub=await pushSub();if(sub){await fetch(PUSH()+'/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}
-    msg.textContent='Avisos desactivados en este celular.'}catch(e){msg.textContent='No se pudo desactivar ('+(e.message||e)+').'}
-  avisosUI();
-}
-async function pushTest(){
-  const msg=$('pushmsg');$('pushtest').disabled=true;msg.textContent='Mandando un aviso de prueba…';
-  try{const sub=await pushSub();const r=await fetch(PUSH()+'/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});const j=await r.json();
-    msg.textContent=j.ok?'Aviso de prueba enviado: tendría que llegarte en unos segundos.':'No se pudo mandar la prueba ('+(j.error||'el servicio no respondió')+'). Tocá “Activar avisos” de nuevo.';if(!j.ok)avisosUI()}
-  catch(e){msg.textContent='No se pudo mandar la prueba ('+(e.message||e)+').'}
-  finally{$('pushtest').disabled=false}
+  try{const sub=await pushSub();if(sub){await fetch(PUSH()+'/unsubscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}}catch(e){}
 }
 // ---------- Monitoreo en este celular (sincronización periódica de Chrome) ----------
 async function prefs(p){const c=await caches.open('mareas-prefs');if(p){await c.put('prefs',new Response(JSON.stringify(p)));return p}const r=await c.match('prefs');return r?r.json():{}}
@@ -662,21 +650,13 @@ async function bgUI(extra){
   const ok='serviceWorker' in navigator&&'Notification' in window&&'caches' in window;
   if(!ok){$('bgbox').hidden=true;return}
   const P=await prefs().catch(()=>({}));
-  if(P.horas)$('bgh').value=String(P.horas);
   const on=!!P.on;
-  $('bgon').textContent=on?'Guardar cambio':'Activar monitoreo';$('bgoff').hidden=!on;$('bgtest').hidden=!on;
-  $('bgbg').textContent=P.prueba?'Prueba pendiente (cancelar)':'Probar con la app cerrada';
+  $('bgon').hidden=on;$('bgoff').hidden=!on;
   const st=[];
   if(on){
-    st.push('✅ Monitoreo ACTIVADO: revisa cada '+P.horas+' h'+(P.modo==='abierta'?' mientras la app está abierta ('+(P.motivo||'este teléfono no deja revisar con la app cerrada')+')':', aunque la app esté cerrada')+'.');
-    if(P.ultima)st.push('Última revisión: '+day(new Date(P.ultima))+' a las '+hm(new Date(P.ultima))+(P.ultimaFondo?' (la última con la app cerrada: '+day(new Date(P.ultimaFondo))+' '+hm(new Date(P.ultimaFondo))+')':'')+'.');
-    if(P.prueba)st.push('🧪 Prueba pendiente desde las '+hm(new Date(P.prueba))+': cerrá la app y esperá; te llega una notificación cuando Android haga la próxima revisión automática (puede tardar 12 horas o más: Chrome deja pasar al menos unas 12 horas entre revisiones automáticas).');
-    if(P.pruebaOk)st.push('🧪 La última prueba con la app cerrada funcionó: '+day(new Date(P.pruebaOk))+' a las '+hm(new Date(P.pruebaOk))+'.');
+    st.push('✅ Avisos activados en este celular.');
     if(Notification.permission!=='granted')st.push('⚠️ Pero las notificaciones están bloqueadas: habilitalas en Ajustes del teléfono → Apps → Mareas CJNE (o Chrome) → Notificaciones.');
-  }else{
-    st.push('Monitoreo desactivado.');
-    if(Notification.permission==='denied')st.push('Las notificaciones están bloqueadas para esta app: habilitalas en Ajustes del teléfono → Apps → Mareas CJNE (o Chrome) → Notificaciones, y volvé a tocar “Activar monitoreo”.');
-  }
+  }else if(Notification.permission==='denied')st.push('Las notificaciones están bloqueadas para esta app: habilitalas en Ajustes del teléfono → Apps → Mareas CJNE (o Chrome) → Notificaciones, y volvé a tocar “Activar avisos”.');
   if(extra)st.push(extra);
   $('bgmsg').textContent=st.join(' ');
 }
@@ -699,7 +679,7 @@ async function permGo(){
   if(!$('perm1').hidden)$('perm1').querySelector('p b').textContent='Esperando… mirá abajo de la pantalla y tocá “Permitir”.';
   const perm=await pedirPermiso();
   $('permgo').disabled=$('permretry').disabled=false;
-  if(perm==='granted'){dlg(0);await activar();if(CFG.push&&pushOK())await pushOn();return}
+  if(perm==='granted'){dlg(0);await activar();return}
   dlg(2);
   $('perm2t').innerHTML=perm==='denied'?'<b>Las notificaciones quedaron bloqueadas para esta app.</b> Hay que permitirlas a mano (abajo) o desde Chrome.':'<b>Chrome no recibió respuesta.</b> Seguramente el aviso apareció abajo y se fue antes de que lo vieras.';
   $('permretry').hidden=perm==='denied';
@@ -712,12 +692,12 @@ async function bgOn(){
   $('permretry').hidden=false;dlg(1);
 }
 async function activar(){
-  const horas=+$('bgh').value,notas=[];let paso='';$('bgon').disabled=true;
+  const horas=1,notas=[];let paso='';$('bgon').disabled=true;
   const msg=t=>{$('bgmsg').textContent=t};
   try{
-    paso='preparar la app';msg('Activando… (1/3: '+paso+')');
+    paso='preparar la app';msg('Activando…');
     const reg=await swListo();
-    paso='revisión con la app cerrada';msg('Activando… (2/3: '+paso+')');
+    paso='revisión con la app cerrada';
     let modo='abierta',motivo='';
     try{
       if('periodicSync' in reg){
@@ -726,12 +706,14 @@ async function activar(){
         else motivo='Chrome no dio permiso para revisar en segundo plano ('+st+')';
       }else motivo='este navegador no permite revisar en segundo plano';
     }catch(e){motivo='Chrome no lo permitió: '+(e.message||e.name||e)}
-    paso='guardar';msg('Activando… (3/3: '+paso+')');
+    paso='guardar';
     const E=await conTope(robot(),10000,'leer los datos del monitor').catch(()=>null);
     const P=await conTope(prefs(),5000,paso);
     // Se toma el aviso vigente como ya visto: solo se notifican los avisos nuevos.
     await conTope(prefs({...P,on:true,horas,modo,motivo,visto:P.visto||(E&&E.ultimo_aviso&&E.ultimo_aviso.emitido)||null,ultima:new Date().toISOString()}),5000,paso);
-    try{await conTope(reg.showNotification('Monitor de mareas - CJNE',{body:'Monitoreo activado: te aviso acá si hay riesgo de crecida en CJNE.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'mareas-test'}),5000,'notificación de prueba')}
+    // Notificaciones al instante desde el servidor de avisos (si está configurado).
+    if(CFG.push&&pushOK()){try{await pushOn()}catch(e){notas.push('Los avisos al instante no se pudieron activar ('+(e.message||e)+'); igual vas a recibir los avisos cuando el celular revise.')}}
+    try{await conTope(reg.showNotification('Monitor de mareas - CJNE',{body:'Avisos activados: te aviso acá si hay riesgo de crecida en CJNE.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'mareas-test'}),5000,'notificación de prueba')}
     catch(e){notas.push('No se pudo mostrar la notificación de prueba ('+(e.message||e)+').')}
   }catch(e){notas.push('No se pudo activar el monitoreo: '+(e.message||e)+' (paso: '+paso+').')}
   finally{$('bgon').disabled=false;await bgUI(notas.join(' '));propuestaUI()}
@@ -743,7 +725,7 @@ async function propuestaUI(){
   const ok='serviceWorker' in navigator&&'Notification' in window;
   $('propuesta').hidden=!ok||on||Date.now()-no<3*24*3600e3;
 }
-$('propon').onclick=()=>{$('bgh').value=$('bgh').value||'3';bgOn()};
+$('propon').onclick=()=>bgOn();
 $('propno').onclick=()=>{try{localStorage.setItem('pdlp-propno',Date.now())}catch(e){}$('propuesta').hidden=true};
 $('permgo').onclick=permGo;$('permretry').onclick=permGo;
 $('permcancel').onclick=$('permclose').onclick=()=>dlg(0);
@@ -755,29 +737,17 @@ async function bgOff(){
   let extra='';
   try{const P=await prefs();await prefs({...P,on:false})}catch(e){extra='No se pudo desactivar ('+(e.message||e)+').'}
   try{const reg=await navigator.serviceWorker.ready;if('periodicSync' in reg)await reg.periodicSync.unregister('mareas')}catch(e){}
+  if(CFG.push)await pushOff();
   bgUI(extra);propuestaUI();
 }
 // Con la app abierta también se revisa: si el robot emitió un aviso nuevo, se notifica igual que en segundo plano.
 async function bgCheck(){
   try{const P=await prefs();if(!P.on||Notification.permission!=='granted')return;const reg=await navigator.serviceWorker.ready;reg.active&&reg.active.postMessage('revisar')}catch(e){}
 }
-$('appver').textContent='Versión de la app: '+APP_VERSION+'.';$('bgver').textContent='Versión de la app: '+APP_VERSION+'.';
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)bgUI()});
-async function bgNow(){
-  try{const reg=await swListo();await reg.showNotification('🧪 Prueba del Monitor de mareas',{body:'Así te va a llegar cada aviso de crecida en CJNE.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'mareas-test',vibrate:[200,100,200]});bgUI('Notificación de prueba enviada: fijate arriba en la barra del celular.')}
-  catch(e){bgUI('No se pudo mostrar la notificación ('+(e.message||e)+'). Revisá que estén permitidas.')}
-}
-async function bgBg(){
-  const P=await prefs();
-  if(P.prueba){await prefs({...P,prueba:null});return bgUI('Prueba cancelada.')}
-  if(P.modo!=='fondo')return bgUI('Este celular no dejó activar la revisión con la app cerrada, así que esta prueba no va a llegar.');
-  await prefs({...P,prueba:new Date().toISOString(),pruebaOk:null});bgUI();
-}
-$('bgnow').onclick=bgNow;$('bgbg').onclick=bgBg;
 $('bgon').onclick=bgOn;$('bgoff').onclick=bgOff;bgUI();
 setInterval(()=>{if(!document.hidden)bgCheck().then(bgUI)},10*60e3);setTimeout(()=>bgCheck().then(()=>setTimeout(bgUI,3000)),5000);
 
-$('pushon').onclick=pushOn;$('pushoff').onclick=pushOff;$('pushtest').onclick=pushTest;
 fetch('config.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(c=>{for(const k of ['push','telegram'])if(c&&c[k])CFG[k]=c[k];avisosUI()}).catch(()=>{});
 
 // Instalación como app: Chrome avisa cuando se puede instalar y aparece el botón.
