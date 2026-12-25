@@ -204,7 +204,7 @@ html.pdf #offline{display:none}
       <p><button class="btn2" id="bgon">Activar monitoreo</button> <button class="btn2 ghost" id="bgoff" hidden>Desactivar</button></p>
       <div id="bgtest" hidden>
         <p style="margin-bottom:0"><b>Probar</b></p>
-        <p><button class="btn2 ghost" id="bgnow">Probar ahora</button> <button class="btn2 ghost" id="bgbg">Probar con la app cerrada</button></p>
+        <p><button class="btn2 ghost" id="bgnow">Probar notificación del celular</button> <button class="btn2 ghost" id="bgbg">Probar con la app cerrada</button></p>
       </div>
       <p class="mute" id="bgmsg" role="status"></p>
       <p class="mute" style="font-size:13px" id="bgver"></p>
@@ -213,7 +213,7 @@ html.pdf #offline{display:none}
     <div id="pushbox" hidden>
       <h3 class="wh">Notificaciones al instante</h3>
       <p class="mute" id="pushtxt">La notificación llega como la de cualquier app, aunque la tengas cerrada. No hace falta cuenta ni dar datos.</p>
-      <p class="tools2"><button class="btn2" id="pushon">Activar avisos</button> <button class="btn2 ghost" id="pushtest" hidden>Probar</button> <button class="btn2 ghost" id="pushoff" hidden>Desactivar</button></p>
+      <p class="tools2"><button class="btn2" id="pushon">Activar avisos</button> <button class="btn2 ghost" id="pushtest" hidden>Probar aviso al instante</button> <button class="btn2 ghost" id="pushoff" hidden>Desactivar</button></p>
       <p class="mute" id="pushmsg" role="status"></p>
     </div>
     <div id="tgbox" hidden>
@@ -238,7 +238,7 @@ html.pdf #offline{display:none}
 const API='https://alerta.ina.gob.ar/a5';
 const OFF=0.40, FA=1.17, FB=0.68, THR=3.00, RED=3.50, LAG=60*60e3, TZ='America/Argentina/Buenos_Aires', H=3600e3;
 const CACHE_KEY='pdlp-cache-v1';
-const APP_VERSION='13 (25/12)';
+const APP_VERSION='14 (25/12)';
 const $=id=>document.getElementById(id);
 let view='pal', D=null;
 try{view=localStorage.getItem('pdlp-view')||'pal'}catch(e){}
@@ -639,7 +639,7 @@ async function pushOn(){
     if(!sub)sub=await conTope(reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)}),20000,'registrar este celular en Chrome');
     const r=await fetch(PUSH()+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});
     if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'HTTP '+r.status);
-    msg.textContent='Listo: avisos activados. Tocá “Probar” para ver cómo llegan.';
+    msg.textContent='Listo: avisos al instante activados. Tocá “Probar aviso al instante” para ver cómo llegan.';
   }catch(e){msg.textContent='No se pudieron activar los avisos ('+(e.message||e)+'). Probá de nuevo más tarde.'}
   finally{$('pushon').disabled=false;avisosUI()}
 }
