@@ -89,6 +89,7 @@ html.pdf header .wrap{grid-template-columns:minmax(0,1fr) auto}
 html.pdf .rows{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 html.pdf .cols{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 html.pdf #nowline{animation:none}
+.pknote{display:block;margin-top:8px;font-weight:600}
 html.pdf #offline{display:none}
 </style>
 </head>
@@ -132,16 +133,17 @@ html.pdf #offline{display:none}
   <p id="why"></p>
   <div class="rows">
     <div class="row">
-      <h3 id="pkTitle">Próximo pico previsto en CJNE</h3>
-      <b id="pkH">–</b>
-      <span id="pkWhen"></span>
-    </div>
-    <div class="row">
       <h3 id="nowT">Ahora</h3>
       <div class="pair">
         <div><b id="nowH">–</b><span id="nowHL"></span></div>
         <div id="nowWbox"><b id="nowW">–</b><span id="nowWL"></span></div>
       </div>
+    </div>
+    <div class="row">
+      <h3 id="pkTitle">Próximo pico previsto en CJNE</h3>
+      <b id="pkH">–</b>
+      <span id="pkWhen"></span>
+      <span id="pkNote" class="pknote" hidden></span>
     </div>
   </div>
 </div></section>
@@ -150,7 +152,7 @@ html.pdf #offline{display:none}
   <h2 id="chartTitle">Nivel previsto y medido</h2>
   <div class="fig"><svg id="chart" role="img" aria-label="Gráfico de nivel del río"></svg></div>
   <div class="legend">
-    <span><i style="background:var(--band)"></i>Banda probable (p05–p95)</span>
+    <span><i style="background:var(--band)"></i>Rango probable</span>
     <span><i style="background:var(--main);height:3px"></i>Pronóstico central</span>
     <span><i style="background:var(--obs);height:3px"></i>Medido en San Fernando</span>
     <span><i style="background:var(--bad);height:2px"></i>Rojo: 3,50 m en CJNE</span>
@@ -161,8 +163,8 @@ html.pdf #offline{display:none}
 <section class="band" style="padding-top:0"><div class="wrap cols">
   <div class="card">
     <h2>Pleamares, próximas 72 h</h2>
-    <div class="scroll"><table><thead><tr><th>Pleamar en SF</th><th>SF</th><th>Banda SF</th><th>CJNE</th></tr></thead><tbody id="peaks"></tbody></table></div>
-    <p class="mute">Alturas en metros. SF = San Fernando; la banda es el rango probable (p05–p95) en San Fernando.</p><p class="mute" id="run"></p>
+    <div class="scroll"><table><thead><tr><th>Pleamar en SF</th><th>SF</th><th>Rango SF</th><th>CJNE</th></tr></thead><tbody id="peaks"></tbody></table></div>
+    <p class="mute">Alturas en metros. SF = San Fernando; el rango va de lo más bajo a lo más alto que se espera en San Fernando.</p><p class="mute" id="run"></p>
   </div>
   <div class="card">
     <h2>Avisos oficiales</h2>
@@ -228,12 +230,6 @@ html.pdf #offline{display:none}
     <p class="formula">1,17 + 0,68 × SF<span>o</span>SF + 0,40 m</p>
     <p>El agua llega a CJNE <b>1 hora después</b> que a San Fernando.</p>
     <p class="mute">La primera cuenta sale de lecturas hechas en el club y es la que vale hasta SF 2,40 m. Desde ahí (unos 2,81 m en CJNE) se usa la segunda, por seguridad, porque todavía no hay lecturas del club con crecida.</p>
-    <table><thead><tr><th>San Fernando</th><th>CJNE</th><th></th></tr></thead><tbody>
-      <tr><td>1,00 m</td><td>1,85 m</td><td></td></tr>
-      <tr><td>2,00 m</td><td>2,53 m</td><td></td></tr>
-      <tr><td>2,60 m</td><td>3,00 m</td><td>amarillo</td></tr>
-      <tr class="hot"><td>3,10 m</td><td>3,50 m</td><td>rojo</td></tr>
-    </tbody></table>
   </div>
 </div></section>
 
@@ -476,19 +472,29 @@ function analyse(){
   if(D.sh&&D.sh.vigente)w.push('Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.');
   if(crec.length)w.push('El SMN tiene una alerta por crecida o sudestada para la zona ('+crec[0].where+').');
   if(pico>THR&&pico<=RED)w.push('El pronóstico central supera tu umbral de 3,00 m en CJNE: ≈'+m(pico)+' el '+day(tc(top))+' a las '+hm(tc(top))+'.');
-  if(hiPk)w.push('En el escenario alto (p95) se superarían 3,50 m en CJNE: ≈'+m(aCJ(hiPk.hi))+' el '+day(tc(hiPk))+' a las '+hm(tc(hiPk))+'.');
+  if(hiPk)w.push('En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈'+m(aCJ(hiPk.hi))+' el '+day(tc(hiPk))+' a las '+hm(tc(hiPk))+'.');
   const sobre=o&&o.v>o.hi, sobre3=o3&&o3.v>o3.hi, sube=o&&o.trend>0;
   const info=[];
-  if(sobre&&sobre3&&sube)w.push('El río medido viene por encima de la banda en dos lecturas seguidas y sigue subiendo ('+hm(o3.t)+' y '+hm(o.t)+', '+Math.round((o.v-o.hi)*100)+' cm sobre el escenario alto).');
-  else if(sobre&&sobre3)info.push('Río medido sobre la banda en dos lecturas seguidas ('+hm(o3.t)+' y '+hm(o.t)+'), pero ya no sube: sin aviso.');
-  else if(sobre)info.push('Río medido '+Math.round((o.v-o.hi)*100)+' cm sobre el escenario alto a las '+hm(o.t)+', primera lectura: se confirma o no en 3 horas.');
+  if(sobre&&sobre3&&sube)w.push('El río medido viene por encima de lo previsto en dos lecturas seguidas y sigue subiendo ('+hm(o3.t)+' y '+hm(o.t)+', '+Math.round((o.v-o.hi)*100)+' cm por encima de lo más alto previsto).');
+  else if(sobre&&sobre3)info.push('Río medido por encima de lo previsto en dos lecturas seguidas ('+hm(o3.t)+' y '+hm(o.t)+'), pero ya no sube: sin aviso.');
+  else if(sobre)info.push('Río medido '+Math.round((o.v-o.hi)*100)+' cm por encima de lo más alto previsto a las '+hm(o.t)+', primera lectura: se confirma o no en 3 horas.');
   if(vto.length)w.push('El SMN tiene una alerta por viento para la zona ('+vto[0].where+').');
   if(w.length&&level!=='bad')level='warn';
   why.push(...w,...info);
-  if(D.now-D.run>30*H)why.push('Ojo: el INA no publica corridas nuevas desde el '+day(D.run)+' '+hm(D.run)+'.');
+  if(D.now-D.run>30*H)why.push('Ojo: el INA no publica lecturas nuevas desde el '+day(D.run)+' '+hm(D.run)+'.');
   return{peaks,maxHi,o,wdays,level,why};
 }
 
+// Si el agua ya está más alta que el próximo pico previsto, se avisa debajo del pico.
+function pkNota(A,p){
+  const n=$('pkNote'),o=A.o;n.hidden=true;
+  if(!o||!isFinite(o.main))return;
+  const dif=Math.round((o.v-o.main)*100),sube=o.trend>0.005;
+  if(p&&o.v>p.v)n.textContent='⚠️ El agua ya está más alta que este pico previsto'+(sube?' y sigue subiendo':'')+': viene '+dif+' cm por encima del pronóstico del INA.';
+  else if(dif>=10)n.textContent='El río viene '+dif+' cm por encima del pronóstico del INA'+(sube?' y sigue subiendo':'')+': el pico podría ser más alto.';
+  else return;
+  n.hidden=false;
+}
 function render(){
   if(!D)return;
   const A=analyse(),pal=view==='pal';
@@ -502,6 +508,7 @@ function render(){
     $('pkH').textContent=m(conv(p.v));
     $('pkWhen').textContent=day(t1)+', a las '+hm(t1)+' · faltan '+(mins>=60?Math.floor(mins/60)+' h '+String(mins%60).padStart(2,'0')+' min':mins+' min');
   }else{$('pkH').textContent='–';$('pkWhen').textContent='Sin pleamares en el pronóstico de 72 h'}
+  pkNota(A,p);
   const nw=new Date();$('nowT').textContent='Ahora · '+day(nw)+' '+hm(nw);
   const last=D.obs.length?D.obs[D.obs.length-1]:null;
   const ob=!last?null:pal?(D.obs.filter(x=>x.t<=nw-LAG).pop()||null):last;
@@ -515,7 +522,7 @@ function render(){
   $('omtitle').textContent=D.wsrc+', CJNE: resumen por día';
   $('wsrc').textContent='Fuente: '+D.wsrc+' (modelo meteorológico), máximos de cada día. Solo informativo: para el semáforo cuenta el viento solo si el SMN emite una alerta para la zona.';
   $('peaks').innerHTML=A.peaks.map(p=>'<tr'+(aCJ(p.v)>THR?' class="hot"':'')+'><td>'+parts(p.t).weekday.replace('.','')+' '+parts(p.t).day+' · '+hm(p.t)+'</td><td>'+p.v.toFixed(2).replace('.',',')+'</td><td>'+p.lo.toFixed(2).replace('.',',')+'–'+p.hi.toFixed(2).replace('.',',')+'</td><td>'+aCJ(p.v).toFixed(2).replace('.',',')+'</td></tr>').join('')||'<tr><td colspan="4">Sin datos</td></tr>';
-  $('run').textContent='Corrida del INA: '+day(D.run)+' '+hm(D.run)+'. La hora de CJNE es 1 hora después de San Fernando.';
+  $('run').textContent='Lectura del INA: '+day(D.run)+' '+hm(D.run)+'. La hora de CJNE es 1 hora después de San Fernando.';
   $('wind').innerHTML=A.wdays.map(w=>'<tr><td>'+w.k+'</td><td>'+(w.dn||dirName(w.d))+'</td><td>'+Math.round(w.s)+' km/h</td><td>'+(isFinite(w.g)?Math.round(w.g)+' km/h':'–')+'</td></tr>').join('')||'<tr><td colspan="4">Sin datos</td></tr>';
   const hb=$('shnbox');
   hb.hidden=false;
@@ -533,7 +540,7 @@ function render(){
   else if(!D.al.length){sb.textContent='SMN: consultado el listado oficial de alertas a las '+hm(D.now)+'. Sin alertas vigentes para CABA, San Fernando, Tigre, Escobar ni CJNE.'}
   else{sb.innerHTML='<b>SMN: hay alerta para la zona.</b><br>'+D.al.map(a=>esc(a.ev||a.hd)+' ('+esc(a.where)+'): desde '+esc(day(a.on)+' '+hm(a.on))+' hasta '+esc(day(a.ex)+' '+hm(a.ex))+(a.desc?'. '+esc(a.desc.slice(0,220)):'')).join('<br>')}
   $('chartTitle').textContent=pal?'Nivel en CJNE (estimado)':'Nivel en San Fernando';
-  $('chartSrc').textContent=(pal?'Gráfico propio: datos del INA en San Fernando (pronóstico y mediciones), llevados a CJNE.':'Gráfico propio: datos del INA en San Fernando, sin ajustes.')+' Corrida '+day(D.run)+' '+hm(D.run)+'.';
+  $('chartSrc').textContent=(pal?'Gráfico propio: datos del INA en San Fernando (pronóstico y mediciones), llevados a CJNE.':'Gráfico propio: datos del INA en San Fernando, sin ajustes.')+' Lectura del INA: '+day(D.run)+' '+hm(D.run)+'.';
   draw();
 }
 
@@ -562,7 +569,7 @@ function draw(){
   if(hi.length&&lo.length)s+='<path d="'+path(hi)+'L'+lo.slice().reverse().map(p=>x(p.t).toFixed(1)+','+y(p.v).toFixed(1)).join('L')+'Z" fill="var(--band)"/>';
   const thr=view==='pal'?RED:RED-OFF;
   s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(thr)+'" y2="'+y(thr)+'" stroke="var(--bad)" stroke-width="2" stroke-dasharray="6 5"/>';
-  s+='<text x="'+(L+6)+'" y="'+(y(thr)-7)+'" style="fill:var(--bad)">'+(view==='pal'?'Rojo 3,50 m':'Equivale a 3,50 m en CJNE')+'</text>';
+  s+='<text x="'+(L+6)+'" y="'+(y(thr)-7)+'" style="fill:var(--bad)">'+(view==='pal'?'':'Equivale a 3,50 m en CJNE')+'</text>';
   s+='<path d="'+path(mn)+'" fill="none" stroke="var(--main)" stroke-width="2.5"/>';
   if(ob.length)s+='<path d="'+path(ob)+'" fill="none" stroke="var(--obs)" stroke-width="2"/>';
   s+='<line id="nowline" x1="'+x(+D.now)+'" x2="'+x(+D.now)+'" y1="'+T+'" y2="'+(Hh-B)+'" stroke="var(--ink)" stroke-width="1.5"/><text x="'+(x(+D.now)+5)+'" y="'+(T+14)+'">ahora</text>';
