@@ -162,8 +162,12 @@ def in_poly(lat, lon, poly):
 def local(tag): return tag.rsplit("}", 1)[-1]
 
 def smn(now):
-    t = get("https://ssl.smn.gob.ar/CAP/AR.php", timeout=30)
-    if not re.search(r"<rss|<channel", t, re.I): raise RuntimeError("respuesta inesperada")
+    for intento in range(3):
+        t = get("https://ssl.smn.gob.ar/CAP/AR.php", timeout=30)
+        if re.search(r"<rss|<channel", t, re.I): break
+        time.sleep(10)
+    else:
+        raise RuntimeError("respuesta inesperada (" + re.sub(r"\s+", " ", texto(t))[:80] + ")")
     links = [l.strip() for l in re.findall(r"<item>.*?<link>(.*?)</link>", t, re.S)]
     out, bad = [], 0
     def one(u):
@@ -410,10 +414,13 @@ def main():
     envio, tipo = False, None
     l_run = ut(last.get("corrida")) if last.get("corrida") else None
     l_emit = ut(last.get("emitido")) if last.get("emitido") else None
+    # Para decidir si avisar solo cuentan las alertas del SMN por crecida, sudestada o viento (las de tormenta no).
+    al_rel = [a for a in (al or []) if re.search(r"crecida|sudestada|viento", f"{a['ev']} {a['hd']} {a['desc']}", re.I)]
+    smn_rel = ("hay" if al_rel else "sin") if smn_d else last.get("smn", "nd")
     shn_id = (sh["title"] + "|" + (sh.get("sent") or "") + "|" + json.dumps(sh.get("sf"))) if sh and sh.get("vigente") else ""
     if A["level"] in ("warn", "bad"):
         c1 = l_run is None or run > l_run
-        c2 = (sh and sh.get("vigente") and last.get("shn") != "hay") or (al and last.get("smn") != "hay") \
+        c2 = (sh and sh.get("vigente") and last.get("shn") != "hay") or (al_rel and last.get("smn") != "hay") \
              or (shn_id and last.get("shn_id") and shn_id != last.get("shn_id")) or (last.get("nivel") in ("warn", "bad") and last.get("nivel") != A["level"]) \
              or last.get("nivel") not in ("warn", "bad")
         ex_ = A["exceso"]
@@ -436,7 +443,7 @@ def main():
         else:
             last.update({"corrida": iso(run), "emitido": iso(now), "nivel": A["level"], "exceso": A["exceso"],
                          "shn": (sh or {}).get("estado", "nd") if sh else last.get("shn", "nd"), "shn_id": shn_id,
-                         "smn": "hay" if al else ("sin" if smn_d else last.get("smn", "nd")), "texto": txt.split("\n")[0]})
+                         "smn": smn_rel, "texto": txt.split("\n")[0]})
         last["enviado"] = sent
         save(AVISO, last)
         cuerpo = "" if tipo == "cese" else " ".join(A["why"])[:300]
