@@ -202,6 +202,10 @@ html.pdf #offline{display:none}
           <option value="1">1 hora</option><option value="3" selected>3 horas</option><option value="6">6 horas</option><option value="12">12 horas</option>
         </select></p>
       <p><button class="btn2" id="bgon">Activar monitoreo</button> <button class="btn2 ghost" id="bgoff" hidden>Desactivar</button></p>
+      <div id="bgtest" hidden>
+        <p style="margin-bottom:0"><b>Probar</b></p>
+        <p><button class="btn2 ghost" id="bgnow">Probar ahora</button> <button class="btn2 ghost" id="bgbg">Probar con la app cerrada</button></p>
+      </div>
       <p class="mute" id="bgmsg" role="status"></p>
       <p class="mute" style="font-size:13px" id="bgver"></p>
       <p class="mute" style="font-size:13px">Android decide el momento exacto de cada revisión para cuidar la batería: puede tardar más que lo elegido, sobre todo si usás poco la app o tenés el ahorro de batería activado. Funciona con la app instalada (ícono en la pantalla de inicio).</p>
@@ -234,7 +238,7 @@ html.pdf #offline{display:none}
 const API='https://alerta.ina.gob.ar/a5';
 const OFF=0.40, FA=1.17, FB=0.68, THR=3.00, RED=3.50, LAG=60*60e3, TZ='America/Argentina/Buenos_Aires', H=3600e3;
 const CACHE_KEY='pdlp-cache-v1';
-const APP_VERSION='10 (25/12)';
+const APP_VERSION='11 (25/12)';
 const $=id=>document.getElementById(id);
 let view='pal', D=null;
 try{view=localStorage.getItem('pdlp-view')||'pal'}catch(e){}
@@ -660,11 +664,14 @@ async function bgUI(extra){
   const P=await prefs().catch(()=>({}));
   if(P.horas)$('bgh').value=String(P.horas);
   const on=!!P.on;
-  $('bgon').textContent=on?'Guardar cambio':'Activar monitoreo';$('bgoff').hidden=!on;
+  $('bgon').textContent=on?'Guardar cambio':'Activar monitoreo';$('bgoff').hidden=!on;$('bgtest').hidden=!on;
+  $('bgbg').textContent=P.prueba?'Prueba pendiente (cancelar)':'Probar con la app cerrada';
   const st=[];
   if(on){
     st.push('✅ Monitoreo ACTIVADO: revisa cada '+P.horas+' h'+(P.modo==='abierta'?' mientras la app está abierta ('+(P.motivo||'este teléfono no deja revisar con la app cerrada')+')':', aunque la app esté cerrada')+'.');
-    if(P.ultima)st.push('Última revisión: '+day(new Date(P.ultima))+' a las '+hm(new Date(P.ultima))+'.');
+    if(P.ultima)st.push('Última revisión: '+day(new Date(P.ultima))+' a las '+hm(new Date(P.ultima))+(P.ultimaFondo?' (la última con la app cerrada: '+day(new Date(P.ultimaFondo))+' '+hm(new Date(P.ultimaFondo))+')':'')+'.');
+    if(P.prueba)st.push('🧪 Prueba pendiente desde las '+hm(new Date(P.prueba))+': cerrá la app y esperá; te llega una notificación cuando Android haga la próxima revisión automática (con '+P.horas+' h elegida'+(P.horas>1?'s':'')+', suele llegar entre '+P.horas+' y '+(P.horas*2)+' h, a veces más).');
+    if(P.pruebaOk)st.push('🧪 La última prueba con la app cerrada funcionó: '+day(new Date(P.pruebaOk))+' a las '+hm(new Date(P.pruebaOk))+'.');
     if(Notification.permission!=='granted')st.push('⚠️ Pero las notificaciones están bloqueadas: habilitalas en Ajustes del teléfono → Apps → Mareas CJNE (o Chrome) → Notificaciones.');
   }else{
     st.push('Monitoreo desactivado.');
@@ -756,6 +763,17 @@ async function bgCheck(){
 }
 $('appver').textContent='Versión de la app: '+APP_VERSION+'.';$('bgver').textContent='Versión de la app: '+APP_VERSION+'.';
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)bgUI()});
+async function bgNow(){
+  try{const reg=await swListo();await reg.showNotification('🧪 Prueba del Monitor de mareas',{body:'Así te va a llegar cada aviso de crecida en CJNE.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'mareas-test',vibrate:[200,100,200]});bgUI('Notificación de prueba enviada: fijate arriba en la barra del celular.')}
+  catch(e){bgUI('No se pudo mostrar la notificación ('+(e.message||e)+'). Revisá que estén permitidas.')}
+}
+async function bgBg(){
+  const P=await prefs();
+  if(P.prueba){await prefs({...P,prueba:null});return bgUI('Prueba cancelada.')}
+  if(P.modo!=='fondo')return bgUI('Este celular no dejó activar la revisión con la app cerrada, así que esta prueba no va a llegar.');
+  await prefs({...P,prueba:new Date().toISOString(),pruebaOk:null});bgUI();
+}
+$('bgnow').onclick=bgNow;$('bgbg').onclick=bgBg;
 $('bgon').onclick=bgOn;$('bgoff').onclick=bgOff;bgUI();
 setInterval(()=>{if(!document.hidden)bgCheck().then(bgUI)},10*60e3);setTimeout(()=>bgCheck().then(()=>setTimeout(bgUI,3000)),5000);
 

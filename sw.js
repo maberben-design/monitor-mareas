@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra aunque no haya señal.
 // Los datos (INA, viento, avisos) no se guardan acá: siempre se piden nuevos, y la app guarda la última lectura buena por su cuenta.
-const VERSION = 'mareas-v10';
+const VERSION = 'mareas-v11';
 const SHELL = ['./', 'index.html', 'config.json', 'html-to-image.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/icon-180.png'];
 
 self.addEventListener('install', e => {
@@ -78,9 +78,23 @@ async function prefs(p) {
   if (p) { await c.put('prefs', new Response(JSON.stringify(p))); return p; }
   const r = await c.match('prefs'); return r ? r.json() : {};
 }
-async function revisar() {
+async function revisar(fondo) {
   const P = await prefs();
   if (!P.on) return;
+  const ahora = new Date();
+  if (fondo) {
+    P.ultimaFondo = ahora.toISOString();
+    // Prueba pedida desde la app: confirma que Android despertó la app con la app cerrada.
+    if (P.prueba) {
+      const hh = new Intl.DateTimeFormat('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(ahora);
+      await self.registration.showNotification('🧪 Prueba: la revisión automática funciona', {
+        body: 'Android revisó el río a las ' + hh + ' con la app cerrada. Así te va a llegar un aviso de crecida.',
+        tag: 'mareas-test', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', vibrate: [200, 100, 200], data: { url: './' }
+      });
+      P.prueba = null; P.pruebaOk = ahora.toISOString();
+    }
+    await prefs(P);
+  }
   let E = null;
   try { const r = await fetch('data/estado.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) E = await r.json(); } catch (e) { }
   const now = new Date().toISOString();
@@ -102,5 +116,5 @@ async function revisar() {
   }
   await prefs({ ...P, ultima: now, visto: nuevo ? ua.emitido : P.visto });
 }
-self.addEventListener('periodicsync', e => { if (e.tag === 'mareas') e.waitUntil(revisar()); });
+self.addEventListener('periodicsync', e => { if (e.tag === 'mareas') e.waitUntil(revisar(true)); });
 self.addEventListener('message', e => { if (e.data === 'revisar') e.waitUntil(revisar()); });
