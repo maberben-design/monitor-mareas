@@ -238,7 +238,7 @@ html.pdf #offline{display:none}
 const API='https://alerta.ina.gob.ar/a5';
 const OFF=0.40, FA=1.17, FB=0.68, THR=3.00, RED=3.50, LAG=60*60e3, TZ='America/Argentina/Buenos_Aires', H=3600e3;
 const CACHE_KEY='pdlp-cache-v1';
-const APP_VERSION='12 (25/12)';
+const APP_VERSION='13 (25/12)';
 const $=id=>document.getElementById(id);
 let view='pal', D=null;
 try{view=localStorage.getItem('pdlp-view')||'pal'}catch(e){}
@@ -628,15 +628,15 @@ async function avisosUI(){
   else if(Notification.permission==='denied')$('pushmsg').textContent='Las notificaciones están bloqueadas para esta app. Habilitalas en Ajustes del teléfono → Apps → Chrome (o Mareas CJNE) → Notificaciones, y volvé a tocar “Activar avisos”.';
 }
 async function pushOn(){
+  // Sin permiso todavía: se pasa por la pantalla que explica el pedido de Chrome (después se activa todo junto).
+  if(Notification.permission!=='granted')return bgOn();
   const msg=$('pushmsg');$('pushon').disabled=true;msg.textContent='Activando…';
   try{
-    const perm=await Notification.requestPermission();
-    if(perm!=='granted'){msg.textContent='Sin permiso para notificaciones: no se activaron los avisos.';return}
-    const reg=await navigator.serviceWorker.ready;
-    const {key}=await (await fetch(PUSH()+'/vapid',{cache:'no-store'})).json();
+    const reg=await swListo();
+    const {key}=await conTope(fetch(PUSH()+'/vapid',{cache:'no-store'}).then(r=>r.json()),15000,'contactar el servidor de avisos');
     let sub=await reg.pushManager.getSubscription();
     if(sub&&sub.options&&sub.options.applicationServerKey){const a=new Uint8Array(sub.options.applicationServerKey),b=b64(key);if(a.length!==b.length||a.some((x,i)=>x!==b[i])){await sub.unsubscribe();sub=null}}
-    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)});
+    if(!sub)sub=await conTope(reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)}),20000,'registrar este celular en Chrome');
     const r=await fetch(PUSH()+'/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:sub.endpoint})});
     if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'HTTP '+r.status);
     msg.textContent='Listo: avisos activados. Tocá “Probar” para ver cómo llegan.';
@@ -699,7 +699,7 @@ async function permGo(){
   if(!$('perm1').hidden)$('perm1').querySelector('p b').textContent='Esperando… mirá abajo de la pantalla y tocá “Permitir”.';
   const perm=await pedirPermiso();
   $('permgo').disabled=$('permretry').disabled=false;
-  if(perm==='granted'){dlg(0);await activar();return}
+  if(perm==='granted'){dlg(0);await activar();if(CFG.push&&pushOK())await pushOn();return}
   dlg(2);
   $('perm2t').innerHTML=perm==='denied'?'<b>Las notificaciones quedaron bloqueadas para esta app.</b> Hay que permitirlas a mano (abajo) o desde Chrome.':'<b>Chrome no recibió respuesta.</b> Seguramente el aviso apareció abajo y se fue antes de que lo vieras.';
   $('permretry').hidden=perm==='denied';
