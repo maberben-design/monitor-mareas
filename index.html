@@ -181,6 +181,7 @@ html.pdf #offline{display:none}
         </select></p>
       <p><button class="btn2" id="bgon">Activar monitoreo</button> <button class="btn2 ghost" id="bgoff" hidden>Desactivar</button></p>
       <p class="mute" id="bgmsg" role="status"></p>
+      <p class="mute" style="font-size:13px" id="bgver"></p>
       <p class="mute" style="font-size:13px">Android decide el momento exacto de cada revisión para cuidar la batería: puede tardar más que lo elegido, sobre todo si usás poco la app o tenés el ahorro de batería activado. Funciona con la app instalada (ícono en la pantalla de inicio).</p>
     </div>
     <div id="pushbox" hidden>
@@ -202,6 +203,7 @@ html.pdf #offline{display:none}
   <p id="updated">Se actualiza sola cada 10 minutos mientras la app está abierta, y cada vez que la volvés a abrir.</p>
   <p>Semáforo: rojo si el pico central del INA en las próximas 72 h supera 3,50 m en CJNE; amarillo si hay aviso o alerta de crecida vigente del SHN, alerta del SMN por crecida, sudestada o viento en la zona, pico central sobre 3,00 m, escenario alto (p95) sobre 3,50 m, o el río medido viene por encima de la banda en dos lecturas seguidas (3 horas de diferencia) y sigue subiendo. Es una estimación práctica, no un dato oficial.</p>
   <p id="formula" style="font-size:12px"></p>
+  <p id="appver" style="font-size:12px"></p>
 </div></footer>
 
 <script src="html-to-image.js"></script>
@@ -210,6 +212,7 @@ html.pdf #offline{display:none}
 const API='https://alerta.ina.gob.ar/a5';
 const OFF=0.40, FA=1.17, FB=0.68, THR=3.00, RED=3.50, LAG=60*60e3, TZ='America/Argentina/Buenos_Aires', H=3600e3;
 const CACHE_KEY='pdlp-cache-v1';
+const APP_VERSION='7 (25/12)';
 const $=id=>document.getElementById(id);
 let view='pal', D=null;
 try{view=localStorage.getItem('pdlp-view')||'pal'}catch(e){}
@@ -680,6 +683,7 @@ async function bgOff(){
 async function bgCheck(){
   try{const P=await prefs();if(!P.on||Notification.permission!=='granted')return;const reg=await navigator.serviceWorker.ready;reg.active&&reg.active.postMessage('revisar')}catch(e){}
 }
+$('appver').textContent='Versión de la app: '+APP_VERSION+'.';$('bgver').textContent='Versión de la app: '+APP_VERSION+'.';
 $('bgon').onclick=bgOn;$('bgoff').onclick=bgOff;bgUI();
 setInterval(()=>{if(!document.hidden)bgCheck().then(bgUI)},10*60e3);setTimeout(()=>bgCheck().then(()=>setTimeout(bgUI,3000)),5000);
 
@@ -691,7 +695,12 @@ let installEvt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('install').hidden=false});
 $('install').onclick=async()=>{if(!installEvt)return;installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;$('install').hidden=true};
 addEventListener('appinstalled',()=>{$('install').hidden=true});
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(e=>console.error(e)));
+if('serviceWorker' in navigator){
+  addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(e=>console.error(e)));
+  // Cuando llega una versión nueva de la app, se recarga sola una vez.
+  let had=!!navigator.serviceWorker.controller,reloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloaded){reloaded=true;location.reload()}had=true});
+}
 
 setView(view);
 load().catch(e=>console.error(e));

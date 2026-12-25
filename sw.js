@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra aunque no haya señal.
 // Los datos (INA, viento, avisos) no se guardan acá: siempre se piden nuevos, y la app guarda la última lectura buena por su cuenta.
-const VERSION = 'mareas-v6';
+const VERSION = 'mareas-v7';
 const SHELL = ['./', 'index.html', 'config.json', 'html-to-image.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/icon-180.png'];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,8 @@ self.addEventListener('fetch', e => {
   // Página y archivos propios: primero la red (para tener siempre la última versión), si no hay señal, la copia guardada.
   if (url.origin === location.origin) {
     e.respondWith(
-      fetch(req).then(res => {
+      // no-cache: siempre se pregunta al servidor si hay una versión nueva (GitHub deja guardar 10 minutos).
+      fetch(req, { cache: 'no-cache' }).then(res => {
         if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
         return res;
       }).catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html')))
