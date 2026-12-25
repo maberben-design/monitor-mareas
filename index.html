@@ -168,7 +168,7 @@ html.pdf #offline{display:none}
 <footer class="band"><div class="wrap">
   <p id="pdfmsg" class="mute" role="status"></p>
   <p id="updated">Se actualiza sola cada 10 minutos mientras la app está abierta, y cada vez que la volvés a abrir.</p>
-  <p>Semáforo: rojo si el pico central del INA en las próximas 72 h supera 3,50 m en CJNE; amarillo si hay aviso o alerta de crecida vigente del SHN, alerta del SMN por crecida, sudestada o viento en la zona, pico central sobre 3,00 m, escenario alto (p95) sobre 3,50 m, o el río medido viene por encima de la banda y subiendo. Es una estimación práctica, no un dato oficial.</p>
+  <p>Semáforo: rojo si el pico central del INA en las próximas 72 h supera 3,50 m en CJNE; amarillo si hay aviso o alerta de crecida vigente del SHN, alerta del SMN por crecida, sudestada o viento en la zona, pico central sobre 3,00 m, escenario alto (p95) sobre 3,50 m, o el río medido viene por encima de la banda en dos lecturas seguidas (3 horas de diferencia) y sigue subiendo. Es una estimación práctica, no un dato oficial.</p>
   <p id="formula" style="font-size:12px"></p>
 </div></footer>
 
@@ -209,7 +209,8 @@ function series(raw){
   return out;
 }
 function at(arr,t){
-  if(!arr||!arr.length)return NaN;
+  // Fuera de la serie no hay valor (así una corrida más nueva que la lectura no cuenta para la regla de las dos lecturas).
+  if(!arr||!arr.length||t<arr[0].t||t>arr[arr.length-1].t)return NaN;
   for(let i=1;i<arr.length;i++){if(arr[i].t>=t){const a=arr[i-1],b=arr[i],f=(t-a.t)/(b.t-a.t);return a.v+(b.v-a.v)*Math.max(0,Math.min(1,f))}}
   return NaN;
 }
@@ -332,7 +333,7 @@ async function load(){
   const now=new Date();
   const ts=new Date(now-24*H).toISOString().slice(0,19)+'Z', te=now.toISOString().slice(0,19)+'Z';
   const [fc,ob,wf,wn,al,sh]=await Promise.allSettled([
-    getJSON(API+'/sim/calibrados/432/corridas/last?series_id=26202&includeProno=true&group_by_qualifier=true'),
+    getJSON(API+'/sim/calibrados/432/corridas/last?series_id=26202&includeProno=true&group_by_qualifier=true&timestart='+new Date(Math.floor(+now/H)*H-3*H).toISOString().slice(0,19)+'Z&timeend='+new Date(Math.floor(+now/H)*H+73*H).toISOString().slice(0,19)+'Z'),
     getJSON(API+'/getObservaciones?tipo=puntual&series_id=52&timestart='+ts+'&timeend='+te),
     windForecast(),windNow(),smnAlerts(),shnAlerts()
   ]);
@@ -366,6 +367,9 @@ function analyse(){
   const last=obs[obs.length-1];
   let o=null;
   if(last){const prev=obs.filter(x=>x.t<=last.t-25*60e3).pop();o={...last,trend:prev?last.v-prev.v:0,main:at(mn,last.t),lo:at(S.p05,last.t),hi:at(S.p95,last.t)}}
+  // Regla del 24/12: la lectura de 3 horas antes (la de la revisión anterior) también tiene que estar sobre el p95 de la corrida actual.
+  let o3=null;
+  if(last){const c=obs.filter(x=>x.t<=+last.t-3*H+15*60e3).pop();if(c&&+last.t-c.t<=3.5*H)o3={...c,hi:at(S.p95,c.t)}}
   const days={};
   for(const w of wind){if(w.t<now-3*H)continue;const k=day(w.t);(days[k]=days[k]||[]).push(w)}
   const wdays=Object.entries(days).slice(0,3).map(([k,a])=>{const mx=a.reduce((x,y)=>y.s>x.s?y:x);return{k,s:mx.s,d:mx.d,g:Math.max(...a.map(x=>x.g))}});
@@ -380,10 +384,14 @@ function analyse(){
   if(crec.length)w.push('El SMN tiene una alerta por crecida o sudestada para la zona ('+crec[0].where+').');
   if(pico>THR&&pico<=RED)w.push('El pronóstico central supera tu umbral de 3,00 m en CJNE: ≈'+m(pico)+' el '+day(tc(top))+' a las '+hm(tc(top))+'.');
   if(hiPk)w.push('En el escenario alto (p95) se superarían 3,50 m en CJNE: ≈'+m(aCJ(hiPk.hi))+' el '+day(tc(hiPk))+' a las '+hm(tc(hiPk))+'.');
-  if(o&&o.v>o.hi&&o.trend>0)w.push('El río medido viene por encima de la banda y subiendo: sudestada más fuerte o adelantada.');
+  const sobre=o&&o.v>o.hi, sobre3=o3&&o3.v>o3.hi, sube=o&&o.trend>0;
+  const info=[];
+  if(sobre&&sobre3&&sube)w.push('El río medido viene por encima de la banda en dos lecturas seguidas y sigue subiendo ('+hm(o3.t)+' y '+hm(o.t)+', '+Math.round((o.v-o.hi)*100)+' cm sobre el escenario alto).');
+  else if(sobre&&sobre3)info.push('Río medido sobre la banda en dos lecturas seguidas ('+hm(o3.t)+' y '+hm(o.t)+'), pero ya no sube: sin aviso.');
+  else if(sobre)info.push('Río medido '+Math.round((o.v-o.hi)*100)+' cm sobre el escenario alto a las '+hm(o.t)+', primera lectura: se confirma o no en 3 horas.');
   if(vto.length)w.push('El SMN tiene una alerta por viento para la zona ('+vto[0].where+').');
   if(w.length&&level!=='bad')level='warn';
-  why.push(...w);
+  why.push(...w,...info);
   if(D.now-D.run>30*H)why.push('Ojo: el INA no publica corridas nuevas desde el '+day(D.run)+' '+hm(D.run)+'.');
   return{peaks,maxHi,o,wdays,level,why};
 }
