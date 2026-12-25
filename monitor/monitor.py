@@ -248,19 +248,19 @@ def analizar(now, run, S, obs, sh, al):
     if sh and sh.get("vigente"): w.append("Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.")
     if crec: w.append(f"El SMN tiene una alerta por crecida o sudestada para la zona ({crec[0]['where']}).")
     if pico is not None and THR < pico <= RED: w.append(f"El pronóstico central supera el umbral de 3,00 m en CJNE: ≈{m(pico)} el {dia(tc(top))} a las {hm(tc(top))}.")
-    if hi_pk: w.append(f"En el escenario alto (p95) se superarían 3,50 m en CJNE: ≈{m(cj(hi_pk['hi']))} el {dia(tc(hi_pk))} a las {hm(tc(hi_pk))}.")
+    if hi_pk: w.append(f"En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈{m(cj(hi_pk['hi']))} el {dia(tc(hi_pk))} a las {hm(tc(hi_pk))}.")
     sobre = bool(o and math.isfinite(o["hi"]) and o["v"] > o["hi"])
     sobre3 = bool(o3 and math.isfinite(o3["hi"]) and o3["v"] > o3["hi"])
     sube = bool(o and o["trend"] > 0)
     dos = sobre and sobre3 and sube
-    if dos: w.append(f"El río medido viene por encima de la banda en dos lecturas seguidas y sigue subiendo ({hm(o3['t'])} y {hm(o['t'])}, {cm(o['v'] - o['hi'])} sobre el escenario alto).")
-    elif sobre and sobre3: info.append(f"Río medido sobre la banda en dos lecturas seguidas ({hm(o3['t'])} y {hm(o['t'])}), pero ya no sube: sin aviso.")
-    elif sobre: info.append(f"Río medido {cm(o['v'] - o['hi'])} sobre el escenario alto a las {hm(o['t'])}, primera lectura: se confirma o no en 3 horas.")
+    if dos: w.append(f"El río medido viene por encima de lo previsto en dos lecturas seguidas y sigue subiendo ({hm(o3['t'])} y {hm(o['t'])}, {cm(o['v'] - o['hi'])} por encima de lo más alto previsto).")
+    elif sobre and sobre3: info.append(f"Río medido por encima de lo previsto en dos lecturas seguidas ({hm(o3['t'])} y {hm(o['t'])}), pero ya no sube: sin aviso.")
+    elif sobre: info.append(f"Río medido {cm(o['v'] - o['hi'])} por encima de lo más alto previsto a las {hm(o['t'])}, primera lectura: se confirma o no en 3 horas.")
     if vto: w.append(f"El SMN tiene una alerta por viento para la zona ({vto[0]['where']}).")
     if w and level != "bad": level = "warn"
     why += w
     viejo = now - run > timedelta(hours=30)
-    if viejo: info.append(f"Ojo: el INA no publica corridas nuevas desde el {dia(run)} {hm(run)}.")
+    if viejo: info.append(f"Ojo: el INA no publica lecturas nuevas desde el {dia(run)} {hm(run)}.")
     oficial = bool((sh and sh.get("vigente")) or crec)
     return {"peaks": peaks, "top": top, "pico": pico, "o": o, "o3": o3, "exceso": exceso, "level": level,
             "why": why, "info": info, "oficial": oficial, "viejo": viejo, "dos": dos}
@@ -292,7 +292,7 @@ def mensaje(now, run, A, sh, smn_d, V, tipo):
     lines.append("")
     if top:
         lines.append("🌊 PRÓXIMO PICO")
-        band = f" (banda {m(top['lo'])}–{m(top['hi'])})" if math.isfinite(top["lo"]) and math.isfinite(top["hi"]) else ""
+        band = f" (rango {m(top['lo'])}–{m(top['hi'])})" if math.isfinite(top["lo"]) and math.isfinite(top["hi"]) else ""
         lines.append(f"• San Fernando: {m(top['v'])} – {dia(top['t'])} {hm(top['t'])}{band}")
         c = cj(top["v"])
         lines.append(f"• CJNE (1 h después): ≈{m(c)} – {hm(top['t'] + LAG)}")
@@ -326,8 +326,8 @@ def mensaje(now, run, A, sh, smn_d, V, tipo):
         lines.append("💨 VIENTO (Open-Meteo)")
         for w in V["dias"][:2]: lines.append(f"• {w['dia']}: {w['dir']}, {w['vel']} km/h, ráfagas {w['raf']} km/h")
         lines.append("")
-    if A["viejo"]: lines.append(f"⚠️ El INA no publica corridas nuevas desde el {dia(run)} {hm(run)}"); lines.append("")
-    lines.append(f"📡 INA, corrida del {dia(run)} {hm(run)} (hora argentina): https://www.ina.gob.ar/delta/index.php?seccion=12")
+    if A["viejo"]: lines.append(f"⚠️ El INA no publica lecturas nuevas desde el {dia(run)} {hm(run)}"); lines.append("")
+    lines.append(f"📡 INA, lectura del {dia(run)} {hm(run)} (hora argentina): https://www.ina.gob.ar/delta/index.php?seccion=12")
     if sh and sh.get("vigente"): lines.append("SHN: https://www.hidro.gov.ar/oceanografia/AACRIOPLA.asp")
     app = os.environ.get("APP_URL", "").strip()
     if app: lines.append(f"📱 App: {app}")
@@ -375,7 +375,7 @@ def main():
             fuentes.append({"nombre": nombre, "ok": False, "txt": str(e)[:300]}); return None
 
     with ThreadPoolExecutor(5) as ex:
-        f_fc, f_ob = ex.submit(lambda: tomar("INA, pronóstico San Fernando", lambda: ina_prono(now), lambda r: f"corrida {dia(r[0])} {hm(r[0])}")), \
+        f_fc, f_ob = ex.submit(lambda: tomar("INA, pronóstico San Fernando", lambda: ina_prono(now), lambda r: f"lectura {dia(r[0])} {hm(r[0])}")), \
                      ex.submit(lambda: tomar("INA, altura medida San Fernando", lambda: ina_medido(now), lambda r: f"{len(r)} lecturas en 24 h"))
         f_sh = ex.submit(lambda: tomar("SHN, avisos de crecida", shn, lambda r: ("AVISO/ALERTA VIGENTE" if r["vigente"] else "cese" if r["cese"] else "sin avisos vigentes") + f" ({r['src']})"))
         f_sm = ex.submit(lambda: tomar("SMN, alertas (feed CAP)", lambda: smn(now), lambda r: f"{len(r['items'])} alerta(s) para la zona, {r['n']} en el país"))
