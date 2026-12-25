@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra aunque no haya señal.
 // Los datos (INA, viento, avisos) no se guardan acá: siempre se piden nuevos, y la app guarda la última lectura buena por su cuenta.
-const VERSION = 'mareas-v4';
+const VERSION = 'mareas-v5';
 const SHELL = ['./', 'index.html', 'config.json', 'html-to-image.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/icon-180.png'];
 
 self.addEventListener('install', e => {
@@ -8,7 +8,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('mareas-v') && k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', e => {
@@ -68,3 +68,38 @@ self.addEventListener('notificationclick', e => {
     return self.clients.openWindow('./');
   })());
 });
+
+// ---------- Monitoreo en este celular ----------
+// Chrome despierta la app cada tantas horas (sincronización periódica). Se leen los datos del robot
+// (data/estado.json) y, si hay un aviso nuevo, se muestra la notificación.
+async function prefs(p) {
+  const c = await caches.open('mareas-prefs');
+  if (p) { await c.put('prefs', new Response(JSON.stringify(p))); return p; }
+  const r = await c.match('prefs'); return r ? r.json() : {};
+}
+async function revisar() {
+  const P = await prefs();
+  if (!P.on) return;
+  let E = null;
+  try { const r = await fetch('data/estado.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) E = await r.json(); } catch (e) { }
+  const now = new Date().toISOString();
+  if (!E) { await prefs({ ...P, ultima: now }); return; }
+  const ua = E.ultimo_aviso;
+  const nuevo = ua && ua.emitido && (!P.visto || Date.parse(ua.emitido) > Date.parse(P.visto));
+  const viejo = Date.now() - Date.parse(E.revisado || E.leido) > 12 * 3600e3;
+  if (nuevo) {
+    await self.registration.showNotification(ua.texto || 'Monitor de mareas - CJNE', {
+      body: (ua.cuerpo ? ua.cuerpo + ' ' : '') + 'Tocá para ver el detalle.', tag: 'mareas', renotify: true,
+      icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', vibrate: [200, 100, 200], data: { url: './' }
+    });
+  } else if (viejo && !(P.avisoViejo && Date.now() - Date.parse(P.avisoViejo) < 24 * 3600e3)) {
+    await self.registration.showNotification('Monitor de mareas - CJNE', {
+      body: 'El monitor en la nube no actualiza los datos desde hace más de 12 horas. Abrí la app para ver el pronóstico directo del INA.',
+      tag: 'mareas-viejo', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: './' }
+    });
+    P.avisoViejo = now;
+  }
+  await prefs({ ...P, ultima: now, visto: nuevo ? ua.emitido : P.visto });
+}
+self.addEventListener('periodicsync', e => { if (e.tag === 'mareas') e.waitUntil(revisar()); });
+self.addEventListener('message', e => { if (e.data === 'revisar') e.waitUntil(revisar()); });

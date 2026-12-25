@@ -168,12 +168,23 @@ html.pdf #offline{display:none}
   </div>
 </div></section>
 
-<section class="band" id="avisos" style="padding-top:0" hidden><div class="wrap">
+<section class="band" id="avisos" style="padding-top:0"><div class="wrap">
   <div class="card">
     <h2>Avisos al celular</h2>
-    <p>Un monitor en la nube revisa el río cada 30 minutos, aunque nadie tenga la app abierta. Cuando hay riesgo de crecida en CJNE (semáforo amarillo o rojo, o cuando el SHN levanta su aviso) te puede avisar. Elegí una forma, o las dos:</p>
+    <p>Un monitor en la nube revisa el río cada 30 minutos, aunque nadie tenga la app abierta. Cuando hay riesgo de crecida en CJNE (semáforo amarillo o rojo, o cuando el SHN levanta su aviso) emite un aviso, y la app te lo puede hacer llegar al celular.</p>
+    <div id="bgbox">
+      <h3 class="wh">Monitoreo en este celular</h3>
+      <p class="mute" id="bgtxt">La app revisa sola cada tantas horas, aunque esté cerrada, y te manda una notificación si hay un aviso nuevo de crecida. No hace falta cuenta ni otra app.</p>
+      <p><label for="bgh" style="font-weight:600">Revisar cada </label>
+        <select id="bgh" style="font:600 16px Barlow,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)">
+          <option value="1">1 hora</option><option value="3" selected>3 horas</option><option value="6">6 horas</option><option value="12">12 horas</option>
+        </select></p>
+      <p><button class="btn2" id="bgon">Activar monitoreo</button> <button class="btn2 ghost" id="bgoff" hidden>Desactivar</button></p>
+      <p class="mute" id="bgmsg" role="status"></p>
+      <p class="mute" style="font-size:13px">Android decide el momento exacto de cada revisión para cuidar la batería: puede tardar más que lo elegido, sobre todo si usás poco la app o tenés el ahorro de batería activado. Funciona con la app instalada (ícono en la pantalla de inicio).</p>
+    </div>
     <div id="pushbox" hidden>
-      <h3 class="wh">En esta app</h3>
+      <h3 class="wh">Notificaciones al instante</h3>
       <p class="mute" id="pushtxt">La notificación llega como la de cualquier app, aunque la tengas cerrada. No hace falta cuenta ni dar datos.</p>
       <p class="tools2"><button class="btn2" id="pushon">Activar avisos</button> <button class="btn2 ghost" id="pushtest" hidden>Probar</button> <button class="btn2 ghost" id="pushoff" hidden>Desactivar</button></p>
       <p class="mute" id="pushmsg" role="status"></p>
@@ -579,7 +590,6 @@ async function pushSub(){if(!pushOK())return null;const r=await navigator.servic
 async function avisosUI(){
   $('tgbox').hidden=!CFG.telegram;if(CFG.telegram)$('tglink').href=CFG.telegram;
   $('pushbox').hidden=!CFG.push;
-  $('avisos').hidden=!CFG.telegram&&!CFG.push;
   if(!CFG.push)return;
   if(!pushOK()){$('pushon').hidden=true;$('pushtxt').textContent='Este navegador no permite notificaciones de páginas web. En Android usá Chrome; en iPhone, primero instalá la app (Compartir → Agregar a inicio) y abrila desde el ícono.';return}
   const sub=await pushSub().catch(()=>null);
@@ -617,6 +627,50 @@ async function pushTest(){
   catch(e){msg.textContent='No se pudo mandar la prueba ('+(e.message||e)+').'}
   finally{$('pushtest').disabled=false}
 }
+// ---------- Monitoreo en este celular (sincronización periódica de Chrome) ----------
+async function prefs(p){const c=await caches.open('mareas-prefs');if(p){await c.put('prefs',new Response(JSON.stringify(p)));return p}const r=await c.match('prefs');return r?r.json():{}}
+async function bgUI(){
+  const ok='serviceWorker' in navigator&&'Notification' in window&&'caches' in window;
+  if(!ok){$('bgbox').hidden=true;return}
+  const P=await prefs().catch(()=>({}));
+  if(P.horas)$('bgh').value=String(P.horas);
+  const on=!!P.on&&Notification.permission==='granted';
+  $('bgon').textContent=on?'Guardar cambio':'Activar monitoreo';$('bgoff').hidden=!on;
+  const st=[];
+  if(on)st.push('Monitoreo activado: revisa cada '+P.horas+' h'+(P.modo==='abierta'?' mientras la app está abierta (este teléfono no permite revisar con la app cerrada)':'')+'.');
+  if(on&&P.ultima)st.push('Última revisión: '+day(new Date(P.ultima))+' a las '+hm(new Date(P.ultima))+'.');
+  if(!on&&Notification.permission==='denied')st.push('Las notificaciones están bloqueadas para esta app. Habilitalas en Ajustes del teléfono → Apps → Mareas CJNE (o Chrome) → Notificaciones.');
+  $('bgmsg').textContent=st.join(' ');
+}
+async function bgOn(){
+  const msg=$('bgmsg'),horas=+$('bgh').value;$('bgon').disabled=true;
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=='granted'){msg.textContent='Sin permiso para notificaciones: no se activó el monitoreo.';return}
+    const reg=await navigator.serviceWorker.ready;
+    let modo='abierta';
+    if('periodicSync' in reg){
+      let st='granted';try{st=(await navigator.permissions.query({name:'periodic-background-sync'})).state}catch(e){}
+      if(st==='granted'){await reg.periodicSync.register('mareas',{minInterval:horas*3600e3});modo='fondo'}
+    }
+    // Se toma el aviso vigente como ya visto: solo se notifican los avisos nuevos.
+    const E=await robot();const P=await prefs();
+    await prefs({...P,on:true,horas,modo,visto:P.visto||(E&&E.ultimo_aviso&&E.ultimo_aviso.emitido)||null,ultima:new Date().toISOString()});
+    await reg.showNotification('Monitor de mareas - CJNE',{body:'Monitoreo activado: te aviso acá si hay riesgo de crecida en CJNE.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'mareas-test'});
+  }catch(e){msg.textContent='No se pudo activar el monitoreo ('+(e.message||e)+').'}
+  finally{$('bgon').disabled=false;bgUI()}
+}
+async function bgOff(){
+  try{const reg=await navigator.serviceWorker.ready;if('periodicSync' in reg)await reg.periodicSync.unregister('mareas');const P=await prefs();await prefs({...P,on:false})}catch(e){}
+  $('bgmsg').textContent='Monitoreo desactivado.';bgUI();
+}
+// Con la app abierta también se revisa: si el robot emitió un aviso nuevo, se notifica igual que en segundo plano.
+async function bgCheck(){
+  try{const P=await prefs();if(!P.on||Notification.permission!=='granted')return;const reg=await navigator.serviceWorker.ready;reg.active&&reg.active.postMessage('revisar')}catch(e){}
+}
+$('bgon').onclick=bgOn;$('bgoff').onclick=bgOff;bgUI();
+setInterval(()=>{if(!document.hidden)bgCheck().then(bgUI)},10*60e3);setTimeout(()=>bgCheck().then(()=>setTimeout(bgUI,3000)),5000);
+
 $('pushon').onclick=pushOn;$('pushoff').onclick=pushOff;$('pushtest').onclick=pushTest;
 fetch('config.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).then(c=>{for(const k of ['push','telegram'])if(c&&c[k])CFG[k]=c[k];avisosUI()}).catch(()=>{});
 
