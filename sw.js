@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra aunque no haya señal.
 // Los datos (INA, viento, avisos) no se guardan acá: siempre se piden nuevos, y la app guarda la última lectura buena por su cuenta.
-const VERSION = 'mareas-v15';
+const VERSION = 'mareas-v16';
 const SHELL = ['./', 'index.html', 'config.json', 'html-to-image.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/icon-180.png'];
 
 self.addEventListener('install', e => {

@@ -9,6 +9,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mareas CJNE">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -67,9 +70,9 @@ a{color:var(--main)}
 .btn2{display:inline-flex;align-items:center;font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--river);background:var(--river);color:#fff;cursor:pointer;text-decoration:none;margin:4px 6px 4px 0}
 .btn2.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
 .btn2:disabled{opacity:.6}
-#propuesta{background:#ffd34d;color:#0b3a4f;padding:10px max(5vw,16px)}
-#propuesta .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}#propuesta span{flex:1 1 16em}
-#propuesta .btn2.ghost{color:#0b3a4f;border-color:#0b3a4f}
+#propuesta,#iosinst{background:#ffd34d;color:#0b3a4f;padding:10px max(5vw,16px)}
+#propuesta .wrap,#iosinst .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}#propuesta span,#iosinst span{flex:1 1 16em}
+#propuesta .btn2.ghost,#iosinst .btn2.ghost{color:#0b3a4f;border-color:#0b3a4f}
 #permdlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;z-index:10;padding:max(16px,env(safe-area-inset-top)) 16px 16px;overflow:auto}
 #permdlg[hidden]{display:none!important}
 #permdlg .dlg{background:var(--bg);color:var(--ink);border-radius:12px;padding:20px;max-width:520px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.4)}
@@ -112,6 +115,7 @@ html.pdf #offline{display:none}
 </div></header>
 <p id="offline" role="status" hidden></p>
 <div id="propuesta" hidden><div class="wrap"><span>🔔 <b>Activá los avisos de crecida</b>: la app te avisa en el celular si hay riesgo en CJNE.</span> <button class="btn2" id="propon">Activar</button> <button class="btn2 ghost" id="propno" aria-label="Ahora no">Ahora no</button></div></div>
+<div id="iosinst" hidden><div class="wrap"><span>📲 <b>Instalá la app en tu iPhone</b> para recibir los avisos de crecida: tocá <b>Compartir</b> <svg width="16" height="20" viewBox="0 0 16 20" aria-label="(el cuadrado con la flecha)" style="vertical-align:-3px"><path d="M8 1v12M4 5l4-4 4 4M3 9H1v10h14V9h-2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg> abajo y después <b>“Agregar a inicio”</b>. Luego abrí la app desde ese ícono.</span> <button class="btn2 ghost" id="iosno">Entendido</button></div></div>
 <div id="permdlg" hidden role="dialog" aria-modal="true" aria-labelledby="permt"><div class="dlg">
   <h2 id="permt">Permitir notificaciones</h2>
   <div id="perm1">
@@ -244,7 +248,7 @@ html.pdf #offline{display:none}
 const API='https://alerta.ina.gob.ar/a5';
 const OFF=0.40, FA=1.17, FB=0.68, THR=3.00, RED=3.50, LAG=60*60e3, TZ='America/Argentina/Buenos_Aires', H=3600e3;
 const CACHE_KEY='pdlp-cache-v1';
-const APP_VERSION='15 (26/12)';
+const APP_VERSION='16 (26/12)';
 const $=id=>document.getElementById(id);
 let view='pal', D=null;
 try{view=localStorage.getItem('pdlp-view')||'pal'}catch(e){}
@@ -630,6 +634,25 @@ async function makePdf(){
 $('pdf').onclick=()=>{makePdf()};
 
 // ---------- Avisos al celular ----------
+// iPhone/iPad: los avisos funcionan solo con la app agregada a la pantalla de inicio (iOS 16.4 o más nuevo).
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const INSTALADA=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+const AJUSTES=IOS?'Ajustes del iPhone → Notificaciones → Mareas CJNE → Permitir notificaciones':'Ajustes del teléfono → Apps → Mareas CJNE (o Chrome) → Notificaciones';
+function iosUI(){
+  if(!IOS)return;
+  if(!INSTALADA){
+    let no=0;try{no=+localStorage.getItem('pdlp-iosno')||0}catch(e){}
+    $('iosinst').hidden=Date.now()-no<24*3600e3;
+    $('bgon').parentElement.hidden=true;$('bgmsg').innerHTML='<span>En iPhone, los avisos funcionan con la app instalada: abrí esta página en <b>Safari</b>, tocá <b>Compartir</b> y después <b>“Agregar a inicio”</b>. Luego abrí la app desde ese ícono y tocá “Activar avisos”.</span>';
+  }else if(!('Notification' in window)||!('PushManager' in window)){
+    $('bgon').parentElement.hidden=true;$('bgmsg').textContent='Para recibir avisos en el iPhone hace falta iOS 16.4 o más nuevo (Ajustes → General → Actualización de software).';
+  }
+  // Textos del pedido de permiso para iPhone (el aviso aparece en el centro de la pantalla).
+  $('perm1').querySelector('p b').parentElement.innerHTML='<b>Cuando toques “Continuar”, el iPhone te va a preguntar si la app puede mandarte notificaciones. Tocá “Permitir”.</b>';
+  $('permchrome').parentElement.hidden=true;
+  $('perm2').querySelector('details p').textContent='Abrí '+AJUSTES+'. Después volvé a la app y tocá “Activar avisos”.';
+}
+
 let CFG={push:'',telegram:''};
 const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const PUSH=()=>CFG.push.replace(/\/$/,'');
@@ -655,15 +678,16 @@ async function pushOff(){
 async function prefs(p){const c=await caches.open('mareas-prefs');if(p){await c.put('prefs',new Response(JSON.stringify(p)));return p}const r=await c.match('prefs');return r?r.json():{}}
 async function bgUI(extra){
   const ok='serviceWorker' in navigator&&'Notification' in window&&'caches' in window;
-  if(!ok){$('bgbox').hidden=true;return}
+  if(!ok){if(!IOS)$('bgbox').hidden=true;return}
+  if(IOS&&(!INSTALADA||!('PushManager' in window)))return;
   const P=await prefs().catch(()=>({}));
   const on=!!P.on;
   $('bgon').hidden=on;$('bgoff').hidden=!on;
   const st=[];
   if(on){
     st.push('✅ Avisos activados en este celular.');
-    if(Notification.permission!=='granted')st.push('⚠️ Pero las notificaciones están bloqueadas: habilitalas en Ajustes del teléfono → Apps → Mareas CJNE (o Chrome) → Notificaciones.');
-  }else if(Notification.permission==='denied')st.push('Las notificaciones están bloqueadas para esta app: habilitalas en Ajustes del teléfono → Apps → Mareas CJNE (o Chrome) → Notificaciones, y volvé a tocar “Activar avisos”.');
+    if(Notification.permission!=='granted')st.push('⚠️ Pero las notificaciones están bloqueadas: habilitalas en '+AJUSTES+'.');
+  }else if(Notification.permission==='denied')st.push('Las notificaciones están bloqueadas para esta app: habilitalas en '+AJUSTES+', y volvé a tocar “Activar avisos”.');
   if(extra)st.push(extra);
   $('bgmsg').textContent=st.join(' ');
 }
@@ -682,8 +706,8 @@ async function pedirPermiso(){
   return perm;
 }
 async function permGo(){
-  $('permgo').disabled=$('permretry').disabled=true;$('perm2t').innerHTML='Esperando la respuesta de Chrome… mirá <b>abajo de la pantalla</b> y tocá “Permitir”.';
-  if(!$('perm1').hidden)$('perm1').querySelector('p b').textContent='Esperando… mirá abajo de la pantalla y tocá “Permitir”.';
+  $('permgo').disabled=$('permretry').disabled=true;$('perm2t').innerHTML=IOS?'Esperando tu respuesta… tocá “Permitir”.':'Esperando la respuesta de Chrome… mirá <b>abajo de la pantalla</b> y tocá “Permitir”.';
+  if(!$('perm1').hidden)$('perm1').querySelector('p b').textContent=IOS?'Esperando… tocá “Permitir”.':'Esperando… mirá abajo de la pantalla y tocá “Permitir”.';
   const perm=await pedirPermiso();
   $('permgo').disabled=$('permretry').disabled=false;
   if(perm==='granted'){dlg(0);await activar();return}
@@ -695,7 +719,7 @@ async function bgOn(){
   if(Notification.permission==='granted')return activar();
   // Primero se explica qué va a pasar; el pedido real sale del botón “Continuar”.
   if(Notification.permission==='denied'){dlg(2);$('perm2t').innerHTML='<b>Las notificaciones están bloqueadas para esta app.</b> Hay que permitirlas a mano (abajo) o desde Chrome.';$('permretry').hidden=true;return}
-  const b1=$('perm1').querySelector('p b');b1.innerHTML='Cuando toques “Continuar”, Chrome te va a preguntar con un aviso chico <u>abajo de la pantalla</u>. Tocá “Permitir”.';
+  const b1=$('perm1').querySelector('p b');b1.innerHTML=IOS?'Cuando toques “Continuar”, el iPhone te va a preguntar si la app puede mandarte notificaciones. Tocá “Permitir”.':'Cuando toques “Continuar”, Chrome te va a preguntar con un aviso chico <u>abajo de la pantalla</u>. Tocá “Permitir”.';
   $('permretry').hidden=false;dlg(1);
 }
 async function activar(){
@@ -729,10 +753,12 @@ async function activar(){
 async function propuestaUI(){
   let on=false;try{on=!!(await prefs()).on}catch(e){}
   let no=0;try{no=+localStorage.getItem('pdlp-propno')||0}catch(e){}
-  const ok='serviceWorker' in navigator&&'Notification' in window;
+  const ok='serviceWorker' in navigator&&'Notification' in window&&!(IOS&&(!INSTALADA||!('PushManager' in window)));
   $('propuesta').hidden=!ok||on||Date.now()-no<3*24*3600e3;
 }
 $('propon').onclick=()=>bgOn();
+$('iosno').onclick=()=>{try{localStorage.setItem('pdlp-iosno',Date.now())}catch(e){}$('iosinst').hidden=true};
+iosUI();
 $('propno').onclick=()=>{try{localStorage.setItem('pdlp-propno',Date.now())}catch(e){}$('propuesta').hidden=true};
 $('permgo').onclick=permGo;$('permretry').onclick=permGo;
 $('permcancel').onclick=$('permclose').onclick=()=>dlg(0);
