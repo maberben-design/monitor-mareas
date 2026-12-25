@@ -212,7 +212,7 @@ html.pdf #offline{display:none}
 const API='https://alerta.ina.gob.ar/a5';
 const OFF=0.40, FA=1.17, FB=0.68, THR=3.00, RED=3.50, LAG=60*60e3, TZ='America/Argentina/Buenos_Aires', H=3600e3;
 const CACHE_KEY='pdlp-cache-v1';
-const APP_VERSION='8 (25/12)';
+const APP_VERSION='9 (25/12)';
 const $=id=>document.getElementById(id);
 let view='pal', D=null;
 try{view=localStorage.getItem('pdlp-view')||'pal'}catch(e){}
@@ -663,8 +663,13 @@ async function bgOn(){
   try{
     paso='permiso de notificaciones';msg('Activando… (1/4: '+paso+')');
     let perm=Notification.permission;
-    if(perm!=='granted')perm=await conTope(Promise.resolve(Notification.requestPermission()),60000,paso);
-    if(perm!=='granted'){notas.push('Sin permiso para notificaciones ('+perm+'): no se activó el monitoreo. Si no te apareció ningún cartel para permitirlas, habilitalas en Ajustes del teléfono → Apps → Mareas CJNE → Notificaciones.');return}
+    const AYUDA='Chrome no mostró el cartel para permitir notificaciones (a veces lo esconde). Permitilas así: abrí Chrome → ⋮ → Configuración → Configuración de sitios → Notificaciones → maberben-design.github.io → Permitir. Después cerrá y volvé a abrir la app y tocá de nuevo “Activar monitoreo”.';
+    if(perm==='denied'){notas.push('Las notificaciones están bloqueadas para esta app. '+AYUDA);return}
+    if(perm!=='granted'){
+      try{perm=await conTope(Promise.resolve(Notification.requestPermission()),12000,paso)}
+      catch(e){perm=Notification.permission;if(perm!=='granted'){notas.push(AYUDA);return}}
+    }
+    if(perm!=='granted'){notas.push('Sin permiso para notificaciones: no se activó el monitoreo. '+AYUDA);return}
     paso='preparar la app';msg('Activando… (2/4: '+paso+')');
     const reg=await swListo();
     paso='revisión con la app cerrada';msg('Activando… (3/4: '+paso+')');
@@ -697,6 +702,7 @@ async function bgCheck(){
   try{const P=await prefs();if(!P.on||Notification.permission!=='granted')return;const reg=await navigator.serviceWorker.ready;reg.active&&reg.active.postMessage('revisar')}catch(e){}
 }
 $('appver').textContent='Versión de la app: '+APP_VERSION+'.';$('bgver').textContent='Versión de la app: '+APP_VERSION+'.';
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)bgUI()});
 $('bgon').onclick=bgOn;$('bgoff').onclick=bgOff;bgUI();
 setInterval(()=>{if(!document.hidden)bgCheck().then(bgUI)},10*60e3);setTimeout(()=>bgCheck().then(()=>setTimeout(bgUI,3000)),5000);
 
