@@ -212,7 +212,7 @@ html.pdf #offline{display:none}
 const API='https://alerta.ina.gob.ar/a5';
 const OFF=0.40, FA=1.17, FB=0.68, THR=3.00, RED=3.50, LAG=60*60e3, TZ='America/Argentina/Buenos_Aires', H=3600e3;
 const CACHE_KEY='pdlp-cache-v1';
-const APP_VERSION='7 (25/12)';
+const APP_VERSION='8 (25/12)';
 const $=id=>document.getElementById(id);
 let view='pal', D=null;
 try{view=localStorage.getItem('pdlp-view')||'pal'}catch(e){}
@@ -651,27 +651,40 @@ async function bgUI(extra){
   if(extra)st.push(extra);
   $('bgmsg').textContent=st.join(' ');
 }
+// Cada paso tiene un límite de tiempo: si uno se cuelga, se dice cuál y se sigue con lo que se pueda.
+const conTope=(pr,ms,paso)=>Promise.race([pr,new Promise((_,ko)=>setTimeout(()=>ko(new Error('se colgó el paso “'+paso+'”')),ms))]);
+async function swListo(){
+  try{return await conTope(navigator.serviceWorker.ready,8000,'preparar la app')}
+  catch(e){const r=await conTope(navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}),8000,'registrar la app');return await conTope(navigator.serviceWorker.ready,8000,'preparar la app (2º intento)').catch(()=>r)}
+}
 async function bgOn(){
-  const horas=+$('bgh').value;let extra='';$('bgon').disabled=true;$('bgmsg').textContent='Activando…';
+  const horas=+$('bgh').value,notas=[];let paso='';$('bgon').disabled=true;
+  const msg=t=>{$('bgmsg').textContent=t};
   try{
-    const perm=await Notification.requestPermission();
-    if(perm!=='granted'){extra='Sin permiso para notificaciones: no se activó el monitoreo.';return}
-    const reg=await navigator.serviceWorker.ready;
+    paso='permiso de notificaciones';msg('Activando… (1/4: '+paso+')');
+    let perm=Notification.permission;
+    if(perm!=='granted')perm=await conTope(Promise.resolve(Notification.requestPermission()),60000,paso);
+    if(perm!=='granted'){notas.push('Sin permiso para notificaciones ('+perm+'): no se activó el monitoreo. Si no te apareció ningún cartel para permitirlas, habilitalas en Ajustes del teléfono → Apps → Mareas CJNE → Notificaciones.');return}
+    paso='preparar la app';msg('Activando… (2/4: '+paso+')');
+    const reg=await swListo();
+    paso='revisión con la app cerrada';msg('Activando… (3/4: '+paso+')');
     let modo='abierta',motivo='';
-    if('periodicSync' in reg){
-      let st='granted';try{st=(await navigator.permissions.query({name:'periodic-background-sync'})).state}catch(e){}
-      if(st==='granted'){
-        try{await reg.periodicSync.register('mareas',{minInterval:horas*3600e3});modo='fondo'}
-        catch(e){motivo='Chrome no lo permitió: '+(e.message||e.name||e)}
-      }else motivo='Chrome no dio permiso para revisar en segundo plano; suele pasar si la app no está instalada desde Chrome';
-    }else motivo='este navegador no permite revisar en segundo plano';
+    try{
+      if('periodicSync' in reg){
+        let st='granted';try{st=(await conTope(navigator.permissions.query({name:'periodic-background-sync'}),5000,'consultar permiso')).state}catch(e){}
+        if(st==='granted'){await conTope(reg.periodicSync.register('mareas',{minInterval:horas*3600e3}),10000,paso);modo='fondo'}
+        else motivo='Chrome no dio permiso para revisar en segundo plano ('+st+')';
+      }else motivo='este navegador no permite revisar en segundo plano';
+    }catch(e){motivo='Chrome no lo permitió: '+(e.message||e.name||e)}
+    paso='guardar';msg('Activando… (4/4: '+paso+')');
+    const E=await conTope(robot(),10000,'leer los datos del monitor').catch(()=>null);
+    const P=await conTope(prefs(),5000,paso);
     // Se toma el aviso vigente como ya visto: solo se notifican los avisos nuevos.
-    const E=await robot();const P=await prefs();
-    await prefs({...P,on:true,horas,modo,motivo,visto:P.visto||(E&&E.ultimo_aviso&&E.ultimo_aviso.emitido)||null,ultima:new Date().toISOString()});
-    try{await reg.showNotification('Monitor de mareas - CJNE',{body:'Monitoreo activado: te aviso acá si hay riesgo de crecida en CJNE.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'mareas-test'})}
-    catch(e){extra='No se pudo mostrar la notificación de prueba ('+(e.message||e)+').'}
-  }catch(e){extra='No se pudo activar el monitoreo ('+(e.message||e)+').'}
-  finally{$('bgon').disabled=false;bgUI(extra)}
+    await conTope(prefs({...P,on:true,horas,modo,motivo,visto:P.visto||(E&&E.ultimo_aviso&&E.ultimo_aviso.emitido)||null,ultima:new Date().toISOString()}),5000,paso);
+    try{await conTope(reg.showNotification('Monitor de mareas - CJNE',{body:'Monitoreo activado: te aviso acá si hay riesgo de crecida en CJNE.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'mareas-test'}),5000,'notificación de prueba')}
+    catch(e){notas.push('No se pudo mostrar la notificación de prueba ('+(e.message||e)+').')}
+  }catch(e){notas.push('No se pudo activar el monitoreo: '+(e.message||e)+' (paso: '+paso+').')}
+  finally{$('bgon').disabled=false;bgUI(notas.join(' '))}
 }
 async function bgOff(){
   let extra='';
