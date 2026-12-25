@@ -1,14 +1,14 @@
 {
  "version": 1,
- "leido": "2026-12-25T19:28:41Z",
- "revisado": "2026-12-25T19:28:41Z",
+ "leido": "2026-12-25T19:43:51Z",
+ "revisado": "2026-12-25T19:43:51Z",
  "corrida": "2026-12-25T06:00:00Z",
  "nivel": "warn",
  "motivo": [
   "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata."
  ],
  "info": [],
- "exceso": 19,
+ "exceso": 8,
  "serie": {
   "t0": "2026-12-25T16:00:00Z",
   "main": [
@@ -250,22 +250,6 @@
   ]
  },
  "medido": [
-  [
-   "2026-12-24T19:29:00Z",
-   1.456
-  ],
-  [
-   "2026-12-24T19:30:00Z",
-   1.463
-  ],
-  [
-   "2026-12-24T19:38:00Z",
-   1.52
-  ],
-  [
-   "2026-12-24T19:39:00Z",
-   1.53
-  ],
   [
    "2026-12-24T19:45:00Z",
    1.564
@@ -1245,6 +1229,54 @@
   [
    "2026-12-25T18:29:00Z",
    1.089
+  ],
+  [
+   "2026-12-25T18:30:00Z",
+   1.089
+  ],
+  [
+   "2026-12-25T18:38:00Z",
+   1.083
+  ],
+  [
+   "2026-12-25T18:39:00Z",
+   1.08
+  ],
+  [
+   "2026-12-25T18:45:00Z",
+   1.077
+  ],
+  [
+   "2026-12-25T18:49:00Z",
+   1.07
+  ],
+  [
+   "2026-12-25T18:59:00Z",
+   1.064
+  ],
+  [
+   "2026-12-25T19:00:00Z",
+   1.064
+  ],
+  [
+   "2026-12-25T19:08:00Z",
+   1.063
+  ],
+  [
+   "2026-12-25T19:09:00Z",
+   1.06
+  ],
+  [
+   "2026-12-25T19:15:00Z",
+   1.068
+  ],
+  [
+   "2026-12-25T19:19:00Z",
+   1.07
+  ],
+  [
+   "2026-12-25T19:29:00Z",
+   1.097
   ]
  ],
  "shn": {
@@ -1266,13 +1298,13 @@
   "estado": "hay",
   "items": [
    {
-    "ev": "TORMENTAS FUERTES",
-    "hd": "AVISO NARANJA POR TORMENTAS FUERTES CON LLUVIAS INTENSAS, RAFAGAS Y OCASIONAL CAIDA DE GRANIZO",
-    "on": "2026-12-25T19:28:41Z",
-    "ex": "2026-12-25T22:27:00Z",
-    "sev": "Severe",
-    "where": "San Fernando, Tigre, Escobar, islas frente a CJNE",
-    "desc": "TORMENTAS FUERTES CON LLUVIAS INTENSAS, RAFAGAS Y OCASIONAL CAIDA DE GRANIZO"
+    "ev": "Tormentas",
+    "hd": "Tormentas",
+    "on": "2026-12-26T00:00:00Z",
+    "ex": "2026-12-26T05:59:59Z",
+    "sev": "Moderate",
+    "where": "Ciudad de Buenos Aires",
+    "desc": "El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 40 y 70 mm, que pueden ser superados en forma puntual."
    },
    {
     "ev": "Tormentas",
@@ -1289,7 +1321,7 @@
     "on": "2026-12-26T00:00:00Z",
     "ex": "2026-12-26T05:59:59Z",
     "sev": "Moderate",
-    "where": "Ciudad de Buenos Aires",
+    "where": "San Fernando, Tigre, Escobar, islas frente a CJNE",
     "desc": "El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 40 y 70 mm, que pueden ser superados en forma puntual."
    },
    {
@@ -1302,7 +1334,7 @@
     "desc": "El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 40 y 70 mm, que pueden ser superados en forma puntual."
    }
   ],
-  "n": 327
+  "n": 323
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
@@ -1339,8 +1371,8 @@
   "ahora": {
    "vel": 5,
    "raf": 24,
-   "dir": "SSE",
-   "t": "2026-12-25T19:15:00Z"
+   "dir": "SE",
+   "t": "2026-12-25T19:30:00Z"
   }
  },
  "fuentes": [
@@ -1350,6 +1382,11 @@
    "txt": "4 días"
   },
   {
+   "nombre": "SHN, avisos de crecida",
+   "ok": true,
+   "txt": "AVISO/ALERTA VIGENTE (RSS del SHN)"
+  },
+  {
    "nombre": "INA, pronóstico San Fernando",
    "ok": true,
    "txt": "corrida vie 25/12 03:00"
@@ -1357,24 +1394,18 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "249 lecturas en 24 h"
-  },
-  {
-   "nombre": "SHN, avisos de crecida",
-   "ok": true,
-   "txt": "AVISO/ALERTA VIGENTE (RSS del SHN)"
+   "txt": "257 lecturas en 24 h"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
    "ok": true,
-   "txt": "4 alerta(s) para la zona, 327 en el país"
+   "txt": "4 alerta(s) para la zona, 323 en el país"
   }
  ],
  "suscribir": null,
  "ultimo_aviso": {
   "emitido": "2026-12-25T19:28:41Z",
   "texto": "🟡 Aviso de crecida del SHN: ≈2,80 m en CJNE hacia las 22:30 del 25/12/2026",
-  "cuerpo": "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.",
-  "tipo": "aviso"
+  "cuerpo": "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata."
  }
 }
