@@ -1,7 +1,7 @@
 {
  "version": 1,
- "leido": "2026-12-26T22:39:00Z",
- "revisado": "2026-12-26T22:39:00Z",
+ "leido": "2026-12-26T23:32:59Z",
+ "revisado": "2026-12-26T23:32:59Z",
  "corrida": "2026-12-26T12:00:00Z",
  "nivel": "warn",
  "motivo": [
@@ -12,9 +12,8 @@
  ],
  "exceso": 48,
  "serie": {
-  "t0": "2026-12-26T19:00:00Z",
+  "t0": "2026-12-26T20:00:00Z",
   "main": [
-   0.723,
    0.802,
    0.993,
    1.252,
@@ -90,10 +89,10 @@
    -0.037,
    -0.029,
    0.067,
-   0.256
+   0.256,
+   0.463
   ],
   "p05": [
-   0.37,
    0.449,
    0.64,
    0.899,
@@ -169,10 +168,10 @@
    -0.39,
    -0.382,
    -0.286,
-   -0.097
+   -0.097,
+   0.111
   ],
   "p95": [
-   0.999,
    1.079,
    1.27,
    1.529,
@@ -248,54 +247,11 @@
    0.24,
    0.248,
    0.344,
-   0.532
+   0.532,
+   0.74
   ]
  },
  "medido": [
-  [
-   "2026-12-25T22:39:00Z",
-   2.07
-  ],
-  [
-   "2026-12-25T22:45:00Z",
-   2.072
-  ],
-  [
-   "2026-12-25T22:49:00Z",
-   2.07
-  ],
-  [
-   "2026-12-25T22:59:00Z",
-   2.064
-  ],
-  [
-   "2026-12-25T23:00:00Z",
-   2.062
-  ],
-  [
-   "2026-12-25T23:08:00Z",
-   2.051
-  ],
-  [
-   "2026-12-25T23:09:00Z",
-   2.05
-  ],
-  [
-   "2026-12-25T23:15:00Z",
-   2.033
-  ],
-  [
-   "2026-12-25T23:19:00Z",
-   2.02
-  ],
-  [
-   "2026-12-25T23:29:00Z",
-   1.991
-  ],
-  [
-   "2026-12-25T23:30:00Z",
-   1.988
-  ],
   [
    "2026-12-25T23:38:00Z",
    1.959
@@ -1327,15 +1283,15 @@
  "smn": {
   "estado": "sin",
   "items": [],
-  "n": 111
+  "n": 110
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
   "dias": [
    {
     "dia": "sáb 26/12",
-    "dir": "Oeste-sudoeste",
-    "vel": 17,
+    "dir": "Sudoeste",
+    "vel": 16,
     "raf": 37,
     "ojo": true
    },
@@ -1362,10 +1318,10 @@
    }
   ],
   "ahora": {
-   "vel": 10,
-   "raf": 28,
+   "vel": 9,
+   "raf": 20,
    "dir": "SO",
-   "t": "2026-12-26T22:30:00Z"
+   "t": "2026-12-26T23:30:00Z"
   }
  },
  "fuentes": [
@@ -1375,11 +1331,6 @@
    "txt": "4 días"
   },
   {
-   "nombre": "SHN, avisos de crecida",
-   "ok": true,
-   "txt": "AVISO/ALERTA VIGENTE (RSS del SHN)"
-  },
-  {
    "nombre": "INA, pronóstico San Fernando",
    "ok": true,
    "txt": "lectura sáb 26/12 09:00"
@@ -1387,12 +1338,17 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "264 lecturas en 24 h"
+   "txt": "253 lecturas en 24 h"
+  },
+  {
+   "nombre": "SHN, avisos de crecida",
+   "ok": true,
+   "txt": "AVISO/ALERTA VIGENTE (RSS del SHN)"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
    "ok": true,
-   "txt": "0 alerta(s) para la zona, 111 en el país"
+   "txt": "0 alerta(s) para la zona, 110 en el país"
   }
  ],
  "suscribir": null,
