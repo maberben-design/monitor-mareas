@@ -1,18 +1,17 @@
 {
  "version": 1,
- "leido": "2026-12-26T17:33:49Z",
- "revisado": "2026-12-26T17:33:49Z",
+ "leido": "2026-12-26T18:03:20Z",
+ "revisado": "2026-12-26T18:03:20Z",
  "corrida": "2026-12-26T06:00:00Z",
  "nivel": "warn",
  "motivo": [
   "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata."
  ],
  "info": [],
- "exceso": 9,
+ "exceso": 7,
  "serie": {
-  "t0": "2026-12-26T14:00:00Z",
+  "t0": "2026-12-26T15:00:00Z",
   "main": [
-   1.262,
    1.091,
    0.957,
    0.845,
@@ -88,10 +87,10 @@
    0.169,
    0.109,
    0.059,
-   0.023
+   0.023,
+   -0.011
   ],
   "p05": [
-   0.918,
    0.747,
    0.613,
    0.501,
@@ -167,10 +166,10 @@
    -0.175,
    -0.235,
    -0.285,
-   -0.321
+   -0.321,
+   -0.355
   ],
   "p95": [
-   1.534,
    1.363,
    1.229,
    1.116,
@@ -246,34 +245,11 @@
    0.441,
    0.381,
    0.33,
-   0.295
+   0.295,
+   0.26
   ]
  },
  "medido": [
-  [
-   "2026-12-25T17:38:00Z",
-   1.144
-  ],
-  [
-   "2026-12-25T17:39:00Z",
-   1.14
-  ],
-  [
-   "2026-12-25T17:45:00Z",
-   1.135
-  ],
-  [
-   "2026-12-25T17:49:00Z",
-   1.13
-  ],
-  [
-   "2026-12-25T17:59:00Z",
-   1.117
-  ],
-  [
-   "2026-12-25T18:00:00Z",
-   1.116
-  ],
   [
    "2026-12-25T18:08:00Z",
    1.109
@@ -1245,6 +1221,58 @@
   [
    "2026-12-26T16:29:00Z",
    0.99
+  ],
+  [
+   "2026-12-26T16:30:00Z",
+   0.991
+  ],
+  [
+   "2026-12-26T16:38:00Z",
+   0.977
+  ],
+  [
+   "2026-12-26T16:39:00Z",
+   0.98
+  ],
+  [
+   "2026-12-26T16:45:00Z",
+   0.965
+  ],
+  [
+   "2026-12-26T16:50:00Z",
+   0.95
+  ],
+  [
+   "2026-12-26T16:56:00Z",
+   0.942
+  ],
+  [
+   "2026-12-26T16:59:00Z",
+   0.93
+  ],
+  [
+   "2026-12-26T17:00:00Z",
+   0.93
+  ],
+  [
+   "2026-12-26T17:08:00Z",
+   0.916
+  ],
+  [
+   "2026-12-26T17:10:00Z",
+   0.91
+  ],
+  [
+   "2026-12-26T17:15:00Z",
+   0.9
+  ],
+  [
+   "2026-12-26T17:19:00Z",
+   0.9
+  ],
+  [
+   "2026-12-26T17:29:00Z",
+   0.872
   ]
  ],
  "shn": {
@@ -1263,9 +1291,8 @@
   "src": "RSS del SHN"
  },
  "smn": {
-  "estado": "sin",
-  "items": [],
-  "n": 126
+  "estado": "nd",
+  "items": null
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
@@ -1301,9 +1328,9 @@
   ],
   "ahora": {
    "vel": 18,
-   "raf": 40,
+   "raf": 41,
    "dir": "OSO",
-   "t": "2026-12-26T17:30:00Z"
+   "t": "2026-12-26T18:00:00Z"
   }
  },
  "fuentes": [
@@ -1325,19 +1352,18 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "249 lecturas en 24 h"
+   "txt": "256 lecturas en 24 h"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
-   "ok": true,
-   "txt": "0 alerta(s) para la zona, 126 en el país"
+   "ok": false,
+   "txt": "respuesta inesperada (RSS CAP SMN body{ font-family:Arial, Helvetica, sans-serif; background:#f2f2f2; )"
   }
  ],
  "suscribir": null,
  "ultimo_aviso": {
   "emitido": "2026-12-26T17:33:49Z",
   "texto": "🟡 Aviso de crecida del SHN: ≈2,67 m en CJNE hacia las 00:00 del 26/12/2026; el INA prevé ≈2,87 m el lun 28/12 00:00",
-  "cuerpo": "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.",
-  "tipo": "aviso"
+  "cuerpo": "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata."
  }
 }
