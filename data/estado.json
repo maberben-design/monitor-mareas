@@ -1,16 +1,15 @@
 {
  "version": 1,
- "leido": "2026-12-26T04:47:07Z",
- "revisado": "2026-12-26T04:47:07Z",
+ "leido": "2026-12-26T05:42:18Z",
+ "revisado": "2026-12-26T05:42:18Z",
  "corrida": "2026-12-25T12:00:00Z",
  "nivel": "ok",
  "motivo": [],
  "info": [],
  "exceso": -20,
  "serie": {
-  "t0": "2026-12-26T01:00:00Z",
+  "t0": "2026-12-26T02:00:00Z",
   "main": [
-   1.778,
    1.672,
    1.555,
    1.418,
@@ -86,10 +85,10 @@
    1.349,
    1.458,
    1.496,
-   1.467
+   1.467,
+   1.352
   ],
   "p05": [
-   1.437,
    1.331,
    1.214,
    1.077,
@@ -165,10 +164,10 @@
    1.008,
    1.117,
    1.155,
-   1.126
+   1.126,
+   1.011
   ],
   "p95": [
-   2.054,
    1.948,
    1.831,
    1.694,
@@ -244,22 +243,11 @@
    1.625,
    1.734,
    1.772,
-   1.743
+   1.743,
+   1.628
   ]
  },
  "medido": [
-  [
-   "2026-12-25T05:00:00Z",
-   0.878
-  ],
-  [
-   "2026-12-25T05:15:00Z",
-   0.852
-  ],
-  [
-   "2026-12-25T05:30:00Z",
-   0.829
-  ],
   [
    "2026-12-25T05:45:00Z",
    0.803
@@ -1255,18 +1243,11 @@
  "smn": {
   "estado": "sin",
   "items": [],
-  "n": 235
+  "n": 232
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
   "dias": [
-   {
-    "dia": "vie 25/12",
-    "dir": "Oeste-noroeste",
-    "vel": 12,
-    "raf": 26,
-    "ojo": false
-   },
    {
     "dia": "sáb 26/12",
     "dir": "Sur",
@@ -1287,13 +1268,20 @@
     "vel": 14,
     "raf": 33,
     "ojo": false
+   },
+   {
+    "dia": "mar 29/12",
+    "dir": "Noreste",
+    "vel": 12,
+    "raf": 24,
+    "ojo": false
    }
   ],
   "ahora": {
-   "vel": 22,
-   "raf": 52,
-   "dir": "S",
-   "t": "2026-12-26T04:45:00Z"
+   "vel": 17,
+   "raf": 45,
+   "dir": "SSE",
+   "t": "2026-12-26T05:30:00Z"
   }
  },
  "fuentes": [
@@ -1315,12 +1303,12 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "248 lecturas en 24 h"
+   "txt": "245 lecturas en 24 h"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
    "ok": true,
-   "txt": "0 alerta(s) para la zona, 235 en el país"
+   "txt": "0 alerta(s) para la zona, 232 en el país"
   }
  ],
  "suscribir": null,
