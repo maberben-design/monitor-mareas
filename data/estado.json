@@ -1,16 +1,15 @@
 {
  "version": 1,
- "leido": "2026-12-25T23:37:01Z",
- "revisado": "2026-12-25T23:37:01Z",
+ "leido": "2026-12-26T00:09:50Z",
+ "revisado": "2026-12-26T00:09:50Z",
  "corrida": "2026-12-25T12:00:00Z",
  "nivel": "ok",
  "motivo": [],
  "info": [],
  "exceso": 20,
  "serie": {
-  "t0": "2026-12-25T20:00:00Z",
+  "t0": "2026-12-25T21:00:00Z",
   "main": [
-   1.117,
    1.351,
    1.588,
    1.762,
@@ -86,10 +85,10 @@
    0.462,
    0.507,
    0.62,
-   0.871
+   0.871,
+   1.139
   ],
   "p05": [
-   0.776,
    1.01,
    1.247,
    1.421,
@@ -165,10 +164,10 @@
    0.122,
    0.166,
    0.28,
-   0.531
+   0.531,
+   0.799
   ],
   "p95": [
-   1.389,
    1.623,
    1.86,
    2.034,
@@ -244,42 +243,11 @@
    0.734,
    0.779,
    0.893,
-   1.144
+   1.144,
+   1.411
   ]
  },
  "medido": [
-  [
-   "2026-12-24T23:38:00Z",
-   1.647
-  ],
-  [
-   "2026-12-24T23:39:00Z",
-   1.64
-  ],
-  [
-   "2026-12-24T23:45:00Z",
-   1.628
-  ],
-  [
-   "2026-12-24T23:49:00Z",
-   1.62
-  ],
-  [
-   "2026-12-24T23:59:00Z",
-   1.589
-  ],
-  [
-   "2026-12-25T00:00:00Z",
-   1.586
-  ],
-  [
-   "2026-12-25T00:08:00Z",
-   1.564
-  ],
-  [
-   "2026-12-25T00:09:00Z",
-   1.56
-  ],
   [
    "2026-12-25T00:15:00Z",
    1.544
@@ -1289,91 +1257,8 @@
   "src": "RSS del SHN"
  },
  "smn": {
-  "estado": "hay",
-  "items": [
-   {
-    "ev": "TORMENTAS FUERTES",
-    "hd": "AVISO NARANJA POR TORMENTAS FUERTES CON LLUVIAS INTENSAS, RAFAGAS Y OCASIONAL CAIDA DE GRANIZO",
-    "on": "2026-12-25T23:37:01Z",
-    "ex": "2026-12-26T03:06:00Z",
-    "sev": "Severe",
-    "where": "islas frente a CJNE",
-    "desc": "TORMENTAS FUERTES CON LLUVIAS INTENSAS, RAFAGAS Y OCASIONAL CAIDA DE GRANIZO"
-   },
-   {
-    "ev": "Tormentas",
-    "hd": "Tormentas",
-    "on": "2026-12-26T01:52:09Z",
-    "ex": "2026-12-26T05:59:59Z",
-    "sev": "Severe",
-    "where": "San Fernando, Tigre, Escobar, islas frente a CJNE",
-    "desc": "El área será afectada por tormentas fuertes a severas. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo de diversos tamaños, ráfagas que pueden superar los 100 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 70 y 180 mm, que pueden ser superados en forma puntual. Los valores mas altos se esperan en la zona comprend"
-   },
-   {
-    "ev": "Tormentas",
-    "hd": "Tormentas",
-    "on": "2026-12-26T01:52:09Z",
-    "ex": "2026-12-26T05:59:59Z",
-    "sev": "Severe",
-    "where": "Ciudad de Buenos Aires",
-    "desc": "El área será afectada por tormentas fuertes a severas. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo de diversos tamaños, ráfagas que pueden superar los 100 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 70 y 180 mm, que pueden ser superados en forma puntual. Los valores mas altos se esperan en la zona comprend"
-   },
-   {
-    "ev": "Tormentas",
-    "hd": "Tormentas",
-    "on": "2026-12-26T00:48:54Z",
-    "ex": "2026-12-26T05:59:59Z",
-    "sev": "Severe",
-    "where": "San Fernando, Tigre, Escobar, islas frente a CJNE",
-    "desc": "El área será afectada por tormentas fuertes a severas. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo de diversos tamaños, ráfagas que pueden superar los 100 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 70 y 180 mm, que pueden ser superados en forma puntual."
-   },
-   {
-    "ev": "Tormentas",
-    "hd": "Tormentas",
-    "on": "2026-12-26T00:48:54Z",
-    "ex": "2026-12-26T05:59:59Z",
-    "sev": "Severe",
-    "where": "Ciudad de Buenos Aires",
-    "desc": "El área será afectada por tormentas fuertes a severas. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo de diversos tamaños, ráfagas que pueden superar los 100 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 70 y 180 mm, que pueden ser superados en forma puntual."
-   },
-   {
-    "ev": "Tormentas",
-    "hd": "Tormentas",
-    "on": "2026-12-26T00:48:54Z",
-    "ex": "2026-12-26T05:59:59Z",
-    "sev": "Severe",
-    "where": "San Fernando, Tigre, Escobar, islas frente a CJNE",
-    "desc": "El área será afectada por tormentas fuertes a severas. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo de diversos tamaños, ráfagas que pueden superar los 100 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 70 y 180 mm, que pueden ser superados en forma puntual."
-   },
-   {
-    "ev": "Tormentas",
-    "hd": "Tormentas",
-    "on": "2026-12-26T00:48:54Z",
-    "ex": "2026-12-26T05:59:59Z",
-    "sev": "Severe",
-    "where": "Ciudad de Buenos Aires",
-    "desc": "El área será afectada por tormentas fuertes a severas. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo de diversos tamaños, ráfagas que pueden superar los 100 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 70 y 180 mm, que pueden ser superados en forma puntual."
-   },
-   {
-    "ev": "Tormentas",
-    "hd": "Tormentas",
-    "on": "2026-12-26T01:52:06Z",
-    "ex": "2026-12-26T05:59:59Z",
-    "sev": "Severe",
-    "where": "Ciudad de Buenos Aires",
-    "desc": "El área será afectada por tormentas fuertes a severas. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo de diversos tamaños, ráfagas que pueden superar los 100 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 70 y 180 mm, que pueden ser superados en forma puntual. Los valores mas altos se esperan en la zona comprend"
-   },
-   {
-    "ev": "Tormentas",
-    "hd": "Tormentas",
-    "on": "2026-12-26T01:52:06Z",
-    "ex": "2026-12-26T05:59:59Z",
-    "sev": "Severe",
-    "where": "San Fernando, Tigre, Escobar, islas frente a CJNE",
-    "desc": "El área será afectada por tormentas fuertes a severas. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, granizo de diversos tamaños, ráfagas que pueden superar los 100 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 70 y 180 mm, que pueden ser superados en forma puntual. Los valores mas altos se esperan en la zona comprend"
-   }
-  ],
-  "n": 570
+  "estado": "nd",
+  "items": null
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
@@ -1408,10 +1293,10 @@
    }
   ],
   "ahora": {
-   "vel": 12,
-   "raf": 28,
-   "dir": "SO",
-   "t": "2026-12-25T23:30:00Z"
+   "vel": 16,
+   "raf": 29,
+   "dir": "SSO",
+   "t": "2026-12-26T00:00:00Z"
   }
  },
  "fuentes": [
@@ -1433,19 +1318,18 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "257 lecturas en 24 h"
+   "txt": "249 lecturas en 24 h"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
-   "ok": true,
-   "txt": "9 alerta(s) para la zona, 570 en el país"
+   "ok": false,
+   "txt": "respuesta inesperada (RSS CAP SMN body{ font-family:Arial, Helvetica, sans-serif; background:#f2f2f2; )"
   }
  ],
  "suscribir": null,
  "ultimo_aviso": {
   "emitido": "2026-12-25T23:37:01Z",
-  "texto": "✅ El SHN levantó el aviso de crecida para el Río de la Plata. Pico previsto en CJNE: ≈2,81 m el lun 28/12 a las 00:00.",
-  "cuerpo": "",
-  "tipo": "cese"
+  "texto": "✅ El SHN levantó el aviso de crecida para el Río de la Plata.",
+  "cuerpo": ""
  }
 }
