@@ -1,16 +1,17 @@
 {
  "version": 1,
- "leido": "2026-12-26T16:41:28Z",
- "revisado": "2026-12-26T16:41:28Z",
+ "leido": "2026-12-26T17:33:49Z",
+ "revisado": "2026-12-26T17:33:49Z",
  "corrida": "2026-12-26T06:00:00Z",
- "nivel": "ok",
- "motivo": [],
+ "nivel": "warn",
+ "motivo": [
+  "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata."
+ ],
  "info": [],
  "exceso": 9,
  "serie": {
-  "t0": "2026-12-26T13:00:00Z",
+  "t0": "2026-12-26T14:00:00Z",
   "main": [
-   1.424,
    1.262,
    1.091,
    0.957,
@@ -86,10 +87,10 @@
    0.232,
    0.169,
    0.109,
-   0.059
+   0.059,
+   0.023
   ],
   "p05": [
-   1.08,
    0.918,
    0.747,
    0.613,
@@ -165,10 +166,10 @@
    -0.112,
    -0.175,
    -0.235,
-   -0.285
+   -0.285,
+   -0.321
   ],
   "p95": [
-   1.696,
    1.534,
    1.363,
    1.229,
@@ -244,50 +245,11 @@
    0.504,
    0.441,
    0.381,
-   0.33
+   0.33,
+   0.295
   ]
  },
  "medido": [
-  [
-   "2026-12-25T16:45:00Z",
-   1.248
-  ],
-  [
-   "2026-12-25T16:49:00Z",
-   1.24
-  ],
-  [
-   "2026-12-25T16:59:00Z",
-   1.221
-  ],
-  [
-   "2026-12-25T17:00:00Z",
-   1.218
-  ],
-  [
-   "2026-12-25T17:08:00Z",
-   1.201
-  ],
-  [
-   "2026-12-25T17:09:00Z",
-   1.2
-  ],
-  [
-   "2026-12-25T17:15:00Z",
-   1.186
-  ],
-  [
-   "2026-12-25T17:19:00Z",
-   1.18
-  ],
-  [
-   "2026-12-25T17:29:00Z",
-   1.159
-  ],
-  [
-   "2026-12-25T17:30:00Z",
-   1.157
-  ],
   [
    "2026-12-25T17:38:00Z",
    1.144
@@ -1286,20 +1248,24 @@
   ]
  ],
  "shn": {
-  "estado": "sin",
-  "vigente": false,
-  "none": true,
+  "estado": "hay",
+  "vigente": true,
+  "none": false,
   "cese": false,
-  "title": "SHN - Avisos, Alertas y Ceses del Río de la Plata",
-  "desc": "NO HAY NINGÚN AVISO / ALERTA o CESE VIGENTE Más información en https://www.hidro.gob.ar/oceanografia/AACRioPla.asp",
-  "sf": null,
-  "sent": "",
+  "title": "AVISO POR CRECIDA Nro. 1 para Río de la Plata, CABA,  Zona Costera Norte y Sur del Conurbano Bonaerense",
+  "desc": "AVISO POR CRECIDA Nro. 1 para Río de la Plata, CABA, Zona Costera Norte y Sur del Conurbano Bonaerense 26/12/2026 14:14 HS EL CENTRO DE PREVENCIÓN DE CRECIDAS DEL SERVICIO DE HIDROGRAFÍA NAVAL, DEPENDIENTE DEL MINISTERIO DE DEFENSA, INFORMA QUE EL RÍO DE LA PLATA INTERIOR SE ENCONTRARÁ DURANTE LA NOCHE DE HOY 26/12/2026, SESENTA CENTIMETROS SOBRE LOS VALORES INDICADOS EN LAS TABLAS DE MAREA. Se estiman las siguientes alturas: Puerto Altura (m) Hora Fecha Puerto La Plata 2.20 20:00 26/12/2026 Puerto De Buenos Aires (Muelle De Pescadores) 2.20 22:00 26/12/2026 San Fernando 2.20 23:00 26/12/2026 NOTA: DE NO MEDIAR CAMBIOS EN LAS SITUACIONES HIDROMETEOROLÓGICAS ACTUALES ESTE AVISO SE MANTENDRÁ EN VIGENCIA. Centro de Prevención de Crecidas - Sección Pronóstico Mareológico Email: pronomarea@hidro.gov.ar Tel. (0054 11) 4301-0062 / 4301-0064 / 4301-0066 / 4301-0067 INTs. 4046 y 4028 Más informac",
+  "sf": {
+   "h": 2.2,
+   "hora": "23:00",
+   "fecha": "26/12/2026"
+  },
+  "sent": "Sat, 26 Dec 2026 14:14:00 -0300",
   "src": "RSS del SHN"
  },
  "smn": {
   "estado": "sin",
   "items": [],
-  "n": 127
+  "n": 126
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
@@ -1334,10 +1300,10 @@
    }
   ],
   "ahora": {
-   "vel": 17,
-   "raf": 39,
+   "vel": 18,
+   "raf": 40,
    "dir": "OSO",
-   "t": "2026-12-26T16:30:00Z"
+   "t": "2026-12-26T17:30:00Z"
   }
  },
  "fuentes": [
@@ -1349,7 +1315,7 @@
   {
    "nombre": "SHN, avisos de crecida",
    "ok": true,
-   "txt": "sin avisos vigentes (RSS del SHN)"
+   "txt": "AVISO/ALERTA VIGENTE (RSS del SHN)"
   },
   {
    "nombre": "INA, pronóstico San Fernando",
@@ -1359,18 +1325,19 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "259 lecturas en 24 h"
+   "txt": "249 lecturas en 24 h"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
    "ok": true,
-   "txt": "0 alerta(s) para la zona, 127 en el país"
+   "txt": "0 alerta(s) para la zona, 126 en el país"
   }
  ],
  "suscribir": null,
  "ultimo_aviso": {
-  "emitido": "2026-12-25T23:37:01Z",
-  "texto": "✅ El SHN levantó el aviso de crecida para el Río de la Plata.",
-  "cuerpo": ""
+  "emitido": "2026-12-26T17:33:49Z",
+  "texto": "🟡 Aviso de crecida del SHN: ≈2,67 m en CJNE hacia las 00:00 del 26/12/2026; el INA prevé ≈2,87 m el lun 28/12 00:00",
+  "cuerpo": "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.",
+  "tipo": "aviso"
  }
 }
