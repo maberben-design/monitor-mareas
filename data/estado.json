@@ -1,16 +1,15 @@
 {
  "version": 1,
- "leido": "2026-12-26T13:45:34Z",
- "revisado": "2026-12-26T13:45:34Z",
+ "leido": "2026-12-26T14:36:32Z",
+ "revisado": "2026-12-26T14:36:32Z",
  "corrida": "2026-12-26T00:00:00Z",
  "nivel": "ok",
  "motivo": [],
  "info": [],
  "exceso": 1,
  "serie": {
-  "t0": "2026-12-26T10:00:00Z",
+  "t0": "2026-12-26T11:00:00Z",
   "main": [
-   1.43,
    1.529,
    1.561,
    1.488,
@@ -86,10 +85,10 @@
    0.511,
    0.419,
    0.319,
-   0.246
+   0.246,
+   0.185
   ],
   "p05": [
-   1.08,
    1.179,
    1.211,
    1.138,
@@ -165,10 +164,10 @@
    0.161,
    0.069,
    -0.031,
-   -0.104
+   -0.104,
+   -0.165
   ],
   "p95": [
-   1.7,
    1.799,
    1.831,
    1.758,
@@ -244,46 +243,11 @@
    0.781,
    0.689,
    0.589,
-   0.516
+   0.516,
+   0.455
   ]
  },
  "medido": [
-  [
-   "2026-12-25T13:49:00Z",
-   1.61
-  ],
-  [
-   "2026-12-25T13:59:00Z",
-   1.593
-  ],
-  [
-   "2026-12-25T14:00:00Z",
-   1.591
-  ],
-  [
-   "2026-12-25T14:08:00Z",
-   1.574
-  ],
-  [
-   "2026-12-25T14:09:00Z",
-   1.57
-  ],
-  [
-   "2026-12-25T14:15:00Z",
-   1.559
-  ],
-  [
-   "2026-12-25T14:19:00Z",
-   1.55
-  ],
-  [
-   "2026-12-25T14:29:00Z",
-   1.527
-  ],
-  [
-   "2026-12-25T14:30:00Z",
-   1.526
-  ],
   [
    "2026-12-25T14:38:00Z",
    1.509
@@ -1285,8 +1249,9 @@
   "src": "RSS del SHN"
  },
  "smn": {
-  "estado": "nd",
-  "items": null
+  "estado": "sin",
+  "items": [],
+  "n": 127
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
@@ -1324,7 +1289,7 @@
    "vel": 16,
    "raf": 36,
    "dir": "SO",
-   "t": "2026-12-26T13:45:00Z"
+   "t": "2026-12-26T14:30:00Z"
   }
  },
  "fuentes": [
@@ -1334,11 +1299,6 @@
    "txt": "4 días"
   },
   {
-   "nombre": "SHN, avisos de crecida",
-   "ok": true,
-   "txt": "sin avisos vigentes (RSS del SHN)"
-  },
-  {
    "nombre": "INA, pronóstico San Fernando",
    "ok": true,
    "txt": "lectura vie 25/12 21:00"
@@ -1346,12 +1306,17 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "256 lecturas en 24 h"
+   "txt": "247 lecturas en 24 h"
+  },
+  {
+   "nombre": "SHN, avisos de crecida",
+   "ok": true,
+   "txt": "sin avisos vigentes (RSS del SHN)"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
-   "ok": false,
-   "txt": "respuesta inesperada (RSS CAP SMN body{ font-family:Arial, Helvetica, sans-serif; background:#f2f2f2; )"
+   "ok": true,
+   "txt": "0 alerta(s) para la zona, 127 en el país"
   }
  ],
  "suscribir": null,
