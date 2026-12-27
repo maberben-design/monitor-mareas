@@ -1,16 +1,15 @@
 {
  "version": 1,
- "leido": "2026-12-27T04:50:56Z",
- "revisado": "2026-12-27T04:50:56Z",
+ "leido": "2026-12-27T05:44:24Z",
+ "revisado": "2026-12-27T05:44:24Z",
  "corrida": "2026-12-26T12:00:00Z",
  "nivel": "ok",
  "motivo": [],
  "info": [],
  "exceso": -14,
  "serie": {
-  "t0": "2026-12-27T01:00:00Z",
+  "t0": "2026-12-27T02:00:00Z",
   "main": [
-   1.777,
    1.733,
    1.654,
    1.57,
@@ -86,10 +85,10 @@
    0.977,
    1.179,
    1.314,
-   1.411
+   1.411,
+   1.501
   ],
   "p05": [
-   1.416,
    1.373,
    1.294,
    1.21,
@@ -165,10 +164,10 @@
    0.616,
    0.818,
    0.954,
-   1.051
+   1.051,
+   1.14
   ],
   "p95": [
-   2.054,
    2.011,
    1.932,
    1.848,
@@ -244,22 +243,11 @@
    1.255,
    1.456,
    1.592,
-   1.689
+   1.689,
+   1.778
   ]
  },
  "medido": [
-  [
-   "2026-12-26T05:00:00Z",
-   1.031
-  ],
-  [
-   "2026-12-26T05:15:00Z",
-   1.017
-  ],
-  [
-   "2026-12-26T05:30:00Z",
-   1.015
-  ],
   [
    "2026-12-26T05:45:00Z",
    1.001
@@ -1273,13 +1261,6 @@
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
   "dias": [
    {
-    "dia": "sáb 26/12",
-    "dir": "Sur-sudoeste",
-    "vel": 8,
-    "raf": 17,
-    "ojo": true
-   },
-   {
     "dia": "dom 27/12",
     "dir": "Sudeste",
     "vel": 15,
@@ -1299,13 +1280,20 @@
     "vel": 14,
     "raf": 26,
     "ojo": false
+   },
+   {
+    "dia": "mié 30/12",
+    "dir": "Sur",
+    "vel": 26,
+    "raf": 68,
+    "ojo": true
    }
   ],
   "ahora": {
-   "vel": 12,
-   "raf": 23,
-   "dir": "S",
-   "t": "2026-12-27T04:45:00Z"
+   "vel": 14,
+   "raf": 27,
+   "dir": "SSE",
+   "t": "2026-12-27T05:30:00Z"
   }
  },
  "fuentes": [
@@ -1313,11 +1301,6 @@
    "nombre": "Viento, Open-Meteo",
    "ok": true,
    "txt": "4 días"
-  },
-  {
-   "nombre": "SMN, alertas (feed CAP)",
-   "ok": true,
-   "txt": "0 alerta(s) para la zona, 110 en el país"
   },
   {
    "nombre": "SHN, avisos de crecida",
@@ -1332,7 +1315,12 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "251 lecturas en 24 h"
+   "txt": "248 lecturas en 24 h"
+  },
+  {
+   "nombre": "SMN, alertas (feed CAP)",
+   "ok": true,
+   "txt": "0 alerta(s) para la zona, 110 en el país"
   }
  ],
  "suscribir": null,
