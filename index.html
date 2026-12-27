@@ -202,7 +202,7 @@ html.pdf #offline{display:none}
 <section class="band" id="avisos" style="padding-top:0"><div class="wrap">
   <div class="card">
     <h2>Avisos al celular</h2>
-    <p>Te llega una notificación, aunque tengas la app cerrada, cuando el semáforo pasa a amarillo o rojo y cuando el SHN levanta su aviso de crecida.</p>
+    <p>Te llega una notificación, aunque tengas la app cerrada, cuando el semáforo pasa a amarillo o rojo y cuando el SHN levanta su aviso de crecida o de bajante.</p>
     <div id="bgbox">
       <p><button class="btn2" id="bgon">Activar avisos</button> <button class="btn2 ghost" id="bgoff" hidden>Desactivar avisos</button></p>
       <p class="mute" id="bgmsg" role="status"></p>
@@ -216,14 +216,17 @@ html.pdf #offline{display:none}
 <section class="band" style="padding-top:0"><div class="wrap cols">
   <div class="card">
     <h2>Qué significa el semáforo</h2>
-    <p class="sem"><i class="dot" style="background:var(--ok)"></i><span><b>Verde · Sin alerta.</b> En las próximas 72 horas el río no llegaría a 3,00 m en CJNE y no hay avisos oficiales de crecida.</span></p>
-    <p class="sem"><i class="dot" style="background:var(--warn)"></i><span><b>Amarillo · Atención.</b> Puede haber crecida: conviene estar atento. Se enciende con cualquiera de estas situaciones:</span></p>
+    <p class="sem"><i class="dot" style="background:var(--ok)"></i><span><b>Verde · Sin alerta.</b> En las próximas 72 horas el río no llegaría a 3,00 m en CJNE y no hay avisos oficiales de crecida ni de bajante.</span></p>
+    <p class="sem"><i class="dot" style="background:var(--warn)"></i><span><b>Amarillo · Atención.</b> Puede haber crecida o bajante: conviene estar atento. Se enciende con cualquiera de estas situaciones:</span></p>
     <ul class="semlist">
       <li>Hidrografía Naval (SHN) emitió un aviso o alerta de crecida para el Río de la Plata.</li>
       <li>El SMN tiene una alerta por crecida, sudestada o viento en la zona.</li>
       <li>El pronóstico del INA da más de 3,00 m en CJNE.</li>
       <li>En el escenario más alto del INA, el agua pasaría los 3,50 m en CJNE.</li>
       <li>El río viene más alto que lo previsto en dos lecturas seguidas, con 3 horas de diferencia, y sigue subiendo.</li>
+      <li><b>Bajante:</b> Hidrografía Naval o el SMN emitieron un aviso de bajante.</li>
+      <li><b>Bajante:</b> el río viene más bajo que lo previsto en dos lecturas seguidas, con 3 horas de diferencia, y sigue bajando.</li>
+      <li><b>Bajante:</b> el río bajó 80 cm o más en 3 horas en San Fernando.</li>
     </ul>
     <p class="sem"><i class="dot" style="background:var(--bad)"></i><span><b>Rojo · Alerta de crecida.</b> El pronóstico del INA da más de 3,50 m en CJNE en las próximas 72 horas.</span></p>
     <p class="mute">Es una estimación práctica a partir de datos oficiales, no un aviso oficial.</p>
@@ -246,9 +249,10 @@ html.pdf #offline{display:none}
 <script>
 {
 const API='https://alerta.ina.gob.ar/a5';
+const BAJA_BRUSCA=0.80; // m en 3 h en San Fernando (la marea normal llegó a bajar 0,54 m en 3 h)
 const OFF=0.40, FA=1.17, FB=0.68, THR=3.00, RED=3.50, LAG=60*60e3, TZ='America/Argentina/Buenos_Aires', H=3600e3;
 const CACHE_KEY='pdlp-cache-v1';
-const APP_VERSION='18 (27/12)';
+const APP_VERSION='19 (27/12)';
 const $=id=>document.getElementById(id);
 let view='pal', D=null;
 try{view=localStorage.getItem('pdlp-view')||'pal'}catch(e){}
@@ -354,7 +358,7 @@ function shnParse(title,html,sent,src){
   const body=[...d.querySelectorAll('p')].map(e=>e.textContent.replace(/\s+/g,' ').trim()).filter(t=>t&&!/^Más información/i.test(t)).join(' · ')||shnTxt(html);
   const none=!title||/NO HAY NING/i.test(title+' '+body);
   const cese=!none&&/\bCESE\b/i.test(title);
-  return{none,cese,vigente:!none&&!cese&&/AVISO|ALERTA/i.test(title),title,desc:body,rows,sf:sf?{h:+sf[1].replace(',','.'),hora:sf[2],fecha:sf[3]}:null,sent,src};
+  return{none,cese,tipo:/BAJANTE/i.test(title)?'bajante':'crecida',vigente:!none&&!cese&&/AVISO|ALERTA/i.test(title),title,desc:body,rows,sf:sf?{h:+sf[1].replace(',','.'),hora:sf[2],fecha:sf[3]}:null,sent,src};
 }
 const SHN_RSS='https://www.hidro.gob.ar/RSS/AACrioplarss.asp';
 function shnFromRss(t,via){
@@ -461,7 +465,7 @@ function analyse(){
   if(last){const prev=obs.filter(x=>x.t<=last.t-25*60e3).pop();o={...last,trend:prev?last.v-prev.v:0,main:at(mn,last.t),lo:at(S.p05,last.t),hi:at(S.p95,last.t)}}
   // Regla del 24/12: la lectura de 3 horas antes (la de la revisión anterior) también tiene que estar sobre el p95 de la corrida actual.
   let o3=null;
-  if(last){const c=obs.filter(x=>x.t<=+last.t-3*H+15*60e3).pop();if(c&&+last.t-c.t<=3.5*H)o3={...c,hi:at(S.p95,c.t)}}
+  if(last){const c=obs.filter(x=>x.t<=+last.t-3*H+15*60e3).pop();if(c&&+last.t-c.t<=3.5*H)o3={...c,lo:at(S.p05,c.t),hi:at(S.p95,c.t)}}
   const days={};
   for(const w of wind){if(w.t<now-3*H)continue;const k=day(w.t);(days[k]=days[k]||[]).push(w)}
   let wdays=Object.entries(days).slice(0,3).map(([k,a])=>{const mx=a.reduce((x,y)=>y.s>x.s?y:x);return{k,s:mx.s,d:mx.d,g:Math.max(...a.map(x=>x.g))}});
@@ -473,7 +477,8 @@ function analyse(){
   const tc=p=>new Date(+p.t+LAG);
   if(pico>RED){level='bad';why.push('El pronóstico central del INA supera 3,50 m en CJNE: ≈'+m(pico)+' el '+day(tc(top))+' a las '+hm(tc(top))+'.')}
   const w=[];
-  if(D.sh&&D.sh.vigente)w.push('Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.');
+  const shB=!!(D.sh&&D.sh.vigente&&(D.sh.tipo==='bajante'||/BAJANTE/i.test(D.sh.title||''))),shC=!!(D.sh&&D.sh.vigente&&!shB);
+  if(shC)w.push('Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.');
   if(crec.length)w.push('El SMN tiene una alerta por crecida o sudestada para la zona ('+crec[0].where+').');
   if(pico>THR&&pico<=RED)w.push('El pronóstico central supera tu umbral de 3,00 m en CJNE: ≈'+m(pico)+' el '+day(tc(top))+' a las '+hm(tc(top))+'.');
   if(hiPk)w.push('En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈'+m(aCJ(hiPk.hi))+' el '+day(tc(hiPk))+' a las '+hm(tc(hiPk))+'.');
@@ -483,10 +488,21 @@ function analyse(){
   else if(sobre&&sobre3)info.push('Río medido por encima de lo previsto en dos lecturas seguidas ('+hm(o3.t)+' y '+hm(o.t)+'), pero ya no sube: sin aviso.');
   else if(sobre)info.push('Río medido '+Math.round((o.v-o.hi)*100)+' cm por encima de lo más alto previsto a las '+hm(o.t)+', primera lectura: se confirma o no en 3 horas.');
   if(vto.length)w.push('El SMN tiene una alerta por viento para la zona ('+vto[0].where+').');
+  // Bajante (reglas del 27/12): avisos oficiales y bajada brusca medida. Amarillo, nunca rojo.
+  const b=[],bajal=al.filter(a=>/bajante/i.test(a.ev+' '+a.hd+' '+a.desc));
+  if(shB)b.push('Hidrografía Naval (SHN) tiene un aviso o alerta de bajante vigente para el Río de la Plata.');
+  if(bajal.length)b.push('El SMN tiene una alerta por bajante para la zona ('+bajal[0].where+').');
+  const bajo=o&&o.v<o.lo,bajo3=o3&&o3.v<o3.lo,baja=o&&o.trend<0;
+  if(bajo&&bajo3&&baja)b.push('El río medido viene por debajo de lo previsto en dos lecturas seguidas y sigue bajando ('+hm(o3.t)+' y '+hm(o.t)+', '+Math.round((o.lo-o.v)*100)+' cm por debajo de lo más bajo previsto).');
+  else if(bajo&&bajo3)info.push('Río medido por debajo de lo previsto en dos lecturas seguidas ('+hm(o3.t)+' y '+hm(o.t)+'), pero ya no baja: sin aviso.');
+  else if(bajo)info.push('Río medido '+Math.round((o.lo-o.v)*100)+' cm por debajo de lo más bajo previsto a las '+hm(o.t)+', primera lectura: se confirma o no en 3 horas.');
+  if(o&&o3&&o3.v-o.v>=BAJA_BRUSCA)b.push('Bajada brusca: el río bajó '+Math.round((o3.v-o.v)*100)+' cm en 3 horas en San Fernando ('+hm(o3.t)+' a '+hm(o.t)+').');
+  const kind=(w.length||level==='bad')?'crecida':b.length?'bajante':null;
+  w.push(...b);
   if(w.length&&level!=='bad')level='warn';
   why.push(...w,...info);
   if(D.now-D.run>30*H)why.push('Ojo: el INA no publica lecturas nuevas desde el '+day(D.run)+' '+hm(D.run)+'.');
-  return{peaks,maxHi,o,wdays,level,why};
+  return{peaks,maxHi,o,wdays,level,why,kind};
 }
 
 // Si el agua ya está más alta que el próximo pico previsto, se avisa debajo del pico.
@@ -495,6 +511,7 @@ function pkNota(A,p){
   if(!o||!isFinite(o.main))return;
   const dif=Math.round((o.v-o.main)*100),sube=o.trend>0.005;
   if(p&&o.v>p.v)n.textContent='⚠️ El agua ya está más alta que este pico previsto'+(sube?' y sigue subiendo':'')+': viene '+dif+' cm por encima del pronóstico del INA.';
+  else if(dif<=-10)n.textContent='El río viene '+(-dif)+' cm por debajo del pronóstico del INA'+(o.trend<-0.005?' y sigue bajando':'')+'.';
   else if(dif>=10)n.textContent='El río viene '+dif+' cm por encima del pronóstico del INA'+(sube?' y sigue subiendo':'')+': el pico podría ser más alto.';
   else return;
   n.hidden=false;
@@ -503,7 +520,7 @@ function render(){
   if(!D)return;
   const A=analyse(),pal=view==='pal';
   $('status').className='band '+A.level;
-  $('headline').textContent=A.level==='bad'?'Alerta de crecida en CJNE':A.level==='warn'?'Atención: posible crecida en CJNE':'Sin alerta de crecida en CJNE';
+  $('headline').textContent=A.level==='bad'?'Alerta de crecida en CJNE':A.level==='warn'?(A.kind==='bajante'?'Atención: bajante en CJNE':'Atención: posible crecida en CJNE'):'Sin alertas en CJNE';
   $('why').textContent=A.why.join(' ');
   const p=A.peaks[0],place=pal?'CJNE':'San Fernando';
   $('pkTitle').textContent='Próximo pico previsto en '+place;

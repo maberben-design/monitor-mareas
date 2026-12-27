@@ -23,6 +23,7 @@ from datetime import datetime, timedelta, timezone
 OFF, FA, FB = 0.40, 1.17, 0.68          # CJNE = máx(SF + 0,40 ; 1,17 + 0,68 × SF)
 THR, RED = 3.00, 3.50                   # umbral del usuario y rojo, en CJNE
 LAG = timedelta(hours=1)                # CJNE llega 1 hora después que San Fernando
+BAJA_BRUSCA = 0.80                      # m en 3 h en San Fernando: bajada brusca (la marea normal llegó a bajar 0,54 m en 3 h)
 H = timedelta(hours=1)
 ART = timezone(timedelta(hours=-3))
 DIAS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
@@ -120,7 +121,9 @@ def shn_parse(title, desc_html, sent, src):
     if sf:
         try: sfo = {"h": float(sf[1].replace(",", ".")), "hora": sf[2], "fecha": sf[3]}
         except ValueError: sfo = None
-    return {"estado": "hay" if vig else "sin", "vigente": vig, "none": none, "cese": cese,
+    # Avisos por bajante (regla del usuario del 27/12/2026): se distinguen de los de crecida por el título.
+    tipo = "bajante" if re.search(r"BAJANTE", title or "", re.I) else "crecida"
+    return {"estado": "hay" if vig else "sin", "vigente": vig, "none": none, "cese": cese, "tipo": tipo,
             "title": title, "desc": body[:900], "sf": sfo, "sent": sent, "src": src}
 
 def shn():
@@ -232,20 +235,23 @@ def analizar(now, run, S, obs, sh, al):
     if obs:
         t, v = obs[-1]
         prev = next((x for x in reversed(obs) if x[0] <= t - timedelta(minutes=25)), None)
-        o = {"t": t, "v": v, "trend": (v - prev[1]) if prev else 0, "main": at(mn, t), "hi": at(p95, t)}
+        o = {"t": t, "v": v, "trend": (v - prev[1]) if prev else 0, "main": at(mn, t), "lo": at(p05, t), "hi": at(p95, t)}
         if math.isfinite(o["main"]): exceso = round((v - o["main"]) * 100)
         c = next((x for x in reversed(obs) if x[0] <= t - 3 * H + timedelta(minutes=15)), None)
-        if c and t - c[0] <= timedelta(hours=3.5): o3 = {"t": c[0], "v": c[1], "hi": at(p95, c[0])}
+        if c and t - c[0] <= timedelta(hours=3.5): o3 = {"t": c[0], "v": c[1], "lo": at(p05, c[0]), "hi": at(p95, c[0])}
 
     al = al or []
     crec = [a for a in al if re.search(r"crecida|sudestada", f"{a['ev']} {a['hd']} {a['desc']}", re.I)]
+    bajal = [a for a in al if re.search(r"bajante", f"{a['ev']} {a['hd']} {a['desc']}", re.I)]
+    sh_c = bool(sh and sh.get("vigente") and sh.get("tipo") != "bajante")
+    sh_b = bool(sh and sh.get("vigente") and sh.get("tipo") == "bajante")
     vto = [a for a in al if re.search(r"viento", f"{a['ev']} {a['hd']}", re.I)]
     tc = lambda p: p["t"] + LAG
     why, info, level = [], [], "ok"
     if pico is not None and pico > RED:
         level = "bad"; why.append(f"El pronóstico central del INA supera 3,50 m en CJNE: ≈{m(pico)} el {dia(tc(top))} a las {hm(tc(top))}.")
     w = []
-    if sh and sh.get("vigente"): w.append("Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.")
+    if sh_c: w.append("Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.")
     if crec: w.append(f"El SMN tiene una alerta por crecida o sudestada para la zona ({crec[0]['where']}).")
     if pico is not None and THR < pico <= RED: w.append(f"El pronóstico central supera el umbral de 3,00 m en CJNE: ≈{m(pico)} el {dia(tc(top))} a las {hm(tc(top))}.")
     if hi_pk: w.append(f"En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈{m(cj(hi_pk['hi']))} el {dia(tc(hi_pk))} a las {hm(tc(hi_pk))}.")
@@ -257,20 +263,37 @@ def analizar(now, run, S, obs, sh, al):
     elif sobre and sobre3: info.append(f"Río medido por encima de lo previsto en dos lecturas seguidas ({hm(o3['t'])} y {hm(o['t'])}), pero ya no sube: sin aviso.")
     elif sobre: info.append(f"Río medido {cm(o['v'] - o['hi'])} por encima de lo más alto previsto a las {hm(o['t'])}, primera lectura: se confirma o no en 3 horas.")
     if vto: w.append(f"El SMN tiene una alerta por viento para la zona ({vto[0]['where']}).")
+    # ---- Bajante (reglas del usuario del 27/12/2026): avisos oficiales y bajada brusca medida. Amarillo, nunca rojo.
+    b = []
+    if sh_b: b.append("Hidrografía Naval (SHN) tiene un aviso o alerta de bajante vigente para el Río de la Plata.")
+    if bajal: b.append(f"El SMN tiene una alerta por bajante para la zona ({bajal[0]['where']}).")
+    bajo = bool(o and math.isfinite(o["lo"]) and o["v"] < o["lo"])
+    bajo3 = bool(o3 and math.isfinite(o3["lo"]) and o3["v"] < o3["lo"])
+    baja = bool(o and o["trend"] < 0)
+    if bajo and bajo3 and baja: b.append(f"El río medido viene por debajo de lo previsto en dos lecturas seguidas y sigue bajando ({hm(o3['t'])} y {hm(o['t'])}, {cm(o['lo'] - o['v'])} por debajo de lo más bajo previsto).")
+    elif bajo and bajo3: info.append(f"Río medido por debajo de lo previsto en dos lecturas seguidas ({hm(o3['t'])} y {hm(o['t'])}), pero ya no baja: sin aviso.")
+    elif bajo: info.append(f"Río medido {cm(o['lo'] - o['v'])} por debajo de lo más bajo previsto a las {hm(o['t'])}, primera lectura: se confirma o no en 3 horas.")
+    brusca = bool(o and o3 and o3["v"] - o["v"] >= BAJA_BRUSCA)
+    if brusca: b.append(f"Bajada brusca: el río bajó {cm(o3['v'] - o['v'])} en 3 horas en San Fernando ({hm(o3['t'])} a {hm(o['t'])}).")
+    kind = "crecida" if (w or level == "bad") else ("bajante" if b else None)
+    w += b
     if w and level != "bad": level = "warn"
     why += w
     viejo = now - run > timedelta(hours=30)
     if viejo: info.append(f"Ojo: el INA no publica lecturas nuevas desde el {dia(run)} {hm(run)}.")
-    oficial = bool((sh and sh.get("vigente")) or crec)
+    oficial = bool(sh_c or crec)
+    # Bajamar más baja de las próximas 72 h (para los avisos de bajante)
+    lows = [{"t": mn[i][0], "v": mn[i][1]} for i in range(1, len(mn) - 1) if now <= mn[i][0] <= end and mn[i][1] <= mn[i - 1][1] and mn[i][1] < mn[i + 1][1]]
+    low = min(lows, key=lambda p: p["v"]) if lows else None
     return {"peaks": peaks, "top": top, "pico": pico, "o": o, "o3": o3, "exceso": exceso, "level": level,
-            "why": why, "info": info, "oficial": oficial, "viejo": viejo, "dos": dos}
+            "why": why, "info": info, "oficial": oficial, "viejo": viejo, "dos": dos, "kind": kind, "low": low}
 
 # ---------------- aviso ----------------
-def mensaje(now, run, A, sh, smn_d, V, tipo):
+def mensaje(now, run, A, sh, smn_d, V, tipo, cual="crecida"):
     top, o = A["top"], A["o"]
     lines = []
     if tipo == "cese":
-        t = f"✅ El SHN levantó el aviso de crecida para el Río de la Plata."
+        t = f"✅ El SHN levantó el aviso de {cual} para el Río de la Plata."
         if top: t += f" Pico previsto en CJNE: ≈{m(cj(top['v']))} el {dia(top['t'] + LAG)} a las {hm(top['t'] + LAG)}."
         return t + f"\n{(sh or {}).get('title', '')}".rstrip()
     if tipo == "viejo":
@@ -279,6 +302,14 @@ def mensaje(now, run, A, sh, smn_d, V, tipo):
     if tipo == "actualizacion" and o:
         first = f"🟡 Actualización: ahora ≈{m(cj(o['v']))} en CJNE, {A['exceso']} cm por encima de lo previsto"
         if A["level"] == "bad": first = first.replace("🟡", "🔴")
+    elif A.get("kind") == "bajante":
+        if sh and sh.get("vigente") and sh.get("tipo") == "bajante" and sh.get("sf"):
+            f = sh["sf"]
+            first = f"🟡 Aviso de bajante del SHN: ≈{m(cj(f['h']))} en CJNE hacia las {sumar_hora(f['hora'])} del {f['fecha']}"
+        else:
+            first = "🟡 Atención: bajante en CJNE"
+            if o and A["o3"] and A["o3"]["v"] - o["v"] >= BAJA_BRUSCA: first += f": el río bajó {cm(A['o3']['v'] - o['v'])} en 3 horas"
+            elif A.get("low"): first += f": bajamar de ≈{m(cj(A['low']['v']))} el {dia(A['low']['t'] + LAG)} a las {hm(A['low']['t'] + LAG)}"
     elif sh and sh.get("vigente") and sh.get("sf"):
         f = sh["sf"]
         first = f"{'🔴' if A['level'] == 'bad' else '🟡'} Aviso de crecida del SHN: ≈{m(cj(f['h']))} en CJNE hacia las {sumar_hora(f['hora'])} del {f['fecha']}"
@@ -290,7 +321,13 @@ def mensaje(now, run, A, sh, smn_d, V, tipo):
         if top: first += f": pico de ≈{m(cj(top['v']))} el {dia(top['t'] + LAG)} a las {hm(top['t'] + LAG)}"
     lines.append(first)
     lines.append("")
-    if top:
+    if A.get("kind") == "bajante" and A.get("low"):
+        lw = A["low"]
+        lines.append("🌊 BAJAMAR MÁS BAJA PREVISTA (72 h)")
+        lines.append(f"• San Fernando: {m(lw['v'])} – {dia(lw['t'])} {hm(lw['t'])}")
+        lines.append(f"• CJNE (1 h después): ≈{m(cj(lw['v']))} – {hm(lw['t'] + LAG)}")
+        lines.append("")
+    elif top:
         lines.append("🌊 PRÓXIMO PICO")
         band = f" (rango {m(top['lo'])}–{m(top['hi'])})" if math.isfinite(top["lo"]) and math.isfinite(top["hi"]) else ""
         lines.append(f"• San Fernando: {m(top['v'])} – {dia(top['t'])} {hm(top['t'])}{band}")
@@ -414,8 +451,8 @@ def main():
     envio, tipo = False, None
     l_run = ut(last.get("corrida")) if last.get("corrida") else None
     l_emit = ut(last.get("emitido")) if last.get("emitido") else None
-    # Para decidir si avisar solo cuentan las alertas del SMN por crecida, sudestada o viento (las de tormenta no).
-    al_rel = [a for a in (al or []) if re.search(r"crecida|sudestada|viento", f"{a['ev']} {a['hd']} {a['desc']}", re.I)]
+    # Para decidir si avisar solo cuentan las alertas del SMN por crecida, sudestada, viento o bajante (las de tormenta no).
+    al_rel = [a for a in (al or []) if re.search(r"crecida|sudestada|viento|bajante", f"{a['ev']} {a['hd']} {a['desc']}", re.I)]
     smn_rel = ("hay" if al_rel else "sin") if smn_d else last.get("smn", "nd")
     shn_id = (sh["title"] + "|" + (sh.get("sent") or "") + "|" + json.dumps(sh.get("sf"))) if sh and sh.get("vigente") else ""
     if A["level"] in ("warn", "bad"):
@@ -425,7 +462,7 @@ def main():
              or last.get("nivel") not in ("warn", "bad")
         ex_ = A["exceso"]
         sobre_shn = bool(sh and sh.get("vigente") and sh.get("sf") and A["o"] and A["o"]["v"] > sh["sf"]["h"])
-        c3 = A["oficial"] and ((ex_ is not None and ex_ >= 10) or sobre_shn) and (
+        c3 = A.get("kind") != "bajante" and A["oficial"] and ((ex_ is not None and ex_ >= 10) or sobre_shn) and (
             last.get("exceso") is None or last.get("exceso") < 10 or (ex_ is not None and ex_ - last.get("exceso") >= 10)
             or (l_emit is not None and now - l_emit >= 3 * H))
         if c1 or c2: envio, tipo = True, "aviso"
@@ -434,15 +471,17 @@ def main():
         envio, tipo = True, "cese"
 
     if envio:
-        txt = mensaje(now, run, A, sh, smn_d, V, tipo)
+        cual = last.get("shn_tipo", "crecida")
+        txt = mensaje(now, run, A, sh, smn_d, V, tipo, cual)
         sent = False
         try: sent = telegram(txt)
         except Exception as e: print("Telegram falló:", e)
         if tipo == "cese":
-            last.update({"shn": "sin", "shn_id": "", "cese": iso(now)})
+            last.update({"shn": "sin", "shn_id": "", "cese": iso(now), "cese_texto": txt.split("\n")[0]})
         else:
             last.update({"corrida": iso(run), "emitido": iso(now), "nivel": A["level"], "exceso": A["exceso"],
                          "shn": (sh or {}).get("estado", "nd") if sh else last.get("shn", "nd"), "shn_id": shn_id,
+                         "shn_tipo": (sh or {}).get("tipo", last.get("shn_tipo", "crecida")) if sh and sh.get("vigente") else last.get("shn_tipo", "crecida"),
                          "smn": smn_rel, "texto": txt.split("\n")[0]})
         last["enviado"] = sent
         save(AVISO, last)
@@ -458,7 +497,7 @@ def main():
             last["viejo_aviso"] = lt.strftime("%Y-%m-%dT%H"); save(AVISO, last)
         if last.get("emitido"):
             em = max([x for x in (last.get("emitido"), last.get("cese")) if x])
-            estado["ultimo_aviso"] = {"emitido": em, "texto": last.get("texto", "") if em == last.get("emitido") else "✅ El SHN levantó el aviso de crecida para el Río de la Plata.", "cuerpo": last.get("cuerpo", "") if em == last.get("emitido") else ""}
+            estado["ultimo_aviso"] = {"emitido": em, "texto": last.get("texto", "") if em == last.get("emitido") else last.get("cese_texto", "✅ El SHN levantó el aviso para el Río de la Plata."), "cuerpo": last.get("cuerpo", "") if em == last.get("emitido") else ""}
         top = A["top"]
         print("Sin aviso nuevo:", A["level"], "| pico", m(cj(top["v"])) if top else "–", "en CJNE | corrida", dia(run), hm(run), "|", " ".join(A["info"]))
     save(ESTADO, estado)

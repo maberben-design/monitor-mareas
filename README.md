@@ -16,6 +16,7 @@ Reglas (las mismas de la tarea programada "Monitor de altura del río - CJNE"):
 - Altura en CJNE = el mayor entre 1,17 + 0,68 × San Fernando y San Fernando + 0,40 m, 1 hora después.
 - Rojo: el pico central del INA en 72 h supera 3,50 m en CJNE.
 - Amarillo: aviso o alerta de crecida del SHN; alerta del SMN por crecida, sudestada o viento en la zona; pico central sobre 3,00 m; escenario alto (p95) sobre 3,50 m; o el río medido sobre la banda en dos lecturas seguidas (3 horas de diferencia) y todavía subiendo.
+- Amarillo por bajante (desde el 27/12/2026): aviso o alerta de bajante del SHN o del SMN; el río medido por debajo de lo previsto en dos lecturas seguidas (3 horas de diferencia) y todavía bajando; o una bajada de 80 cm o más en 3 horas en San Fernando. La bajante nunca da rojo.
 - Un aviso por corrida del INA, más los avisos oficiales nuevos, los cambios de nivel, las actualizaciones si el río viene 10 cm o más sobre lo previsto con aviso oficial vigente, y el aviso cuando el SHN levanta la alerta.
 
 Es una estimación práctica, no un dato oficial.
