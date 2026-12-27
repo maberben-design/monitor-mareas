@@ -7,8 +7,8 @@
 <meta name="description" content="Monitor del nivel del río en CJNE: semáforo de crecida, pronóstico del INA, pleamares de 72 horas, avisos oficiales y viento.">
 <meta name="theme-color" content="#0b3a4f">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/rio-icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icons/rio-icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Altura río CJNE">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -252,7 +252,7 @@ const API='https://alerta.ina.gob.ar/a5';
 const BAJA_BRUSCA=0.80; // m en 3 h en San Fernando (la marea normal llegó a bajar 0,54 m en 3 h)
 const OFF=0.40, FA=1.17, FB=0.68, THR=3.00, RED=3.50, LAG=60*60e3, TZ='America/Argentina/Buenos_Aires', H=3600e3;
 const CACHE_KEY='pdlp-cache-v1';
-const APP_VERSION='19 (27/12)';
+const APP_VERSION='20 (27/12)';
 const $=id=>document.getElementById(id);
 let view='pal', D=null;
 try{view=localStorage.getItem('pdlp-view')||'pal'}catch(e){}
@@ -761,7 +761,7 @@ async function activar(){
     await conTope(prefs({...P,on:true,horas,modo,motivo,visto:P.visto||(E&&E.ultimo_aviso&&E.ultimo_aviso.emitido)||null,ultima:new Date().toISOString()}),5000,paso);
     // Notificaciones al instante desde el servidor de avisos (si está configurado).
     if(CFG.push&&pushOK()){try{await pushOn()}catch(e){notas.push('Los avisos al instante no se pudieron activar ('+(e.message||e)+'); igual vas a recibir los avisos cuando el celular revise.')}}
-    try{await conTope(reg.showNotification('Monitor de altura del río - CJNE',{body:'Avisos activados: te aviso acá si hay riesgo de crecida en CJNE.',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'mareas-test'}),5000,'notificación de prueba')}
+    try{await conTope(reg.showNotification('Monitor de altura del río - CJNE',{body:'Avisos activados: te aviso acá si hay riesgo de crecida en CJNE.',icon:'icons/rio-icon-192.png',badge:'icons/rio-icon-192.png',tag:'mareas-test'}),5000,'notificación de prueba')}
     catch(e){notas.push('No se pudo mostrar la notificación de prueba ('+(e.message||e)+').')}
   }catch(e){notas.push('No se pudo activar el monitoreo: '+(e.message||e)+' (paso: '+paso+').')}
   finally{$('bgon').disabled=false;await bgUI(notas.join(' '));propuestaUI()}

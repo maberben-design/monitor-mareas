@@ -1,7 +1,7 @@
 // Guarda la app en el teléfono para que abra aunque no haya señal.
 // Los datos (INA, viento, avisos) no se guardan acá: siempre se piden nuevos, y la app guarda la última lectura buena por su cuenta.
-const VERSION = 'mareas-v19';
-const SHELL = ['./', 'index.html', 'config.json', 'html-to-image.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/icon-180.png'];
+const VERSION = 'mareas-v20';
+const SHELL = ['./', 'index.html', 'config.json', 'html-to-image.js', 'manifest.webmanifest', 'icons/rio-icon-192.png', 'icons/rio-icon-512.png', 'icons/rio-maskable-512.png', 'icons/rio-icon-180.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -59,7 +59,7 @@ self.addEventListener('push', e => {
       if (E && E.ultimo_aviso) emitido = E.ultimo_aviso.emitido || null;
     } catch (err) { }
     if (msg.tag === 'mareas-test') {
-      await self.registration.showNotification(msg.title, { body: msg.body, tag: msg.tag, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', vibrate: [200, 100, 200], data: { url: './' } });
+      await self.registration.showNotification(msg.title, { body: msg.body, tag: msg.tag, renotify: true, icon: 'icons/rio-icon-192.png', badge: 'icons/rio-icon-192.png', vibrate: [200, 100, 200], data: { url: './' } });
       return;
     }
     await avisar(emitido, msg.title, msg.body);
@@ -92,7 +92,7 @@ function avisar(emitido, title, body) {
     if (emitido && !visto) await prefs({ ...P, visto: emitido });
     await self.registration.showNotification(title, {
       body, tag: 'mareas', renotify: !visto, silent: !!visto,
-      icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', vibrate: visto ? undefined : [200, 100, 200], data: { url: './' }
+      icon: 'icons/rio-icon-192.png', badge: 'icons/rio-icon-192.png', vibrate: visto ? undefined : [200, 100, 200], data: { url: './' }
     });
   }).catch(() => {});
   return cola;
@@ -108,7 +108,7 @@ async function revisar(fondo) {
       const hh = new Intl.DateTimeFormat('es-AR', { timeZone: 'America/Argentina/Buenos_Aires', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(ahora);
       await self.registration.showNotification('🧪 Prueba: la revisión automática funciona', {
         body: 'Android revisó el río a las ' + hh + ' con la app cerrada. Así te va a llegar un aviso de crecida.',
-        tag: 'mareas-test', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', vibrate: [200, 100, 200], data: { url: './' }
+        tag: 'mareas-test', icon: 'icons/rio-icon-192.png', badge: 'icons/rio-icon-192.png', vibrate: [200, 100, 200], data: { url: './' }
       });
       P.prueba = null; P.pruebaOk = ahora.toISOString();
     }
@@ -129,7 +129,7 @@ async function revisar(fondo) {
   } else if (viejo && !(P.avisoViejo && Date.now() - Date.parse(P.avisoViejo) < 24 * 3600e3)) {
     await self.registration.showNotification('Monitor de altura del río - CJNE', {
       body: 'El monitor en la nube no actualiza los datos desde hace más de 12 horas. Abrí la app para ver el pronóstico directo del INA.',
-      tag: 'mareas-viejo', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: './' }
+      tag: 'mareas-viejo', icon: 'icons/rio-icon-192.png', badge: 'icons/rio-icon-192.png', data: { url: './' }
     });
     P.avisoViejo = now;
   }
