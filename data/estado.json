@@ -1,20 +1,19 @@
 {
  "version": 1,
- "leido": "2026-12-26T23:32:59Z",
- "revisado": "2026-12-26T23:32:59Z",
+ "leido": "2026-12-27T00:01:46Z",
+ "revisado": "2026-12-27T00:01:46Z",
  "corrida": "2026-12-26T12:00:00Z",
  "nivel": "warn",
  "motivo": [
   "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata."
  ],
  "info": [
-  "Río medido 20 cm por encima de lo más alto previsto a las 19:30, primera lectura: se confirma o no en 3 horas."
+  "Río medido 5 cm por encima de lo más alto previsto a las 20:29, primera lectura: se confirma o no en 3 horas."
  ],
- "exceso": 48,
+ "exceso": 32,
  "serie": {
-  "t0": "2026-12-26T20:00:00Z",
+  "t0": "2026-12-26T21:00:00Z",
   "main": [
-   0.802,
    0.993,
    1.252,
    1.517,
@@ -90,10 +89,10 @@
    -0.029,
    0.067,
    0.256,
-   0.463
+   0.463,
+   0.724
   ],
   "p05": [
-   0.449,
    0.64,
    0.899,
    1.164,
@@ -169,10 +168,10 @@
    -0.382,
    -0.286,
    -0.097,
-   0.111
+   0.111,
+   0.371
   ],
   "p95": [
-   1.079,
    1.27,
    1.529,
    1.793,
@@ -248,34 +247,11 @@
    0.248,
    0.344,
    0.532,
-   0.74
+   0.74,
+   1.0
   ]
  },
  "medido": [
-  [
-   "2026-12-25T23:38:00Z",
-   1.959
-  ],
-  [
-   "2026-12-25T23:39:00Z",
-   1.96
-  ],
-  [
-   "2026-12-25T23:45:00Z",
-   1.932
-  ],
-  [
-   "2026-12-25T23:49:00Z",
-   1.92
-  ],
-  [
-   "2026-12-25T23:59:00Z",
-   1.888
-  ],
-  [
-   "2026-12-26T00:00:00Z",
-   1.884
-  ],
   [
    "2026-12-26T00:08:00Z",
    1.862
@@ -1262,7 +1238,51 @@
   ],
   [
    "2026-12-26T22:30:00Z",
-   1.86
+   1.859
+  ],
+  [
+   "2026-12-26T22:38:00Z",
+   1.871
+  ],
+  [
+   "2026-12-26T22:39:00Z",
+   1.87
+  ],
+  [
+   "2026-12-26T22:45:00Z",
+   1.879
+  ],
+  [
+   "2026-12-26T22:49:00Z",
+   1.88
+  ],
+  [
+   "2026-12-26T22:59:00Z",
+   1.892
+  ],
+  [
+   "2026-12-26T23:00:00Z",
+   1.893
+  ],
+  [
+   "2026-12-26T23:08:00Z",
+   1.906
+  ],
+  [
+   "2026-12-26T23:09:00Z",
+   1.91
+  ],
+  [
+   "2026-12-26T23:15:00Z",
+   1.916
+  ],
+  [
+   "2026-12-26T23:19:00Z",
+   1.92
+  ],
+  [
+   "2026-12-26T23:29:00Z",
+   1.926
   ]
  ],
  "shn": {
@@ -1291,8 +1311,8 @@
    {
     "dia": "sáb 26/12",
     "dir": "Sudoeste",
-    "vel": 16,
-    "raf": 37,
+    "vel": 12,
+    "raf": 20,
     "ojo": true
    },
    {
@@ -1318,10 +1338,10 @@
    }
   ],
   "ahora": {
-   "vel": 9,
-   "raf": 20,
+   "vel": 10,
+   "raf": 17,
    "dir": "SO",
-   "t": "2026-12-26T23:30:00Z"
+   "t": "2026-12-27T00:00:00Z"
   }
  },
  "fuentes": [
@@ -1331,14 +1351,9 @@
    "txt": "4 días"
   },
   {
-   "nombre": "INA, pronóstico San Fernando",
+   "nombre": "SMN, alertas (feed CAP)",
    "ok": true,
-   "txt": "lectura sáb 26/12 09:00"
-  },
-  {
-   "nombre": "INA, altura medida San Fernando",
-   "ok": true,
-   "txt": "253 lecturas en 24 h"
+   "txt": "0 alerta(s) para la zona, 110 en el país"
   },
   {
    "nombre": "SHN, avisos de crecida",
@@ -1346,9 +1361,14 @@
    "txt": "AVISO/ALERTA VIGENTE (RSS del SHN)"
   },
   {
-   "nombre": "SMN, alertas (feed CAP)",
+   "nombre": "INA, pronóstico San Fernando",
    "ok": true,
-   "txt": "0 alerta(s) para la zona, 110 en el país"
+   "txt": "lectura sáb 26/12 09:00"
+  },
+  {
+   "nombre": "INA, altura medida San Fernando",
+   "ok": true,
+   "txt": "258 lecturas en 24 h"
   }
  ],
  "suscribir": null,
