@@ -1,7 +1,7 @@
 {
  "version": 1,
- "leido": "2026-12-27T06:54:10Z",
- "revisado": "2026-12-27T06:54:10Z",
+ "leido": "2026-12-27T07:54:17Z",
+ "revisado": "2026-12-27T07:54:17Z",
  "corrida": "2026-12-26T12:00:00Z",
  "nivel": "warn",
  "motivo": [
@@ -10,9 +10,8 @@
  "info": [],
  "exceso": null,
  "serie": {
-  "t0": "2026-12-27T03:00:00Z",
+  "t0": "2026-12-27T04:00:00Z",
   "main": [
-   1.654,
    1.57,
    1.454,
    1.364,
@@ -88,10 +87,10 @@
    1.314,
    1.411,
    1.501,
-   1.491
+   1.491,
+   1.344
   ],
   "p05": [
-   1.294,
    1.21,
    1.093,
    1.004,
@@ -167,10 +166,10 @@
    0.954,
    1.051,
    1.14,
-   1.131
+   1.131,
+   0.983
   ],
   "p95": [
-   1.932,
    1.848,
    1.731,
    1.642,
@@ -246,46 +245,11 @@
    1.592,
    1.689,
    1.778,
-   1.769
+   1.769,
+   1.621
   ]
  },
  "medido": [
-  [
-   "2026-12-26T07:00:00Z",
-   0.88
-  ],
-  [
-   "2026-12-26T07:15:00Z",
-   0.868
-  ],
-  [
-   "2026-12-26T07:19:00Z",
-   0.86
-  ],
-  [
-   "2026-12-26T07:29:00Z",
-   0.859
-  ],
-  [
-   "2026-12-26T07:30:00Z",
-   0.858
-  ],
-  [
-   "2026-12-26T07:38:00Z",
-   0.855
-  ],
-  [
-   "2026-12-26T07:39:00Z",
-   0.85
-  ],
-  [
-   "2026-12-26T07:45:00Z",
-   0.851
-  ],
-  [
-   "2026-12-26T07:49:00Z",
-   0.85
-  ],
   [
    "2026-12-26T07:59:00Z",
    0.839
@@ -1239,47 +1203,46 @@
   "src": "RSS del SHN"
  },
  "smn": {
-  "estado": "sin",
-  "items": [],
-  "n": 110
+  "estado": "nd",
+  "items": null
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
   "dias": [
    {
     "dia": "dom 27/12",
-    "dir": "Sudeste",
-    "vel": 15,
-    "raf": 28,
+    "dir": "Sur-sudeste",
+    "vel": 12,
+    "raf": 26,
     "ojo": true
    },
    {
     "dia": "lun 28/12",
     "dir": "Norte",
-    "vel": 13,
-    "raf": 28,
+    "vel": 12,
+    "raf": 29,
     "ojo": false
    },
    {
     "dia": "mar 29/12",
-    "dir": "Norte-noreste",
-    "vel": 14,
-    "raf": 26,
+    "dir": "Norte-noroeste",
+    "vel": 13,
+    "raf": 30,
     "ojo": false
    },
    {
     "dia": "mié 30/12",
     "dir": "Sur",
-    "vel": 26,
-    "raf": 68,
+    "vel": 29,
+    "raf": 64,
     "ojo": true
    }
   ],
   "ahora": {
-   "vel": 12,
-   "raf": 28,
-   "dir": "SE",
-   "t": "2026-12-27T06:45:00Z"
+   "vel": 9,
+   "raf": 20,
+   "dir": "SSE",
+   "t": "2026-12-27T07:45:00Z"
   }
  },
  "fuentes": [
@@ -1294,11 +1257,6 @@
    "txt": "AVISO/ALERTA VIGENTE (RSS del SHN)"
   },
   {
-   "nombre": "SMN, alertas (feed CAP)",
-   "ok": true,
-   "txt": "0 alerta(s) para la zona, 110 en el país"
-  },
-  {
    "nombre": "INA, pronóstico San Fernando",
    "ok": true,
    "txt": "lectura sáb 26/12 09:00"
@@ -1306,14 +1264,18 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "243 lecturas en 24 h"
+   "txt": "234 lecturas en 24 h"
+  },
+  {
+   "nombre": "SMN, alertas (feed CAP)",
+   "ok": false,
+   "txt": "respuesta inesperada (RSS CAP SMN body{ font-family:Arial, Helvetica, sans-serif; background:#f2f2f2; )"
   }
  ],
  "suscribir": null,
  "ultimo_aviso": {
   "emitido": "2026-12-27T06:54:10Z",
   "texto": "🟡 Aviso de crecida del SHN: ≈2,80 m en CJNE hacia las 10:30 del 27/12/2026; el INA prevé ≈2,86 m el lun 28/12 00:00",
-  "cuerpo": "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.",
-  "tipo": "aviso"
+  "cuerpo": "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata."
  }
 }
