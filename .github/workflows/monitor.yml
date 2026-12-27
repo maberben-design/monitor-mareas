@@ -1,4 +1,4 @@
-name: Monitor de mareas - CJNE
+name: Monitor de altura del río - CJNE
 
 on:
   schedule:

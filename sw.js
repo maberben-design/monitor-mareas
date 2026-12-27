@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra aunque no haya señal.
 // Los datos (INA, viento, avisos) no se guardan acá: siempre se piden nuevos, y la app guarda la última lectura buena por su cuenta.
-const VERSION = 'mareas-v17';
+const VERSION = 'mareas-v18';
 const SHELL = ['./', 'index.html', 'config.json', 'html-to-image.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/icon-180.png'];
 
 self.addEventListener('install', e => {
@@ -47,7 +47,7 @@ async function endpointHash() {
 }
 self.addEventListener('push', e => {
   e.waitUntil((async () => {
-    let msg = { title: 'Monitor de mareas - CJNE', body: 'Hay novedades sobre la marea en CJNE. Tocá para ver el detalle.', tag: 'mareas' };
+    let msg = { title: 'Monitor de altura del río - CJNE', body: 'Hay novedades sobre la altura del río en CJNE. Tocá para ver el detalle.', tag: 'mareas' };
     let emitido = null;
     try {
       const cfg = await (await fetch('config.json?t=' + Date.now(), { cache: 'no-store' })).json();
@@ -125,9 +125,9 @@ async function revisar(fondo) {
     // Se vuelve a mirar dentro de avisar(): quizás el aviso al instante lo mostró recién.
     const P2 = await prefs();
     if (!P2.visto || Date.parse(ua.emitido) > Date.parse(P2.visto))
-      await avisar(ua.emitido, ua.texto || 'Monitor de mareas - CJNE', (ua.cuerpo ? ua.cuerpo + ' ' : '') + 'Tocá para ver el detalle.');
+      await avisar(ua.emitido, ua.texto || 'Monitor de altura del río - CJNE', (ua.cuerpo ? ua.cuerpo + ' ' : '') + 'Tocá para ver el detalle.');
   } else if (viejo && !(P.avisoViejo && Date.now() - Date.parse(P.avisoViejo) < 24 * 3600e3)) {
-    await self.registration.showNotification('Monitor de mareas - CJNE', {
+    await self.registration.showNotification('Monitor de altura del río - CJNE', {
       body: 'El monitor en la nube no actualiza los datos desde hace más de 12 horas. Abrí la app para ver el pronóstico directo del INA.',
       tag: 'mareas-viejo', icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: './' }
     });

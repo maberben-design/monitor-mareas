@@ -1,6 +1,6 @@
 {
-  "name": "Monitor de mareas - CJNE",
-  "short_name": "Mareas CJNE",
+  "name": "Monitor de altura del río - CJNE",
+  "short_name": "Altura río CJNE",
   "description": "Nivel del río en CJNE: semáforo de crecida, pronóstico del INA, pleamares, avisos oficiales y viento.",
   "lang": "es-AR",
   "start_url": "./",

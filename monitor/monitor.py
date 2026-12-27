@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Robot del Monitor de mareas - CJNE.
+"""Robot del Monitor de altura del río - CJNE.
 
 Corre en GitHub Actions cada 30 minutos. Lee el INA (pronóstico y medido en San Fernando),
 el SHN (avisos de crecida del Río de la Plata), el SMN (feed oficial de alertas CAP) y el viento
-(Open-Meteo); aplica las mismas reglas que la tarea programada "Monitor de mareas - CJNE";
+(Open-Meteo); aplica las mismas reglas que la tarea programada "Monitor de altura del río - CJNE";
 deja todo en data/estado.json para la app y, si hay que avisar, manda el aviso al canal de Telegram.
 
 Solo usa la biblioteca estándar de Python.

@@ -1,4 +1,4 @@
-// Servidor de avisos del Monitor de mareas - CJNE (Cloudflare Workers, plan gratuito).
+// Servidor de avisos del Monitor de altura del río - CJNE (Cloudflare Workers, plan gratuito).
 //
 // Qué hace:
 //  - Guarda qué celulares activaron los avisos en la app (solo la dirección de envío que da el navegador; ningún dato personal).
@@ -86,7 +86,7 @@ async function mensaje(env, h) {
     const E = await estado(env), ua = E.ultimo_aviso;
     if (ua && ua.texto) return { title: ua.texto, body: (ua.cuerpo ? ua.cuerpo + " " : "") + "Tocá para ver el detalle.", tag: "mareas" };
   } catch (e) { }
-  return { title: "Monitor de mareas - CJNE", body: "Hay novedades sobre la marea en CJNE. Tocá para ver el detalle.", tag: "mareas" };
+  return { title: "Monitor de altura del río - CJNE", body: "Hay novedades sobre la altura del río en CJNE. Tocá para ver el detalle.", tag: "mareas" };
 }
 
 async function endpointFrom(req) {
@@ -127,7 +127,7 @@ export default {
       if (u.pathname === "/check" && req.method === "POST") return json(await check(env));
       if (u.pathname === "/") {
         const n = (await allSubs(env)).length;
-        return json({ servicio: "Avisos del Monitor de mareas - CJNE", suscriptos: n, ultimo_enviado: await env.SUBS.get("last") });
+        return json({ servicio: "Avisos del Monitor de altura del río - CJNE", suscriptos: n, ultimo_enviado: await env.SUBS.get("last") });
       }
       return json({ error: "no existe" }, 404);
     } catch (e) {

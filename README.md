@@ -1,4 +1,4 @@
-# Monitor de mareas - CJNE
+# Monitor de altura del río - CJNE
 
 App para el celular que muestra el nivel del río en CJNE: semáforo de crecida, pronóstico del INA, pleamares de las próximas 72 horas, avisos oficiales (SHN y SMN) y viento. Se instala desde el navegador y la puede usar cualquiera, sin cuenta.
 
@@ -12,7 +12,7 @@ En iPhone: abrila en Safari, Compartir → "Agregar a inicio".
 - **El robot** (`monitor/monitor.py`) corre en GitHub cada 30 minutos (`.github/workflows/monitor.yml`). Lee INA, SHN, SMN y viento, aplica las reglas del monitor y deja todo en `data/estado.json`, que la app lee. Si hay que avisar, publica en el canal de Telegram.
 - **El servidor de avisos** (`cloudflare/worker.js`, opcional) manda la notificación a los celulares que tocaron "Activar avisos" en la app.
 
-Reglas (las mismas de la tarea programada "Monitor de mareas - CJNE"):
+Reglas (las mismas de la tarea programada "Monitor de altura del río - CJNE"):
 - Altura en CJNE = el mayor entre 1,17 + 0,68 × San Fernando y San Fernando + 0,40 m, 1 hora después.
 - Rojo: el pico central del INA en 72 h supera 3,50 m en CJNE.
 - Amarillo: aviso o alerta de crecida del SHN; alerta del SMN por crecida, sudestada o viento en la zona; pico central sobre 3,00 m; escenario alto (p95) sobre 3,50 m; o el río medido sobre la banda en dos lecturas seguidas (3 horas de diferencia) y todavía subiendo.
@@ -22,8 +22,8 @@ Es una estimación práctica, no un dato oficial.
 
 ## Configurar el canal de Telegram
 
-1. En Telegram, abrí **@BotFather**, mandá `/newbot`, poné un nombre (por ejemplo "Mareas CJNE") y un usuario que termine en `bot`. Te da un **token**: guardalo.
-2. Creá un canal: menú → Nuevo canal → "Mareas CJNE" → **Público**, con un link como `t.me/mareas_cjne`.
+1. En Telegram, abrí **@BotFather**, mandá `/newbot`, poné un nombre (por ejemplo "Altura río CJNE") y un usuario que termine en `bot`. Te da un **token**: guardalo.
+2. Creá un canal: menú → Nuevo canal → "Altura río CJNE" → **Público**, con un link como `t.me/mareas_cjne`.
 3. En el canal: Administradores → Agregar administrador → buscá tu bot → dejale el permiso de publicar mensajes.
 4. En GitHub, en este repositorio: **Settings → Secrets and variables → Actions**.
    - Pestaña **Secrets** → New repository secret: nombre `TELEGRAM_TOKEN`, valor el token del paso 1.
