@@ -1,7 +1,7 @@
 {
  "version": 1,
- "leido": "2026-12-28T06:28:14Z",
- "revisado": "2026-12-28T06:28:14Z",
+ "leido": "2026-12-28T07:59:08Z",
+ "revisado": "2026-12-28T07:59:08Z",
  "corrida": "2026-12-27T12:00:00Z",
  "nivel": "bad",
  "motivo": [
@@ -9,11 +9,10 @@
   "En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,64 m el jue 31/12 a las 02:00."
  ],
  "info": [],
- "exceso": -15,
+ "exceso": null,
  "serie": {
-  "t0": "2026-12-28T03:00:00Z",
+  "t0": "2026-12-28T04:00:00Z",
   "main": [
-   2.424,
    2.271,
    2.139,
    1.954,
@@ -89,10 +88,10 @@
    3.937,
    3.794,
    3.528,
-   3.302
+   3.302,
+   3.09
   ],
   "p05": [
-   2.009,
    1.857,
    1.724,
    1.54,
@@ -168,10 +167,10 @@
    3.522,
    3.38,
    3.113,
-   2.888
+   2.888,
+   2.676
   ],
   "p95": [
-   2.731,
    2.578,
    2.446,
    2.261,
@@ -247,58 +246,11 @@
    4.243,
    4.101,
    3.834,
-   3.609
+   3.609,
+   3.397
   ]
  },
  "medido": [
-  [
-   "2026-12-27T06:30:00Z",
-   1.457
-  ],
-  [
-   "2026-12-27T06:45:00Z",
-   1.437
-  ],
-  [
-   "2026-12-27T07:00:00Z",
-   1.409
-  ],
-  [
-   "2026-12-27T07:15:00Z",
-   1.391
-  ],
-  [
-   "2026-12-27T07:19:00Z",
-   1.39
-  ],
-  [
-   "2026-12-27T07:29:00Z",
-   1.389
-  ],
-  [
-   "2026-12-27T07:30:00Z",
-   1.391
-  ],
-  [
-   "2026-12-27T07:38:00Z",
-   1.419
-  ],
-  [
-   "2026-12-27T07:39:00Z",
-   1.42
-  ],
-  [
-   "2026-12-27T07:45:00Z",
-   1.475
-  ],
-  [
-   "2026-12-27T07:49:00Z",
-   1.52
-  ],
-  [
-   "2026-12-27T07:59:00Z",
-   1.665
-  ],
   [
    "2026-12-27T08:00:00Z",
    1.678
@@ -1241,38 +1193,38 @@
   "dias": [
    {
     "dia": "lun 28/12",
-    "dir": "Norte",
-    "vel": 12,
-    "raf": 30,
+    "dir": "Norte-noreste",
+    "vel": 13,
+    "raf": 32,
     "ojo": false
    },
    {
     "dia": "mar 29/12",
-    "dir": "Norte",
+    "dir": "Norte-noreste",
     "vel": 12,
-    "raf": 25,
+    "raf": 28,
     "ojo": false
    },
    {
     "dia": "mié 30/12",
     "dir": "Sur",
-    "vel": 27,
-    "raf": 60,
+    "vel": 25,
+    "raf": 53,
     "ojo": true
    },
    {
     "dia": "jue 31/12",
-    "dir": "Sur",
-    "vel": 10,
-    "raf": 23,
-    "ojo": true
+    "dir": "Este",
+    "vel": 12,
+    "raf": 29,
+    "ojo": false
    }
   ],
   "ahora": {
-   "vel": 9,
+   "vel": 10,
    "raf": 19,
    "dir": "ENE",
-   "t": "2026-12-28T06:15:00Z"
+   "t": "2026-12-28T07:45:00Z"
   }
  },
  "fuentes": [
@@ -1287,11 +1239,6 @@
    "txt": "sin avisos vigentes (RSS del SHN)"
   },
   {
-   "nombre": "SMN, alertas (feed CAP)",
-   "ok": true,
-   "txt": "0 alerta(s) para la zona, 175 en el país"
-  },
-  {
    "nombre": "INA, pronóstico San Fernando",
    "ok": true,
    "txt": "lectura dom 27/12 09:00"
@@ -1299,7 +1246,12 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "242 lecturas en 24 h"
+   "txt": "230 lecturas en 24 h"
+  },
+  {
+   "nombre": "SMN, alertas (feed CAP)",
+   "ok": true,
+   "txt": "0 alerta(s) para la zona, 175 en el país"
   }
  ],
  "suscribir": null,
