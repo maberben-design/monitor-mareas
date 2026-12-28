@@ -1,17 +1,18 @@
 {
  "version": 1,
- "leido": "2026-12-28T03:57:27Z",
- "revisado": "2026-12-28T03:57:27Z",
+ "leido": "2026-12-28T05:09:07Z",
+ "revisado": "2026-12-28T05:09:07Z",
  "corrida": "2026-12-27T12:00:00Z",
- "nivel": "ok",
- "motivo": [],
+ "nivel": "bad",
+ "motivo": [
+  "El pronóstico central del INA supera 3,50 m en CJNE: ≈4,34 m el jue 31/12 a las 02:00.",
+  "En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,64 m el jue 31/12 a las 02:00."
+ ],
  "info": [],
  "exceso": -15,
  "serie": {
-  "t0": "2026-12-28T00:00:00Z",
+  "t0": "2026-12-28T02:00:00Z",
   "main": [
-   2.373,
-   2.557,
    2.569,
    2.424,
    2.271,
@@ -86,11 +87,11 @@
    3.272,
    3.605,
    3.855,
-   3.937
+   3.937,
+   3.794,
+   3.528
   ],
   "p05": [
-   1.959,
-   2.142,
    2.154,
    2.009,
    1.857,
@@ -165,11 +166,11 @@
    2.858,
    3.191,
    3.44,
-   3.522
+   3.522,
+   3.38,
+   3.113
   ],
   "p95": [
-   2.68,
-   2.863,
    2.875,
    2.731,
    2.578,
@@ -244,38 +245,12 @@
    3.579,
    3.912,
    4.161,
-   4.243
+   4.243,
+   4.101,
+   3.834
   ]
  },
  "medido": [
-  [
-   "2026-12-27T04:00:00Z",
-   1.433
-  ],
-  [
-   "2026-12-27T04:08:00Z",
-   1.429
-  ],
-  [
-   "2026-12-27T04:09:00Z",
-   1.43
-  ],
-  [
-   "2026-12-27T04:15:00Z",
-   1.426
-  ],
-  [
-   "2026-12-27T04:30:00Z",
-   1.43
-  ],
-  [
-   "2026-12-27T04:45:00Z",
-   1.426
-  ],
-  [
-   "2026-12-27T05:00:00Z",
-   1.417
-  ],
   [
    "2026-12-27T05:15:00Z",
    1.419
@@ -1268,16 +1243,12 @@
  "shn": {
   "estado": "sin",
   "vigente": false,
-  "none": false,
-  "cese": true,
-  "title": "CESE DE AVISO POR CRECIDA Nro. 2 para Río de la Plata, CABA,  Zona Costera Norte y Sur del Conurbano Bonaerense",
-  "desc": "CESE DE AVISO POR CRECIDA Nro. 2 para Río de la Plata, CABA, Zona Costera Norte y Sur del Conurbano Bonaerense 27/12/2026 22:55 HS EL CENTRO DE PREVENCIÓN DE CRECIDAS DEL SERVICIO DE HIDROGRAFÍA NAVAL DEPENDIENTE DEL MINISTERIO DE DEFENSA, INFORMA QUE DEBIDO A CAMBIOS EN LAS CONDICIONES HIDROMETEOROLOGICAS, SE ESTABLECE EL CESE DEL AVISO POR CRECIDA EMITIDO EL DIA DE HOY A LAS 07:30HS Se registraron las siguientes alturas: Puerto Altura (m) Hora Fecha Puerto La Plata 2.26 19:30 27/12/2026 Puerto De Buenos Aires (Muelle De Pescadores) 2.45 21:30 27/12/2026 San Fernando 2.46 22:30 27/12/2026 Centro de Prevención de Crecidas - Sección Pronóstico Mareológico Email: pronomarea@hidro.gov.ar Tel. (0054 11) 4301-0062 / 4301-0064 / 4301-0066 / 4301-0067 INTs. 4046 y 4028 Más información en https://www.hidro.gob.ar/oceanografia/AACRioPla.asp",
-  "sf": {
-   "h": 2.46,
-   "hora": "22:30",
-   "fecha": "27/12/2026"
-  },
-  "sent": "Sun, 27 Dec 2026 22:55:00 -0300",
+  "none": true,
+  "cese": false,
+  "title": "SHN - Avisos, Alertas y Ceses del Río de la Plata",
+  "desc": "NO HAY NINGÚN AVISO / ALERTA o CESE VIGENTE Más información en https://www.hidro.gob.ar/oceanografia/AACRioPla.asp",
+  "sf": null,
+  "sent": "",
   "src": "RSS del SHN"
  },
  "smn": {
@@ -1288,13 +1259,6 @@
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
   "dias": [
-   {
-    "dia": "dom 27/12",
-    "dir": "Este",
-    "vel": 13,
-    "raf": 23,
-    "ojo": false
-   },
    {
     "dia": "lun 28/12",
     "dir": "Norte",
@@ -1315,13 +1279,20 @@
     "vel": 27,
     "raf": 60,
     "ojo": true
+   },
+   {
+    "dia": "jue 31/12",
+    "dir": "Sur",
+    "vel": 10,
+    "raf": 23,
+    "ojo": true
    }
   ],
   "ahora": {
    "vel": 11,
    "raf": 19,
-   "dir": "E",
-   "t": "2026-12-28T03:45:00Z"
+   "dir": "ENE",
+   "t": "2026-12-28T05:00:00Z"
   }
  },
  "fuentes": [
@@ -1333,7 +1304,7 @@
   {
    "nombre": "SHN, avisos de crecida",
    "ok": true,
-   "txt": "cese (RSS del SHN)"
+   "txt": "sin avisos vigentes (RSS del SHN)"
   },
   {
    "nombre": "INA, pronóstico San Fernando",
@@ -1343,7 +1314,7 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "254 lecturas en 24 h"
+   "txt": "247 lecturas en 24 h"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
@@ -1353,8 +1324,9 @@
  ],
  "suscribir": null,
  "ultimo_aviso": {
-  "emitido": "2026-12-28T02:52:34Z",
-  "texto": "✅ El SHN levantó el aviso de crecida para el Río de la Plata. Pico previsto en CJNE: ≈2,22 m el mar 29/12 a las 02:00.",
-  "cuerpo": ""
+  "emitido": "2026-12-28T05:09:07Z",
+  "texto": "🔴 Crecida en CJNE: se prevén ≈4,34 m el jue 31/12 a las 02:00",
+  "cuerpo": "El pronóstico central del INA supera 3,50 m en CJNE: ≈4,34 m el jue 31/12 a las 02:00. En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,64 m el jue 31/12 a las 02:00.",
+  "tipo": "aviso"
  }
 }
