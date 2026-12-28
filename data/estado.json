@@ -1,7 +1,7 @@
 {
  "version": 1,
- "leido": "2026-12-28T05:09:07Z",
- "revisado": "2026-12-28T05:09:07Z",
+ "leido": "2026-12-28T06:28:14Z",
+ "revisado": "2026-12-28T06:28:14Z",
  "corrida": "2026-12-27T12:00:00Z",
  "nivel": "bad",
  "motivo": [
@@ -11,9 +11,8 @@
  "info": [],
  "exceso": -15,
  "serie": {
-  "t0": "2026-12-28T02:00:00Z",
+  "t0": "2026-12-28T03:00:00Z",
   "main": [
-   2.569,
    2.424,
    2.271,
    2.139,
@@ -89,10 +88,10 @@
    3.855,
    3.937,
    3.794,
-   3.528
+   3.528,
+   3.302
   ],
   "p05": [
-   2.154,
    2.009,
    1.857,
    1.724,
@@ -168,10 +167,10 @@
    3.44,
    3.522,
    3.38,
-   3.113
+   3.113,
+   2.888
   ],
   "p95": [
-   2.875,
    2.731,
    2.578,
    2.446,
@@ -247,30 +246,11 @@
    4.161,
    4.243,
    4.101,
-   3.834
+   3.834,
+   3.609
   ]
  },
  "medido": [
-  [
-   "2026-12-27T05:15:00Z",
-   1.419
-  ],
-  [
-   "2026-12-27T05:30:00Z",
-   1.431
-  ],
-  [
-   "2026-12-27T05:45:00Z",
-   1.441
-  ],
-  [
-   "2026-12-27T06:00:00Z",
-   1.456
-  ],
-  [
-   "2026-12-27T06:15:00Z",
-   1.464
-  ],
   [
    "2026-12-27T06:30:00Z",
    1.457
@@ -1289,10 +1269,10 @@
    }
   ],
   "ahora": {
-   "vel": 11,
+   "vel": 9,
    "raf": 19,
    "dir": "ENE",
-   "t": "2026-12-28T05:00:00Z"
+   "t": "2026-12-28T06:15:00Z"
   }
  },
  "fuentes": [
@@ -1307,6 +1287,11 @@
    "txt": "sin avisos vigentes (RSS del SHN)"
   },
   {
+   "nombre": "SMN, alertas (feed CAP)",
+   "ok": true,
+   "txt": "0 alerta(s) para la zona, 175 en el país"
+  },
+  {
    "nombre": "INA, pronóstico San Fernando",
    "ok": true,
    "txt": "lectura dom 27/12 09:00"
@@ -1314,19 +1299,13 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "247 lecturas en 24 h"
-  },
-  {
-   "nombre": "SMN, alertas (feed CAP)",
-   "ok": true,
-   "txt": "0 alerta(s) para la zona, 175 en el país"
+   "txt": "242 lecturas en 24 h"
   }
  ],
  "suscribir": null,
  "ultimo_aviso": {
   "emitido": "2026-12-28T05:09:07Z",
   "texto": "🔴 Crecida en CJNE: se prevén ≈4,34 m el jue 31/12 a las 02:00",
-  "cuerpo": "El pronóstico central del INA supera 3,50 m en CJNE: ≈4,34 m el jue 31/12 a las 02:00. En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,64 m el jue 31/12 a las 02:00.",
-  "tipo": "aviso"
+  "cuerpo": "El pronóstico central del INA supera 3,50 m en CJNE: ≈4,34 m el jue 31/12 a las 02:00. En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,64 m el jue 31/12 a las 02:00."
  }
 }
