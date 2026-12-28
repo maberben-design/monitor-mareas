@@ -1,7 +1,7 @@
 {
  "version": 1,
- "leido": "2026-12-27T23:34:39Z",
- "revisado": "2026-12-27T23:34:39Z",
+ "leido": "2026-12-28T00:07:37Z",
+ "revisado": "2026-12-28T00:07:37Z",
  "corrida": "2026-12-27T12:00:00Z",
  "nivel": "warn",
  "motivo": [
@@ -10,9 +10,8 @@
  "info": [],
  "exceso": 11,
  "serie": {
-  "t0": "2026-12-27T20:00:00Z",
+  "t0": "2026-12-27T21:00:00Z",
   "main": [
-   1.204,
    1.407,
    1.709,
    2.06,
@@ -88,10 +87,10 @@
    2.257,
    2.467,
    2.73,
-   2.985
+   2.985,
+   3.256
   ],
   "p05": [
-   0.779,
    0.982,
    1.285,
    1.636,
@@ -167,10 +166,10 @@
    1.833,
    2.043,
    2.305,
-   2.561
+   2.561,
+   2.832
   ],
   "p95": [
-   1.511,
    1.714,
    2.016,
    2.368,
@@ -246,34 +245,11 @@
    2.564,
    2.775,
    3.037,
-   3.292
+   3.292,
+   3.563
   ]
  },
  "medido": [
-  [
-   "2026-12-26T23:38:00Z",
-   1.924
-  ],
-  [
-   "2026-12-26T23:40:00Z",
-   1.93
-  ],
-  [
-   "2026-12-26T23:45:00Z",
-   1.925
-  ],
-  [
-   "2026-12-26T23:49:00Z",
-   1.92
-  ],
-  [
-   "2026-12-26T23:59:00Z",
-   1.909
-  ],
-  [
-   "2026-12-27T00:00:00Z",
-   1.905
-  ],
   [
    "2026-12-27T00:08:00Z",
    1.895
@@ -1303,9 +1279,8 @@
   "src": "RSS del SHN"
  },
  "smn": {
-  "estado": "sin",
-  "items": [],
-  "n": 175
+  "estado": "nd",
+  "items": null
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
@@ -1314,7 +1289,7 @@
     "dia": "dom 27/12",
     "dir": "Este",
     "vel": 12,
-    "raf": 22,
+    "raf": 21,
     "ojo": false
    },
    {
@@ -1340,10 +1315,10 @@
    }
   ],
   "ahora": {
-   "vel": 9,
+   "vel": 11,
    "raf": 18,
-   "dir": "E",
-   "t": "2026-12-27T23:30:00Z"
+   "dir": "ESE",
+   "t": "2026-12-28T00:00:00Z"
   }
  },
  "fuentes": [
@@ -1351,11 +1326,6 @@
    "nombre": "Viento, Open-Meteo",
    "ok": true,
    "txt": "4 días"
-  },
-  {
-   "nombre": "SMN, alertas (feed CAP)",
-   "ok": true,
-   "txt": "0 alerta(s) para la zona, 175 en el país"
   },
   {
    "nombre": "SHN, avisos de crecida",
@@ -1370,7 +1340,12 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "259 lecturas en 24 h"
+   "txt": "253 lecturas en 24 h"
+  },
+  {
+   "nombre": "SMN, alertas (feed CAP)",
+   "ok": false,
+   "txt": "respuesta inesperada (RSS CAP SMN body{ font-family:Arial, Helvetica, sans-serif; background:#f2f2f2; )"
   }
  ],
  "suscribir": null,
