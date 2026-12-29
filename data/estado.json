@@ -1,7 +1,7 @@
 {
  "version": 1,
- "leido": "2026-12-29T22:37:39Z",
- "revisado": "2026-12-29T22:37:39Z",
+ "leido": "2026-12-29T23:38:02Z",
+ "revisado": "2026-12-29T23:38:02Z",
  "corrida": "2026-12-29T12:00:00Z",
  "nivel": "bad",
  "motivo": [
@@ -11,11 +11,10 @@
   "El SMN tiene una alerta por viento para la zona (Ciudad de Buenos Aires)."
  ],
  "info": [],
- "exceso": 24,
+ "exceso": 3,
  "serie": {
-  "t0": "2026-12-29T19:00:00Z",
+  "t0": "2026-12-29T20:00:00Z",
   "main": [
-   0.077,
    0.043,
    0.051,
    0.145,
@@ -91,10 +90,10 @@
    1.013,
    1.027,
    1.009,
-   1.048
+   1.048,
+   1.223
   ],
   "p05": [
-   -0.362,
    -0.396,
    -0.388,
    -0.294,
@@ -170,10 +169,10 @@
    0.573,
    0.588,
    0.569,
-   0.609
+   0.609,
+   0.784
   ],
   "p95": [
-   0.406,
    0.372,
    0.38,
    0.474,
@@ -249,62 +248,11 @@
    1.341,
    1.356,
    1.337,
-   1.377
+   1.377,
+   1.552
   ]
  },
  "medido": [
-  [
-   "2026-12-28T22:38:00Z",
-   0.537
-  ],
-  [
-   "2026-12-28T22:39:00Z",
-   0.54
-  ],
-  [
-   "2026-12-28T22:45:00Z",
-   0.53
-  ],
-  [
-   "2026-12-28T22:50:00Z",
-   0.52
-  ],
-  [
-   "2026-12-28T22:59:00Z",
-   0.516
-  ],
-  [
-   "2026-12-28T23:00:00Z",
-   0.513
-  ],
-  [
-   "2026-12-28T23:08:00Z",
-   0.508
-  ],
-  [
-   "2026-12-28T23:09:00Z",
-   0.51
-  ],
-  [
-   "2026-12-28T23:15:00Z",
-   0.502
-  ],
-  [
-   "2026-12-28T23:19:00Z",
-   0.5
-  ],
-  [
-   "2026-12-28T23:29:00Z",
-   0.525
-  ],
-  [
-   "2026-12-28T23:30:00Z",
-   0.53
-  ],
-  [
-   "2026-12-28T23:38:00Z",
-   0.558
-  ],
   [
    "2026-12-28T23:39:00Z",
    0.56
@@ -1228,6 +1176,66 @@
   [
    "2026-12-29T21:29:00Z",
    0.338
+  ],
+  [
+   "2026-12-29T21:30:00Z",
+   0.338
+  ],
+  [
+   "2026-12-29T21:38:00Z",
+   0.331
+  ],
+  [
+   "2026-12-29T21:40:00Z",
+   0.33
+  ],
+  [
+   "2026-12-29T21:45:00Z",
+   0.327
+  ],
+  [
+   "2026-12-29T21:49:00Z",
+   0.33
+  ],
+  [
+   "2026-12-29T21:59:00Z",
+   0.318
+  ],
+  [
+   "2026-12-29T22:00:00Z",
+   0.318
+  ],
+  [
+   "2026-12-29T22:08:00Z",
+   0.312
+  ],
+  [
+   "2026-12-29T22:09:00Z",
+   0.31
+  ],
+  [
+   "2026-12-29T22:15:00Z",
+   0.308
+  ],
+  [
+   "2026-12-29T22:19:00Z",
+   0.31
+  ],
+  [
+   "2026-12-29T22:29:00Z",
+   0.298
+  ],
+  [
+   "2026-12-29T22:30:00Z",
+   0.297
+  ],
+  [
+   "2026-12-29T22:38:00Z",
+   0.291
+  ],
+  [
+   "2026-12-29T22:39:00Z",
+   0.29
   ]
  ],
  "shn": {
@@ -1254,6 +1262,15 @@
     "on": "2026-12-30T06:00:00Z",
     "ex": "2026-12-30T11:59:59Z",
     "sev": "Moderate",
+    "where": "Ciudad de Buenos Aires",
+    "desc": "El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, ocasional caída de granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual."
+   },
+   {
+    "ev": "Tormentas",
+    "hd": "Tormentas",
+    "on": "2026-12-30T06:00:00Z",
+    "ex": "2026-12-30T11:59:59Z",
+    "sev": "Moderate",
     "where": "San Fernando, Tigre, Escobar, islas frente a CJNE",
     "desc": "El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, ocasional caída de granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual."
    },
@@ -1267,6 +1284,15 @@
     "desc": "El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, ocasional caída de granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual."
    },
    {
+    "ev": "Tormentas",
+    "hd": "Tormentas",
+    "on": "2026-12-30T06:00:00Z",
+    "ex": "2026-12-30T11:59:59Z",
+    "sev": "Moderate",
+    "where": "San Fernando, Tigre, Escobar, islas frente a CJNE",
+    "desc": "El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, ocasional caída de granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual."
+   },
+   {
     "ev": "Viento",
     "hd": "Viento",
     "on": "2026-12-30T18:00:00Z",
@@ -1285,52 +1311,14 @@
     "desc": "El área será afectada por vientos del sector sur con velocidades entre 30 y 50 km/h, y ráfagas entre 60 y 75 km/h, pudiendo ser superados de manera puntual."
    }
   ],
-  "n": 374
+  "n": 284
  },
- "viento": {
-  "fuente": "Open-Meteo (modelo), punto frente a CJNE",
-  "dias": [
-   {
-    "dia": "mar 29/12",
-    "dir": "Norte-noroeste",
-    "vel": 12,
-    "raf": 35,
-    "ojo": false
-   },
-   {
-    "dia": "mié 30/12",
-    "dir": "Sur",
-    "vel": 25,
-    "raf": 52,
-    "ojo": true
-   },
-   {
-    "dia": "jue 31/12",
-    "dir": "Este",
-    "vel": 10,
-    "raf": 24,
-    "ojo": false
-   },
-   {
-    "dia": "vie 01/01",
-    "dir": "Este",
-    "vel": 12,
-    "raf": 29,
-    "ojo": false
-   }
-  ],
-  "ahora": {
-   "vel": 7,
-   "raf": 20,
-   "dir": "O",
-   "t": "2026-12-29T22:30:00Z"
-  }
- },
+ "viento": null,
  "fuentes": [
   {
-   "nombre": "Viento, Open-Meteo",
+   "nombre": "INA, pronóstico San Fernando",
    "ok": true,
-   "txt": "4 días"
+   "txt": "lectura mar 29/12 09:00"
   },
   {
    "nombre": "SHN, avisos de crecida",
@@ -1338,26 +1326,25 @@
    "txt": "AVISO/ALERTA VIGENTE (RSS del SHN)"
   },
   {
-   "nombre": "INA, pronóstico San Fernando",
-   "ok": true,
-   "txt": "lectura mar 29/12 09:00"
-  },
-  {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "244 lecturas en 24 h"
+   "txt": "246 lecturas en 24 h"
+  },
+  {
+   "nombre": "Viento, Open-Meteo",
+   "ok": false,
+   "txt": "HTTP Error 429: Too Many Requests"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
    "ok": true,
-   "txt": "4 alerta(s) para la zona, 374 en el país"
+   "txt": "6 alerta(s) para la zona, 284 en el país"
   }
  ],
  "suscribir": null,
  "ultimo_aviso": {
   "emitido": "2026-12-29T22:37:39Z",
   "texto": "🔴 Aviso de crecida del SHN: ≈3,40 m en CJNE hacia las 02:00 del 31/12/2026; el INA prevé ≈3,86 m el jue 31/12 02:00",
-  "cuerpo": "El pronóstico central del INA supera 3,50 m en CJNE: ≈3,86 m el jue 31/12 a las 02:00. Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata. En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,19 m el jue 31/12 a las 02:00. El SMN tiene una alerta ",
-  "tipo": "aviso"
+  "cuerpo": "El pronóstico central del INA supera 3,50 m en CJNE: ≈3,86 m el jue 31/12 a las 02:00. Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata. En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,19 m el jue 31/12 a las 02:00. El SMN tiene una alerta "
  }
 }
