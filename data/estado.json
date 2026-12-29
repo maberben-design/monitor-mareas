@@ -1,7 +1,7 @@
 {
  "version": 1,
- "leido": "2026-12-29T06:26:48Z",
- "revisado": "2026-12-29T06:26:48Z",
+ "leido": "2026-12-29T07:52:17Z",
+ "revisado": "2026-12-29T07:52:17Z",
  "corrida": "2026-12-28T12:00:00Z",
  "nivel": "bad",
  "motivo": [
@@ -11,9 +11,8 @@
  "info": [],
  "exceso": null,
  "serie": {
-  "t0": "2026-12-29T03:00:00Z",
+  "t0": "2026-12-29T04:00:00Z",
   "main": [
-   1.509,
    1.507,
    1.444,
    1.321,
@@ -89,10 +88,10 @@
    1.842,
    1.983,
    1.99,
-   1.851
+   1.851,
+   1.672
   ],
   "p05": [
-   1.089,
    1.086,
    1.023,
    0.901,
@@ -168,10 +167,10 @@
    1.422,
    1.563,
    1.569,
-   1.43
+   1.43,
+   1.252
   ],
   "p95": [
-   1.814,
    1.812,
    1.749,
    1.626,
@@ -247,54 +246,11 @@
    2.147,
    2.288,
    2.295,
-   2.156
+   2.156,
+   1.977
   ]
  },
  "medido": [
-  [
-   "2026-12-28T06:30:00Z",
-   1.759
-  ],
-  [
-   "2026-12-28T06:45:00Z",
-   1.722
-  ],
-  [
-   "2026-12-28T07:00:00Z",
-   1.688
-  ],
-  [
-   "2026-12-28T07:15:00Z",
-   1.655
-  ],
-  [
-   "2026-12-28T07:20:00Z",
-   1.64
-  ],
-  [
-   "2026-12-28T07:29:00Z",
-   1.622
-  ],
-  [
-   "2026-12-28T07:30:00Z",
-   1.62
-  ],
-  [
-   "2026-12-28T07:38:00Z",
-   1.6
-  ],
-  [
-   "2026-12-28T07:40:00Z",
-   1.6
-  ],
-  [
-   "2026-12-28T07:45:00Z",
-   1.585
-  ],
-  [
-   "2026-12-28T07:50:00Z",
-   1.57
-  ],
   [
    "2026-12-28T07:59:00Z",
    1.55
@@ -1232,46 +1188,47 @@
   "src": "RSS del SHN"
  },
  "smn": {
-  "estado": "nd",
-  "items": null
+  "estado": "sin",
+  "items": [],
+  "n": 218
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
   "dias": [
    {
     "dia": "mar 29/12",
-    "dir": "Norte",
-    "vel": 13,
-    "raf": 29,
+    "dir": "Noroeste",
+    "vel": 12,
+    "raf": 30,
     "ojo": false
    },
    {
     "dia": "mié 30/12",
     "dir": "Sur",
-    "vel": 26,
-    "raf": 55,
+    "vel": 24,
+    "raf": 53,
     "ojo": true
    },
    {
     "dia": "jue 31/12",
     "dir": "Este",
-    "vel": 12,
-    "raf": 26,
+    "vel": 10,
+    "raf": 22,
     "ojo": false
    },
    {
     "dia": "vie 01/01",
     "dir": "Este",
-    "vel": 10,
-    "raf": 27,
+    "vel": 12,
+    "raf": 30,
     "ojo": false
    }
   ],
   "ahora": {
-   "vel": 12,
-   "raf": 24,
+   "vel": 10,
+   "raf": 19,
    "dir": "N",
-   "t": "2026-12-29T06:15:00Z"
+   "t": "2026-12-29T07:45:00Z"
   }
  },
  "fuentes": [
@@ -1286,6 +1243,11 @@
    "txt": "sin avisos vigentes (RSS del SHN)"
   },
   {
+   "nombre": "SMN, alertas (feed CAP)",
+   "ok": true,
+   "txt": "0 alerta(s) para la zona, 218 en el país"
+  },
+  {
    "nombre": "INA, pronóstico San Fernando",
    "ok": true,
    "txt": "lectura lun 28/12 09:00"
@@ -1293,12 +1255,7 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "242 lecturas en 24 h"
-  },
-  {
-   "nombre": "SMN, alertas (feed CAP)",
-   "ok": false,
-   "txt": "respuesta inesperada (RSS CAP SMN body{ font-family:Arial, Helvetica, sans-serif; background:#f2f2f2; )"
+   "txt": "231 lecturas en 24 h"
   }
  ],
  "suscribir": null,
