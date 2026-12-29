@@ -1,7 +1,7 @@
 {
  "version": 1,
- "leido": "2026-12-29T18:52:21Z",
- "revisado": "2026-12-29T18:52:21Z",
+ "leido": "2026-12-29T19:51:52Z",
+ "revisado": "2026-12-29T19:51:52Z",
  "corrida": "2026-12-29T06:00:00Z",
  "nivel": "bad",
  "motivo": [
@@ -10,13 +10,12 @@
   "En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,33 m el jue 31/12 a las 02:00."
  ],
  "info": [
-  "Río medido 6 cm por encima de lo más alto previsto a las 15:39, primera lectura: se confirma o no en 3 horas."
+  "Río medido por encima de lo previsto en dos lecturas seguidas (13:49 y 16:40), pero ya no sube: sin aviso."
  ],
  "exceso": 38,
  "serie": {
-  "t0": "2026-12-29T15:00:00Z",
+  "t0": "2026-12-29T16:00:00Z",
   "main": [
-   0.232,
    0.162,
    0.101,
    0.075,
@@ -92,10 +91,10 @@
    0.656,
    0.725,
    0.802,
-   0.889
+   0.889,
+   0.963
   ],
   "p05": [
-   -0.193,
    -0.263,
    -0.324,
    -0.349,
@@ -171,10 +170,10 @@
    0.231,
    0.3,
    0.378,
-   0.464
+   0.464,
+   0.538
   ],
   "p95": [
-   0.552,
    0.482,
    0.421,
    0.395,
@@ -250,62 +249,11 @@
    0.976,
    1.045,
    1.122,
-   1.208
+   1.208,
+   1.283
   ]
  },
  "medido": [
-  [
-   "2026-12-28T18:59:00Z",
-   0.794
-  ],
-  [
-   "2026-12-28T19:00:00Z",
-   0.793
-  ],
-  [
-   "2026-12-28T19:08:00Z",
-   0.781
-  ],
-  [
-   "2026-12-28T19:09:00Z",
-   0.78
-  ],
-  [
-   "2026-12-28T19:15:00Z",
-   0.772
-  ],
-  [
-   "2026-12-28T19:19:00Z",
-   0.77
-  ],
-  [
-   "2026-12-28T19:26:00Z",
-   0.757
-  ],
-  [
-   "2026-12-28T19:29:00Z",
-   0.75
-  ],
-  [
-   "2026-12-28T19:30:00Z",
-   0.753
-  ],
-  [
-   "2026-12-28T19:38:00Z",
-   0.742
-  ],
-  [
-   "2026-12-28T19:39:00Z",
-   0.74
-  ],
-  [
-   "2026-12-28T19:45:00Z",
-   0.734
-  ],
-  [
-   "2026-12-28T19:49:00Z",
-   0.73
-  ],
   [
    "2026-12-28T19:59:00Z",
    0.717
@@ -1273,6 +1221,54 @@
   [
    "2026-12-29T18:39:00Z",
    0.43
+  ],
+  [
+   "2026-12-29T18:45:00Z",
+   0.427
+  ],
+  [
+   "2026-12-29T18:49:00Z",
+   0.42
+  ],
+  [
+   "2026-12-29T18:59:00Z",
+   0.421
+  ],
+  [
+   "2026-12-29T19:00:00Z",
+   0.42
+  ],
+  [
+   "2026-12-29T19:08:00Z",
+   0.416
+  ],
+  [
+   "2026-12-29T19:09:00Z",
+   0.42
+  ],
+  [
+   "2026-12-29T19:15:00Z",
+   0.415
+  ],
+  [
+   "2026-12-29T19:19:00Z",
+   0.41
+  ],
+  [
+   "2026-12-29T19:29:00Z",
+   0.407
+  ],
+  [
+   "2026-12-29T19:30:00Z",
+   0.406
+  ],
+  [
+   "2026-12-29T19:38:00Z",
+   0.402
+  ],
+  [
+   "2026-12-29T19:40:00Z",
+   0.4
   ]
  ],
  "shn": {
@@ -1291,8 +1287,9 @@
   "src": "RSS del SHN"
  },
  "smn": {
-  "estado": "nd",
-  "items": null
+  "estado": "sin",
+  "items": [],
+  "n": 221
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
@@ -1300,37 +1297,37 @@
    {
     "dia": "mar 29/12",
     "dir": "Norte-noroeste",
-    "vel": 14,
-    "raf": 32,
+    "vel": 15,
+    "raf": 35,
     "ojo": false
    },
    {
     "dia": "mié 30/12",
     "dir": "Sur",
-    "vel": 23,
-    "raf": 50,
+    "vel": 25,
+    "raf": 52,
     "ojo": true
    },
    {
     "dia": "jue 31/12",
     "dir": "Este",
-    "vel": 11,
-    "raf": 25,
+    "vel": 10,
+    "raf": 24,
     "ojo": false
    },
    {
     "dia": "vie 01/01",
     "dir": "Este",
     "vel": 12,
-    "raf": 30,
+    "raf": 29,
     "ojo": false
    }
   ],
   "ahora": {
    "vel": 13,
-   "raf": 33,
+   "raf": 35,
    "dir": "NNO",
-   "t": "2026-12-29T18:45:00Z"
+   "t": "2026-12-29T19:45:00Z"
   }
  },
  "fuentes": [
@@ -1345,6 +1342,11 @@
    "txt": "AVISO/ALERTA VIGENTE (RSS del SHN)"
   },
   {
+   "nombre": "SMN, alertas (feed CAP)",
+   "ok": true,
+   "txt": "0 alerta(s) para la zona, 221 en el país"
+  },
+  {
    "nombre": "INA, pronóstico San Fernando",
    "ok": true,
    "txt": "lectura mar 29/12 03:00"
@@ -1352,19 +1354,13 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "255 lecturas en 24 h"
-  },
-  {
-   "nombre": "SMN, alertas (feed CAP)",
-   "ok": false,
-   "txt": "respuesta inesperada (RSS CAP SMN body{ font-family:Arial, Helvetica, sans-serif; background:#f2f2f2; )"
+   "txt": "254 lecturas en 24 h"
   }
  ],
  "suscribir": null,
  "ultimo_aviso": {
   "emitido": "2026-12-29T18:52:21Z",
   "texto": "🔴 Aviso de crecida del SHN: ≈3,40 m en CJNE hacia las 02:00 del 31/12/2026; el INA prevé ≈4,01 m el jue 31/12 02:00",
-  "cuerpo": "El pronóstico central del INA supera 3,50 m en CJNE: ≈4,01 m el jue 31/12 a las 02:00. Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata. En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,33 m el jue 31/12 a las 02:00.",
-  "tipo": "aviso"
+  "cuerpo": "El pronóstico central del INA supera 3,50 m en CJNE: ≈4,01 m el jue 31/12 a las 02:00. Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata. En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,33 m el jue 31/12 a las 02:00."
  }
 }
