@@ -1,7 +1,7 @@
 {
  "version": 1,
- "leido": "2026-12-29T16:50:25Z",
- "revisado": "2026-12-29T16:50:25Z",
+ "leido": "2026-12-29T17:45:28Z",
+ "revisado": "2026-12-29T17:45:28Z",
  "corrida": "2026-12-29T00:00:00Z",
  "nivel": "bad",
  "motivo": [
@@ -10,13 +10,12 @@
   "En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,48 m el jue 31/12 a las 02:00."
  ],
  "info": [
-  "Río medido 4 cm por encima de lo más alto previsto a las 13:39, primera lectura: se confirma o no en 3 horas."
+  "Río medido 6 cm por encima de lo más alto previsto a las 14:29, primera lectura: se confirma o no en 3 horas."
  ],
- "exceso": 36,
+ "exceso": 38,
  "serie": {
-  "t0": "2026-12-29T13:00:00Z",
+  "t0": "2026-12-29T14:00:00Z",
   "main": [
-   0.356,
    0.289,
    0.225,
    0.153,
@@ -92,10 +91,10 @@
    0.694,
    0.609,
    0.595,
-   0.645
+   0.645,
+   0.714
   ],
   "p05": [
-   -0.067,
    -0.134,
    -0.198,
    -0.27,
@@ -171,10 +170,10 @@
    0.271,
    0.186,
    0.173,
-   0.223
+   0.223,
+   0.291
   ],
   "p95": [
-   0.671,
    0.604,
    0.54,
    0.468,
@@ -250,58 +249,11 @@
    1.009,
    0.924,
    0.91,
-   0.96
+   0.96,
+   1.029
   ]
  },
  "medido": [
-  [
-   "2026-12-28T16:59:00Z",
-   0.936
-  ],
-  [
-   "2026-12-28T17:00:00Z",
-   0.934
-  ],
-  [
-   "2026-12-28T17:08:00Z",
-   0.919
-  ],
-  [
-   "2026-12-28T17:09:00Z",
-   0.92
-  ],
-  [
-   "2026-12-28T17:15:00Z",
-   0.916
-  ],
-  [
-   "2026-12-28T17:19:00Z",
-   0.91
-  ],
-  [
-   "2026-12-28T17:26:00Z",
-   0.903
-  ],
-  [
-   "2026-12-28T17:29:00Z",
-   0.9
-  ],
-  [
-   "2026-12-28T17:30:00Z",
-   0.899
-  ],
-  [
-   "2026-12-28T17:38:00Z",
-   0.891
-  ],
-  [
-   "2026-12-28T17:39:00Z",
-   0.89
-  ],
-  [
-   "2026-12-28T17:45:00Z",
-   0.882
-  ],
   [
    "2026-12-28T17:49:00Z",
    0.88
@@ -1277,6 +1229,42 @@
   [
    "2026-12-29T16:39:00Z",
    0.47
+  ],
+  [
+   "2026-12-29T16:45:00Z",
+   0.47
+  ],
+  [
+   "2026-12-29T16:49:00Z",
+   0.47
+  ],
+  [
+   "2026-12-29T16:59:00Z",
+   0.466
+  ],
+  [
+   "2026-12-29T17:00:00Z",
+   0.467
+  ],
+  [
+   "2026-12-29T17:08:00Z",
+   0.464
+  ],
+  [
+   "2026-12-29T17:09:00Z",
+   0.46
+  ],
+  [
+   "2026-12-29T17:15:00Z",
+   0.463
+  ],
+  [
+   "2026-12-29T17:19:00Z",
+   0.46
+  ],
+  [
+   "2026-12-29T17:29:00Z",
+   0.457
   ]
  ],
  "shn": {
@@ -1295,8 +1283,9 @@
   "src": "RSS del SHN"
  },
  "smn": {
-  "estado": "nd",
-  "items": null
+  "estado": "sin",
+  "items": [],
+  "n": 218
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
@@ -1331,10 +1320,10 @@
    }
   ],
   "ahora": {
-   "vel": 13,
-   "raf": 30,
+   "vel": 14,
+   "raf": 32,
    "dir": "NNO",
-   "t": "2026-12-29T16:45:00Z"
+   "t": "2026-12-29T17:45:00Z"
   }
  },
  "fuentes": [
@@ -1356,12 +1345,12 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "256 lecturas en 24 h"
+   "txt": "253 lecturas en 24 h"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
-   "ok": false,
-   "txt": "respuesta inesperada (RSS CAP SMN body{ font-family:Arial, Helvetica, sans-serif; background:#f2f2f2; )"
+   "ok": true,
+   "txt": "0 alerta(s) para la zona, 218 en el país"
   }
  ],
  "suscribir": null,
