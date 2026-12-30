@@ -1,7 +1,7 @@
 {
  "version": 1,
- "leido": "2026-12-30T07:04:34Z",
- "revisado": "2026-12-30T07:04:34Z",
+ "leido": "2026-12-30T08:11:27Z",
+ "revisado": "2026-12-30T08:11:27Z",
  "corrida": "2026-12-29T12:00:00Z",
  "nivel": "bad",
  "motivo": [
@@ -13,9 +13,8 @@
  "info": [],
  "exceso": null,
  "serie": {
-  "t0": "2026-12-30T04:00:00Z",
+  "t0": "2026-12-30T05:00:00Z",
   "main": [
-   1.34,
    1.474,
    1.62,
    1.71,
@@ -91,10 +90,10 @@
    2.46,
    2.554,
    2.56,
-   2.453
+   2.453,
+   2.274
   ],
   "p05": [
-   0.904,
    1.037,
    1.184,
    1.274,
@@ -170,10 +169,10 @@
    2.023,
    2.118,
    2.124,
-   2.016
+   2.016,
+   1.837
   ],
   "p95": [
-   1.668,
    1.801,
    1.948,
    2.038,
@@ -249,58 +248,11 @@
    2.787,
    2.882,
    2.888,
-   2.78
+   2.78,
+   2.601
   ]
  },
  "medido": [
-  [
-   "2026-12-29T07:15:00Z",
-   1.176
-  ],
-  [
-   "2026-12-29T07:20:00Z",
-   1.17
-  ],
-  [
-   "2026-12-29T07:29:00Z",
-   1.147
-  ],
-  [
-   "2026-12-29T07:30:00Z",
-   1.144
-  ],
-  [
-   "2026-12-29T07:38:00Z",
-   1.128
-  ],
-  [
-   "2026-12-29T07:39:00Z",
-   1.13
-  ],
-  [
-   "2026-12-29T07:45:00Z",
-   1.114
-  ],
-  [
-   "2026-12-29T07:49:00Z",
-   1.11
-  ],
-  [
-   "2026-12-29T07:59:00Z",
-   1.086
-  ],
-  [
-   "2026-12-29T08:00:00Z",
-   1.084
-  ],
-  [
-   "2026-12-29T08:08:00Z",
-   1.068
-  ],
-  [
-   "2026-12-29T08:09:00Z",
-   1.07
-  ],
   [
    "2026-12-29T08:15:00Z",
    1.053
@@ -1270,7 +1222,7 @@
     "on": "2026-12-30T06:32:39Z",
     "ex": "2026-12-30T11:59:59Z",
     "sev": "Moderate",
-    "where": "San Fernando, Tigre, Escobar, islas frente a CJNE",
+    "where": "Ciudad de Buenos Aires",
     "desc": "El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, ocasional caída de granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual."
    },
    {
@@ -1279,11 +1231,11 @@
     "on": "2026-12-30T06:32:39Z",
     "ex": "2026-12-30T11:59:59Z",
     "sev": "Moderate",
-    "where": "Ciudad de Buenos Aires",
+    "where": "San Fernando, Tigre, Escobar, islas frente a CJNE",
     "desc": "El área será afectada por tormentas de variada intensidad, algunas fuertes. Estas podrían estar acompañadas por abundantes precipitaciones en cortos períodos, ocasional caída de granizo, ráfagas intensas de hasta 90 km/h y actividad eléctrica frecuente. Se esperan valores de precipitación acumulada entre 30 y 70 mm, que pueden ser superados en forma puntual."
    }
   ],
-  "n": 237
+  "n": 236
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
@@ -1318,10 +1270,10 @@
    }
   ],
   "ahora": {
-   "vel": 5,
-   "raf": 20,
-   "dir": "O",
-   "t": "2026-12-30T07:00:00Z"
+   "vel": 8,
+   "raf": 14,
+   "dir": "OSO",
+   "t": "2026-12-30T08:00:00Z"
   }
  },
  "fuentes": [
@@ -1329,11 +1281,6 @@
    "nombre": "Viento, Open-Meteo",
    "ok": true,
    "txt": "4 días"
-  },
-  {
-   "nombre": "SMN, alertas (feed CAP)",
-   "ok": true,
-   "txt": "6 alerta(s) para la zona, 237 en el país"
   },
   {
    "nombre": "SHN, avisos de crecida",
@@ -1348,7 +1295,12 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "239 lecturas en 24 h"
+   "txt": "227 lecturas en 24 h"
+  },
+  {
+   "nombre": "SMN, alertas (feed CAP)",
+   "ok": true,
+   "txt": "6 alerta(s) para la zona, 236 en el país"
   }
  ],
  "suscribir": null,
