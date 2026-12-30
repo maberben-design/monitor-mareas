@@ -1,23 +1,21 @@
 {
  "version": 1,
- "leido": "2026-12-30T13:35:37Z",
- "revisado": "2026-12-30T13:35:37Z",
+ "leido": "2026-12-30T14:29:08Z",
+ "revisado": "2026-12-30T14:29:08Z",
  "corrida": "2026-12-30T00:00:00Z",
  "nivel": "bad",
  "motivo": [
   "El pronóstico central del INA supera 3,50 m en CJNE: ≈3,95 m el jue 31/12 a las 02:00.",
   "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.",
-  "En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,29 m el jue 31/12 a las 02:00.",
-  "El SMN tiene una alerta por viento para la zona (San Fernando, Tigre, Escobar, islas frente a CJNE)."
+  "En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,29 m el jue 31/12 a las 02:00."
  ],
  "info": [
-  "Río medido 3 cm por encima de lo más alto previsto a las 09:40, primera lectura: se confirma o no en 3 horas."
+  "Río medido 13 cm por encima de lo más alto previsto a las 10:40, primera lectura: se confirma o no en 3 horas."
  ],
- "exceso": 36,
+ "exceso": 47,
  "serie": {
-  "t0": "2026-12-30T10:00:00Z",
+  "t0": "2026-12-30T11:00:00Z",
   "main": [
-   1.293,
    1.364,
    1.496,
    1.604,
@@ -93,10 +91,10 @@
    1.859,
    1.621,
    1.417,
-   1.284
+   1.284,
+   1.184
   ],
   "p05": [
-   0.849,
    0.92,
    1.052,
    1.16,
@@ -172,10 +170,10 @@
    1.415,
    1.177,
    0.973,
-   0.84
+   0.84,
+   0.74
   ],
   "p95": [
-   1.629,
    1.7,
    1.832,
    1.94,
@@ -251,54 +249,11 @@
    2.195,
    1.957,
    1.753,
-   1.62
+   1.62,
+   1.52
   ]
  },
  "medido": [
-  [
-   "2026-12-29T13:38:00Z",
-   0.552
-  ],
-  [
-   "2026-12-29T13:39:00Z",
-   0.55
-  ],
-  [
-   "2026-12-29T13:45:00Z",
-   0.547
-  ],
-  [
-   "2026-12-29T13:49:00Z",
-   0.54
-  ],
-  [
-   "2026-12-29T13:59:00Z",
-   0.536
-  ],
-  [
-   "2026-12-29T14:00:00Z",
-   0.535
-  ],
-  [
-   "2026-12-29T14:08:00Z",
-   0.53
-  ],
-  [
-   "2026-12-29T14:09:00Z",
-   0.53
-  ],
-  [
-   "2026-12-29T14:15:00Z",
-   0.526
-  ],
-  [
-   "2026-12-29T14:19:00Z",
-   0.52
-  ],
-  [
-   "2026-12-29T14:29:00Z",
-   0.516
-  ],
   [
    "2026-12-29T14:30:00Z",
    0.517
@@ -1262,6 +1217,54 @@
   [
    "2026-12-30T12:40:00Z",
    1.93
+  ],
+  [
+   "2026-12-30T12:45:00Z",
+   1.967
+  ],
+  [
+   "2026-12-30T12:49:00Z",
+   1.99
+  ],
+  [
+   "2026-12-30T12:59:00Z",
+   2.037
+  ],
+  [
+   "2026-12-30T13:00:00Z",
+   2.041
+  ],
+  [
+   "2026-12-30T13:08:00Z",
+   2.067
+  ],
+  [
+   "2026-12-30T13:09:00Z",
+   2.07
+  ],
+  [
+   "2026-12-30T13:15:00Z",
+   2.085
+  ],
+  [
+   "2026-12-30T13:20:00Z",
+   2.09
+  ],
+  [
+   "2026-12-30T13:29:00Z",
+   2.106
+  ],
+  [
+   "2026-12-30T13:30:00Z",
+   2.107
+  ],
+  [
+   "2026-12-30T13:38:00Z",
+   2.119
+  ],
+  [
+   "2026-12-30T13:40:00Z",
+   2.12
   ]
  ],
  "shn": {
@@ -1280,28 +1283,8 @@
   "src": "RSS del SHN"
  },
  "smn": {
-  "estado": "hay",
-  "items": [
-   {
-    "ev": "Viento",
-    "hd": "Viento",
-    "on": "2026-12-30T18:00:00Z",
-    "ex": "2026-12-30T23:59:59Z",
-    "sev": "Moderate",
-    "where": "San Fernando, Tigre, Escobar, islas frente a CJNE",
-    "desc": "El área será afectada por vientos del sector sur con velocidades entre 30 y 50 km/h, y ráfagas entre 60 y 75 km/h, pudiendo ser superados de manera puntual."
-   },
-   {
-    "ev": "Viento",
-    "hd": "Viento",
-    "on": "2026-12-30T18:00:00Z",
-    "ex": "2026-12-30T23:59:59Z",
-    "sev": "Moderate",
-    "where": "Ciudad de Buenos Aires",
-    "desc": "El área será afectada por vientos del sector sur con velocidades entre 30 y 50 km/h, y ráfagas entre 60 y 75 km/h, pudiendo ser superados de manera puntual."
-   }
-  ],
-  "n": 170
+  "estado": "nd",
+  "items": null
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
@@ -1336,10 +1319,10 @@
    }
   ],
   "ahora": {
-   "vel": 21,
-   "raf": 45,
+   "vel": 23,
+   "raf": 48,
    "dir": "S",
-   "t": "2026-12-30T13:30:00Z"
+   "t": "2026-12-30T14:15:00Z"
   }
  },
  "fuentes": [
@@ -1349,16 +1332,6 @@
    "txt": "4 días"
   },
   {
-   "nombre": "SHN, avisos de crecida",
-   "ok": true,
-   "txt": "AVISO/ALERTA VIGENTE (RSS del SHN)"
-  },
-  {
-   "nombre": "SMN, alertas (feed CAP)",
-   "ok": true,
-   "txt": "2 alerta(s) para la zona, 170 en el país"
-  },
-  {
    "nombre": "INA, pronóstico San Fernando",
    "ok": true,
    "txt": "lectura mar 29/12 21:00"
@@ -1366,14 +1339,24 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "252 lecturas en 24 h"
+   "txt": "253 lecturas en 24 h"
+  },
+  {
+   "nombre": "SHN, avisos de crecida",
+   "ok": true,
+   "txt": "AVISO/ALERTA VIGENTE (RSS del SHN)"
+  },
+  {
+   "nombre": "SMN, alertas (feed CAP)",
+   "ok": false,
+   "txt": "respuesta inesperada (RSS CAP SMN body{ font-family:Arial, Helvetica, sans-serif; background:#f2f2f2; )"
   }
  ],
  "suscribir": null,
  "ultimo_aviso": {
-  "emitido": "2026-12-30T13:35:37Z",
-  "texto": "🔴 Aviso de crecida del SHN: ≈3,40 m en CJNE hacia las 02:00 del 31/12/2026; el INA prevé ≈3,95 m el jue 31/12 02:00",
-  "cuerpo": "El pronóstico central del INA supera 3,50 m en CJNE: ≈3,95 m el jue 31/12 a las 02:00. Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata. En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,29 m el jue 31/12 a las 02:00. El SMN tiene una alerta ",
-  "tipo": "aviso"
+  "emitido": "2026-12-30T14:29:08Z",
+  "texto": "🔴 Actualización: ahora ≈2,61 m en CJNE, 47 cm por encima de lo previsto",
+  "cuerpo": "El pronóstico central del INA supera 3,50 m en CJNE: ≈3,95 m el jue 31/12 a las 02:00. Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata. En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,29 m el jue 31/12 a las 02:00.",
+  "tipo": "actualizacion"
  }
 }
