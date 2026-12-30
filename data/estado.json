@@ -1,22 +1,22 @@
 {
  "version": 1,
- "leido": "2026-12-30T16:23:36Z",
- "revisado": "2026-12-30T16:23:36Z",
+ "leido": "2026-12-30T17:20:54Z",
+ "revisado": "2026-12-30T17:20:54Z",
  "corrida": "2026-12-30T06:00:00Z",
  "nivel": "bad",
  "motivo": [
   "El pronóstico central del INA supera 3,50 m en CJNE: ≈3,94 m el jue 31/12 a las 02:00.",
   "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.",
   "En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,29 m el jue 31/12 a las 02:00.",
-  "El río medido viene por encima de lo previsto en dos lecturas seguidas y sigue subiendo (10:00 y 12:50, 21 cm por encima de lo más alto previsto).",
   "El SMN tiene una alerta por viento para la zona (San Fernando, Tigre, Escobar, islas frente a CJNE)."
  ],
- "info": [],
+ "info": [
+  "Río medido 21 cm por encima de lo más alto previsto a las 13:39, primera lectura: se confirma o no en 3 horas."
+ ],
  "exceso": 56,
  "serie": {
-  "t0": "2026-12-30T13:00:00Z",
+  "t0": "2026-12-30T14:00:00Z",
   "main": [
-   1.658,
    1.737,
    1.79,
    1.828,
@@ -92,10 +92,10 @@
    1.298,
    1.206,
    1.118,
-   1.055
+   1.055,
+   1.029
   ],
   "p05": [
-   1.227,
    1.307,
    1.36,
    1.397,
@@ -171,10 +171,10 @@
    0.867,
    0.775,
    0.688,
-   0.625
+   0.625,
+   0.599
   ],
   "p95": [
-   2.008,
    2.087,
    2.14,
    2.178,
@@ -250,58 +250,11 @@
    1.648,
    1.555,
    1.468,
-   1.405
+   1.405,
+   1.379
   ]
  },
  "medido": [
-  [
-   "2026-12-29T16:29:00Z",
-   0.474
-  ],
-  [
-   "2026-12-29T16:30:00Z",
-   0.475
-  ],
-  [
-   "2026-12-29T16:38:00Z",
-   0.472
-  ],
-  [
-   "2026-12-29T16:39:00Z",
-   0.47
-  ],
-  [
-   "2026-12-29T16:45:00Z",
-   0.47
-  ],
-  [
-   "2026-12-29T16:49:00Z",
-   0.47
-  ],
-  [
-   "2026-12-29T16:59:00Z",
-   0.466
-  ],
-  [
-   "2026-12-29T17:00:00Z",
-   0.467
-  ],
-  [
-   "2026-12-29T17:08:00Z",
-   0.464
-  ],
-  [
-   "2026-12-29T17:09:00Z",
-   0.46
-  ],
-  [
-   "2026-12-29T17:15:00Z",
-   0.463
-  ],
-  [
-   "2026-12-29T17:19:00Z",
-   0.46
-  ],
   [
    "2026-12-29T17:29:00Z",
    0.457
@@ -1281,6 +1234,46 @@
   [
    "2026-12-30T15:50:00Z",
    2.38
+  ],
+  [
+   "2026-12-30T15:59:00Z",
+   2.393
+  ],
+  [
+   "2026-12-30T16:00:00Z",
+   2.396
+  ],
+  [
+   "2026-12-30T16:08:00Z",
+   2.406
+  ],
+  [
+   "2026-12-30T16:09:00Z",
+   2.41
+  ],
+  [
+   "2026-12-30T16:15:00Z",
+   2.413
+  ],
+  [
+   "2026-12-30T16:19:00Z",
+   2.42
+  ],
+  [
+   "2026-12-30T16:29:00Z",
+   2.422
+  ],
+  [
+   "2026-12-30T16:30:00Z",
+   2.423
+  ],
+  [
+   "2026-12-30T16:38:00Z",
+   2.431
+  ],
+  [
+   "2026-12-30T16:39:00Z",
+   2.43
   ]
  ],
  "shn": {
@@ -1355,10 +1348,10 @@
    }
   ],
   "ahora": {
-   "vel": 21,
-   "raf": 47,
+   "vel": 22,
+   "raf": 49,
    "dir": "S",
-   "t": "2026-12-30T16:15:00Z"
+   "t": "2026-12-30T17:15:00Z"
   }
  },
  "fuentes": [
@@ -1368,6 +1361,11 @@
    "txt": "4 días"
   },
   {
+   "nombre": "SHN, avisos de crecida",
+   "ok": true,
+   "txt": "AVISO/ALERTA VIGENTE (RSS del SHN)"
+  },
+  {
    "nombre": "INA, pronóstico San Fernando",
    "ok": true,
    "txt": "lectura mié 30/12 03:00"
@@ -1375,12 +1373,7 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "257 lecturas en 24 h"
-  },
-  {
-   "nombre": "SHN, avisos de crecida",
-   "ok": true,
-   "txt": "AVISO/ALERTA VIGENTE (RSS del SHN)"
+   "txt": "255 lecturas en 24 h"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
@@ -1392,7 +1385,6 @@
  "ultimo_aviso": {
   "emitido": "2026-12-30T16:23:36Z",
   "texto": "🔴 Aviso de crecida del SHN: ≈3,40 m en CJNE hacia las 02:00 del 31/12/2026; el INA prevé ≈3,94 m el jue 31/12 02:00",
-  "cuerpo": "El pronóstico central del INA supera 3,50 m en CJNE: ≈3,94 m el jue 31/12 a las 02:00. Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata. En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,29 m el jue 31/12 a las 02:00. El río medido viene por ",
-  "tipo": "aviso"
+  "cuerpo": "El pronóstico central del INA supera 3,50 m en CJNE: ≈3,94 m el jue 31/12 a las 02:00. Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata. En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,29 m el jue 31/12 a las 02:00. El río medido viene por "
  }
 }
