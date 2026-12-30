@@ -1,14 +1,14 @@
 {
  "corrida": "2026-12-30T06:00:00Z",
- "emitido": "2026-12-30T16:23:36Z",
+ "emitido": "2026-12-30T19:28:32Z",
  "nivel": "bad",
- "exceso": 56,
+ "exceso": 40,
  "shn": "hay",
  "shn_id": "ALERTA POR CRECIDA Nro. 1 para Río de la Plata, CABA,  Zona Costera Norte y Sur del Conurbano Bonaerense|Tue, 29 Dec 2026 11:00:00 -0300|{\"h\": 3.0, \"hora\": \"01:00\", \"fecha\": \"31/12/2026\"}",
  "smn": "hay",
- "texto": "🔴 Aviso de crecida del SHN: ≈3,40 m en CJNE hacia las 02:00 del 31/12/2026; el INA prevé ≈3,94 m el jue 31/12 02:00",
+ "texto": "🔴 Actualización: ahora ≈2,82 m en CJNE, 40 cm por encima de lo previsto",
  "enviado": false,
- "cuerpo": "El pronóstico central del INA supera 3,50 m en CJNE: ≈3,94 m el jue 31/12 a las 02:00. Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata. En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,29 m el jue 31/12 a las 02:00. El río medido viene por ",
+ "cuerpo": "El pronóstico central del INA supera 3,50 m en CJNE: ≈4,00 m el jue 31/12 a las 02:00. Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata. En el escenario más alto del INA se superarían 3,50 m en CJNE: ≈4,35 m el jue 31/12 a las 02:00. El SMN tiene una alerta ",
  "cese": "2026-12-28T02:52:34Z",
  "shn_tipo": "crecida",
  "cese_texto": "✅ El SHN levantó el aviso de crecida para el Río de la Plata. Pico previsto en CJNE: ≈2,22 m el mar 29/12 a las 02:00."
