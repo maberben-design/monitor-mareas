@@ -1,16 +1,15 @@
 {
  "version": 1,
- "leido": "2026-12-31T13:37:23Z",
- "revisado": "2026-12-31T13:37:23Z",
+ "leido": "2026-12-31T14:53:42Z",
+ "revisado": "2026-12-31T14:53:42Z",
  "corrida": "2026-12-31T00:00:00Z",
  "nivel": "ok",
  "motivo": [],
  "info": [],
- "exceso": 4,
+ "exceso": 12,
  "serie": {
-  "t0": "2026-12-31T10:00:00Z",
+  "t0": "2026-12-31T11:00:00Z",
   "main": [
-   2.267,
    2.019,
    1.839,
    1.711,
@@ -86,10 +85,10 @@
    1.298,
    1.125,
    0.937,
-   0.791
+   0.791,
+   0.698
   ],
   "p05": [
-   1.809,
    1.562,
    1.381,
    1.254,
@@ -165,10 +164,10 @@
    0.84,
    0.667,
    0.479,
-   0.333
+   0.333,
+   0.24
   ],
   "p95": [
-   2.623,
    2.375,
    2.195,
    2.067,
@@ -244,78 +243,11 @@
    1.654,
    1.481,
    1.292,
-   1.147
+   1.147,
+   1.054
   ]
  },
  "medido": [
-  [
-   "2026-12-30T13:38:00Z",
-   2.119
-  ],
-  [
-   "2026-12-30T13:40:00Z",
-   2.12
-  ],
-  [
-   "2026-12-30T13:45:00Z",
-   2.127
-  ],
-  [
-   "2026-12-30T13:49:00Z",
-   2.13
-  ],
-  [
-   "2026-12-30T13:59:00Z",
-   2.15
-  ],
-  [
-   "2026-12-30T14:00:00Z",
-   2.152
-  ],
-  [
-   "2026-12-30T14:08:00Z",
-   2.167
-  ],
-  [
-   "2026-12-30T14:09:00Z",
-   2.17
-  ],
-  [
-   "2026-12-30T14:15:00Z",
-   2.176
-  ],
-  [
-   "2026-12-30T14:19:00Z",
-   2.18
-  ],
-  [
-   "2026-12-30T14:26:00Z",
-   2.2
-  ],
-  [
-   "2026-12-30T14:29:00Z",
-   2.21
-  ],
-  [
-   "2026-12-30T14:30:00Z",
-   2.209
-  ],
-  [
-   "2026-12-30T14:38:00Z",
-   2.223
-  ],
-  [
-   "2026-12-30T14:39:00Z",
-   2.23
-  ],
-  [
-   "2026-12-30T14:45:00Z",
-   2.239
-  ],
-  [
-   "2026-12-30T14:49:00Z",
-   2.24
-  ],
   [
    "2026-12-30T14:59:00Z",
    2.253
@@ -1347,21 +1279,109 @@
   [
    "2026-12-31T12:39:00Z",
    1.8
+  ],
+  [
+   "2026-12-31T12:45:00Z",
+   1.791
+  ],
+  [
+   "2026-12-31T12:49:00Z",
+   1.79
+  ],
+  [
+   "2026-12-31T12:59:00Z",
+   1.766
+  ],
+  [
+   "2026-12-31T13:00:00Z",
+   1.769
+  ],
+  [
+   "2026-12-31T13:08:00Z",
+   1.751
+  ],
+  [
+   "2026-12-31T13:09:00Z",
+   1.75
+  ],
+  [
+   "2026-12-31T13:15:00Z",
+   1.742
+  ],
+  [
+   "2026-12-31T13:19:00Z",
+   1.73
+  ],
+  [
+   "2026-12-31T13:29:00Z",
+   1.718
+  ],
+  [
+   "2026-12-31T13:30:00Z",
+   1.716
+  ],
+  [
+   "2026-12-31T13:39:00Z",
+   1.704
+  ],
+  [
+   "2026-12-31T13:40:00Z",
+   1.71
+  ],
+  [
+   "2026-12-31T13:45:00Z",
+   1.699
+  ],
+  [
+   "2026-12-31T13:49:00Z",
+   1.68
+  ],
+  [
+   "2026-12-31T13:59:00Z",
+   1.664
+  ],
+  [
+   "2026-12-31T14:00:00Z",
+   1.661
+  ],
+  [
+   "2026-12-31T14:09:00Z",
+   1.65
+  ],
+  [
+   "2026-12-31T14:15:00Z",
+   1.648
+  ],
+  [
+   "2026-12-31T14:19:00Z",
+   1.64
+  ],
+  [
+   "2026-12-31T14:29:00Z",
+   1.633
+  ],
+  [
+   "2026-12-31T14:30:00Z",
+   1.631
+  ],
+  [
+   "2026-12-31T14:38:00Z",
+   1.626
+  ],
+  [
+   "2026-12-31T14:39:00Z",
+   1.63
   ]
  ],
  "shn": {
   "estado": "sin",
   "vigente": false,
-  "none": false,
-  "cese": true,
-  "title": "CESE DE ALERTA POR CRECIDA Nro. 2 para Río de la Plata, CABA,  Zona Costera Norte y Sur del Conurbano Bonaerense",
-  "desc": "CESE DE ALERTA POR CRECIDA Nro. 2 para Río de la Plata, CABA, Zona Costera Norte y Sur del Conurbano Bonaerense 31/12/2026 08:30 HS EL CENTRO DE PREVENCIÓN DE CRECIDAS DEL SERVICIO DE HIDROGRAFÍA NAVAL DEPENDIENTE DEL MINISTERIO DE DEFENSA, INFORMA QUE DEBIDO A CAMBIOS EN LAS CONDICIONES HIDROMETEOROLOGICAS, SE ESTABLECE EL CESE DE ALERTA POR CRECIDA EMITIDO EL DÍA DE AYER A LAS 19:00 HS Se registraron las siguientes alturas: Puerto Altura (m) Hora Fecha Puerto La Plata 3.30 23:00 30/12/2026 Puerto De Buenos Aires (Muelle De Pescadores) 3.39 00:00 31/12/2026 San Fernando 3.29 01:00 31/12/2026 Centro de Prevención de Crecidas - Sección Pronóstico Mareológico Email: pronomarea@hidro.gov.ar Tel. (0054 11) 4301-0062 / 4301-0064 / 4301-0066 / 4301-0067 INTs. 4046 y 4028 Más información en https://www.hidro.gob.ar/oceanografia/AACRioPla.asp",
-  "sf": {
-   "h": 3.29,
-   "hora": "01:00",
-   "fecha": "31/12/2026"
-  },
-  "sent": "Thu, 31 Dec 2026 08:30:00 -0300",
+  "none": true,
+  "cese": false,
+  "title": "SHN - Avisos, Alertas y Ceses del Río de la Plata",
+  "desc": "NO HAY NINGÚN AVISO / ALERTA o CESE VIGENTE Más información en https://www.hidro.gob.ar/oceanografia/AACRioPla.asp",
+  "sf": null,
+  "sent": "",
   "src": "RSS del SHN"
  },
  "smn": {
@@ -1402,10 +1422,10 @@
    }
   ],
   "ahora": {
-   "vel": 6,
-   "raf": 18,
-   "dir": "OSO",
-   "t": "2026-12-31T13:30:00Z"
+   "vel": 5,
+   "raf": 19,
+   "dir": "SO",
+   "t": "2026-12-31T14:45:00Z"
   }
  },
  "fuentes": [
@@ -1417,7 +1437,7 @@
   {
    "nombre": "SHN, avisos de crecida",
    "ok": true,
-   "txt": "cese (RSS del SHN)"
+   "txt": "sin avisos vigentes (RSS del SHN)"
   },
   {
    "nombre": "INA, pronóstico San Fernando",
@@ -1427,7 +1447,7 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "275 lecturas en 24 h"
+   "txt": "281 lecturas en 24 h"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
