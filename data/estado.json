@@ -1,16 +1,15 @@
 {
  "version": 1,
- "leido": "2026-12-31T18:46:26Z",
- "revisado": "2026-12-31T18:46:26Z",
+ "leido": "2026-12-31T19:44:34Z",
+ "revisado": "2026-12-31T19:44:34Z",
  "corrida": "2026-12-31T06:00:00Z",
  "nivel": "ok",
  "motivo": [],
  "info": [],
- "exceso": 31,
+ "exceso": 28,
  "serie": {
-  "t0": "2026-12-31T15:00:00Z",
+  "t0": "2026-12-31T16:00:00Z",
   "main": [
-   1.469,
    1.352,
    1.243,
    1.168,
@@ -86,10 +85,10 @@
    0.688,
    0.656,
    0.648,
-   0.664
+   0.664,
+   0.71
   ],
   "p05": [
-   1.012,
    0.895,
    0.786,
    0.711,
@@ -165,10 +164,10 @@
    0.231,
    0.199,
    0.191,
-   0.207
+   0.207,
+   0.253
   ],
   "p95": [
-   1.825,
    1.709,
    1.6,
    1.524,
@@ -244,54 +243,11 @@
    1.045,
    1.013,
    1.005,
-   1.02
+   1.02,
+   1.067
   ]
  },
  "medido": [
-  [
-   "2026-12-30T18:49:00Z",
-   2.4
-  ],
-  [
-   "2026-12-30T18:59:00Z",
-   2.376
-  ],
-  [
-   "2026-12-30T19:00:00Z",
-   2.375
-  ],
-  [
-   "2026-12-30T19:08:00Z",
-   2.366
-  ],
-  [
-   "2026-12-30T19:09:00Z",
-   2.37
-  ],
-  [
-   "2026-12-30T19:15:00Z",
-   2.357
-  ],
-  [
-   "2026-12-30T19:20:00Z",
-   2.35
-  ],
-  [
-   "2026-12-30T19:29:00Z",
-   2.333
-  ],
-  [
-   "2026-12-30T19:30:00Z",
-   2.332
-  ],
-  [
-   "2026-12-30T19:38:00Z",
-   2.317
-  ],
-  [
-   "2026-12-30T19:39:00Z",
-   2.32
-  ],
   [
    "2026-12-30T19:45:00Z",
    2.303
@@ -1351,6 +1307,54 @@
   [
    "2026-12-31T18:29:00Z",
    1.46
+  ],
+  [
+   "2026-12-31T18:30:00Z",
+   1.463
+  ],
+  [
+   "2026-12-31T18:38:00Z",
+   1.455
+  ],
+  [
+   "2026-12-31T18:39:00Z",
+   1.45
+  ],
+  [
+   "2026-12-31T18:45:00Z",
+   1.447
+  ],
+  [
+   "2026-12-31T18:49:00Z",
+   1.44
+  ],
+  [
+   "2026-12-31T18:59:00Z",
+   1.43
+  ],
+  [
+   "2026-12-31T19:00:00Z",
+   1.429
+  ],
+  [
+   "2026-12-31T19:09:00Z",
+   1.417
+  ],
+  [
+   "2026-12-31T19:10:00Z",
+   1.42
+  ],
+  [
+   "2026-12-31T19:15:00Z",
+   1.402
+  ],
+  [
+   "2026-12-31T19:19:00Z",
+   1.4
+  ],
+  [
+   "2026-12-31T19:29:00Z",
+   1.394
   ]
  ],
  "shn": {
@@ -1365,47 +1369,46 @@
   "src": "RSS del SHN"
  },
  "smn": {
-  "estado": "sin",
-  "items": [],
-  "n": 15
+  "estado": "nd",
+  "items": null
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
   "dias": [
    {
     "dia": "jue 31/12",
-    "dir": "Este-noreste",
-    "vel": 13,
-    "raf": 24,
+    "dir": "Este",
+    "vel": 14,
+    "raf": 32,
     "ojo": false
    },
    {
     "dia": "vie 01/01",
-    "dir": "Este",
-    "vel": 15,
-    "raf": 30,
+    "dir": "Este-sudeste",
+    "vel": 17,
+    "raf": 33,
     "ojo": false
    },
    {
     "dia": "sáb 02/01",
     "dir": "Este-sudeste",
-    "vel": 14,
-    "raf": 34,
+    "vel": 15,
+    "raf": 35,
     "ojo": false
    },
    {
     "dia": "dom 03/01",
-    "dir": "Este-sudeste",
-    "vel": 13,
+    "dir": "Este-noreste",
+    "vel": 12,
     "raf": 27,
-    "ojo": true
+    "ojo": false
    }
   ],
   "ahora": {
-   "vel": 5,
-   "raf": 16,
-   "dir": "O",
-   "t": "2026-12-31T18:45:00Z"
+   "vel": 2,
+   "raf": 12,
+   "dir": "E",
+   "t": "2026-12-31T19:30:00Z"
   }
  },
  "fuentes": [
@@ -1415,24 +1418,24 @@
    "txt": "4 días"
   },
   {
-   "nombre": "SHN, avisos de crecida",
-   "ok": true,
-   "txt": "sin avisos vigentes (RSS del SHN)"
-  },
-  {
    "nombre": "INA, pronóstico San Fernando",
    "ok": true,
    "txt": "lectura jue 31/12 03:00"
   },
   {
+   "nombre": "SHN, avisos de crecida",
+   "ok": true,
+   "txt": "sin avisos vigentes (RSS del SHN)"
+  },
+  {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "276 lecturas en 24 h"
+   "txt": "277 lecturas en 24 h"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
-   "ok": true,
-   "txt": "0 alerta(s) para la zona, 15 en el país"
+   "ok": false,
+   "txt": "respuesta inesperada (RSS CAP SMN body{ font-family:Arial, Helvetica, sans-serif; background:#f2f2f2; )"
   }
  ],
  "suscribir": null,
