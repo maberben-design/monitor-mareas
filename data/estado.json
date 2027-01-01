@@ -1,12 +1,12 @@
 {
  "version": 1,
- "leido": "2027-01-01T02:06:52Z",
- "revisado": "2027-01-01T02:06:52Z",
+ "leido": "2027-01-01T02:55:09Z",
+ "revisado": "2027-01-01T02:55:09Z",
  "corrida": "2026-12-31T12:00:00Z",
  "nivel": "ok",
  "motivo": [],
  "info": [],
- "exceso": -28,
+ "exceso": -33,
  "serie": {
   "t0": "2026-12-31T23:00:00Z",
   "main": [
@@ -248,46 +248,6 @@
   ]
  },
  "medido": [
-  [
-   "2026-12-31T02:08:00Z",
-   3.177
-  ],
-  [
-   "2026-12-31T02:09:00Z",
-   3.18
-  ],
-  [
-   "2026-12-31T02:15:00Z",
-   3.197
-  ],
-  [
-   "2026-12-31T02:19:00Z",
-   3.2
-  ],
-  [
-   "2026-12-31T02:29:00Z",
-   3.216
-  ],
-  [
-   "2026-12-31T02:30:00Z",
-   3.222
-  ],
-  [
-   "2026-12-31T02:38:00Z",
-   3.237
-  ],
-  [
-   "2026-12-31T02:39:00Z",
-   3.24
-  ],
-  [
-   "2026-12-31T02:45:00Z",
-   3.248
-  ],
-  [
-   "2026-12-31T02:50:00Z",
-   3.25
-  ],
   [
    "2026-12-31T02:59:00Z",
    3.26
@@ -1307,6 +1267,46 @@
   [
    "2027-01-01T01:29:00Z",
    0.93
+  ],
+  [
+   "2027-01-01T01:30:00Z",
+   0.925
+  ],
+  [
+   "2027-01-01T01:39:00Z",
+   0.927
+  ],
+  [
+   "2027-01-01T01:45:00Z",
+   0.931
+  ],
+  [
+   "2027-01-01T01:49:00Z",
+   0.94
+  ],
+  [
+   "2027-01-01T01:59:00Z",
+   0.963
+  ],
+  [
+   "2027-01-01T02:00:00Z",
+   0.967
+  ],
+  [
+   "2027-01-01T02:09:00Z",
+   1.01
+  ],
+  [
+   "2027-01-01T02:15:00Z",
+   1.044
+  ],
+  [
+   "2027-01-01T02:19:00Z",
+   1.07
+  ],
+  [
+   "2027-01-01T02:29:00Z",
+   1.141
   ]
  ],
  "shn": {
@@ -1321,9 +1321,8 @@
   "src": "RSS del SHN"
  },
  "smn": {
-  "estado": "sin",
-  "items": [],
-  "n": 80
+  "estado": "nd",
+  "items": null
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
@@ -1358,10 +1357,10 @@
    }
   ],
   "ahora": {
-   "vel": 6,
-   "raf": 14,
-   "dir": "N",
-   "t": "2027-01-01T02:00:00Z"
+   "vel": 8,
+   "raf": 13,
+   "dir": "NNO",
+   "t": "2027-01-01T02:45:00Z"
   }
  },
  "fuentes": [
@@ -1376,11 +1375,6 @@
    "txt": "sin avisos vigentes (RSS del SHN)"
   },
   {
-   "nombre": "SMN, alertas (feed CAP)",
-   "ok": true,
-   "txt": "0 alerta(s) para la zona, 80 en el país"
-  },
-  {
    "nombre": "INA, pronóstico San Fernando",
    "ok": true,
    "txt": "lectura jue 31/12 09:00"
@@ -1389,6 +1383,11 @@
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
    "txt": "265 lecturas en 24 h"
+  },
+  {
+   "nombre": "SMN, alertas (feed CAP)",
+   "ok": false,
+   "txt": "respuesta inesperada (RSS CAP SMN body{ font-family:Arial, Helvetica, sans-serif; background:#f2f2f2; )"
   }
  ],
  "suscribir": null,
