@@ -1,18 +1,17 @@
 {
  "version": 1,
- "leido": "2027-01-01T04:59:20Z",
- "revisado": "2027-01-01T04:59:20Z",
+ "leido": "2027-01-01T05:57:37Z",
+ "revisado": "2027-01-01T05:57:37Z",
  "corrida": "2026-12-31T18:00:00Z",
  "nivel": "warn",
  "motivo": [
   "El pronóstico central supera el umbral de 3,00 m en CJNE: ≈3,03 m el sáb 02/01 a las 05:00."
  ],
  "info": [],
- "exceso": -12,
+ "exceso": -5,
  "serie": {
-  "t0": "2027-01-01T01:00:00Z",
+  "t0": "2027-01-01T02:00:00Z",
   "main": [
-   1.108,
    1.344,
    1.625,
    1.875,
@@ -88,10 +87,10 @@
    0.793,
    0.886,
    1.086,
-   1.271
+   1.271,
+   1.427
   ],
   "p05": [
-   0.66,
    0.895,
    1.176,
    1.426,
@@ -167,10 +166,10 @@
    0.344,
    0.438,
    0.637,
-   0.823
+   0.823,
+   0.979
   ],
   "p95": [
-   1.483,
    1.719,
    1.999,
    2.25,
@@ -246,54 +245,11 @@
    1.168,
    1.261,
    1.46,
-   1.646
+   1.646,
+   1.802
   ]
  },
  "medido": [
-  [
-   "2026-12-31T05:00:00Z",
-   3.157
-  ],
-  [
-   "2026-12-31T05:08:00Z",
-   3.129
-  ],
-  [
-   "2026-12-31T05:09:00Z",
-   3.13
-  ],
-  [
-   "2026-12-31T05:15:00Z",
-   3.096
-  ],
-  [
-   "2026-12-31T05:19:00Z",
-   3.08
-  ],
-  [
-   "2026-12-31T05:29:00Z",
-   3.038
-  ],
-  [
-   "2026-12-31T05:30:00Z",
-   3.033
-  ],
-  [
-   "2026-12-31T05:38:00Z",
-   3.015
-  ],
-  [
-   "2026-12-31T05:40:00Z",
-   3.01
-  ],
-  [
-   "2026-12-31T05:45:00Z",
-   3.0
-  ],
-  [
-   "2026-12-31T05:49:00Z",
-   2.99
-  ],
   [
    "2026-12-31T05:59:00Z",
    2.953
@@ -1305,6 +1261,46 @@
   [
    "2027-01-01T04:39:00Z",
    1.846
+  ],
+  [
+   "2027-01-01T04:45:00Z",
+   1.865
+  ],
+  [
+   "2027-01-01T04:49:00Z",
+   1.88
+  ],
+  [
+   "2027-01-01T04:59:00Z",
+   1.904
+  ],
+  [
+   "2027-01-01T05:00:00Z",
+   1.906
+  ],
+  [
+   "2027-01-01T05:09:00Z",
+   1.929
+  ],
+  [
+   "2027-01-01T05:15:00Z",
+   1.94
+  ],
+  [
+   "2027-01-01T05:19:00Z",
+   1.95
+  ],
+  [
+   "2027-01-01T05:29:00Z",
+   1.963
+  ],
+  [
+   "2027-01-01T05:30:00Z",
+   1.965
+  ],
+  [
+   "2027-01-01T05:39:00Z",
+   1.973
   ]
  ],
  "shn": {
@@ -1327,13 +1323,6 @@
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
   "dias": [
    {
-    "dia": "jue 31/12",
-    "dir": "Norte",
-    "vel": 6,
-    "raf": 14,
-    "ojo": false
-   },
-   {
     "dia": "vie 01/01",
     "dir": "Este-sudeste",
     "vel": 17,
@@ -1353,13 +1342,20 @@
     "vel": 14,
     "raf": 30,
     "ojo": true
+   },
+   {
+    "dia": "lun 04/01",
+    "dir": "Este-sudeste",
+    "vel": 15,
+    "raf": 33,
+    "ojo": false
    }
   ],
   "ahora": {
    "vel": 6,
-   "raf": 11,
-   "dir": "NNO",
-   "t": "2027-01-01T04:45:00Z"
+   "raf": 9,
+   "dir": "N",
+   "t": "2027-01-01T05:45:00Z"
   }
  },
  "fuentes": [
@@ -1369,14 +1365,14 @@
    "txt": "4 días"
   },
   {
-   "nombre": "SHN, avisos de crecida",
-   "ok": true,
-   "txt": "sin avisos vigentes (RSS del SHN)"
-  },
-  {
    "nombre": "SMN, alertas (feed CAP)",
    "ok": true,
    "txt": "0 alerta(s) para la zona, 80 en el país"
+  },
+  {
+   "nombre": "SHN, avisos de crecida",
+   "ok": true,
+   "txt": "sin avisos vigentes (RSS del SHN)"
   },
   {
    "nombre": "INA, pronóstico San Fernando",
@@ -1386,14 +1382,13 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "264 lecturas en 24 h"
+   "txt": "263 lecturas en 24 h"
   }
  ],
  "suscribir": null,
  "ultimo_aviso": {
   "emitido": "2027-01-01T04:59:20Z",
   "texto": "🟡 Atención: posible crecida en CJNE: pico de ≈3,03 m el sáb 02/01 a las 05:00",
-  "cuerpo": "El pronóstico central supera el umbral de 3,00 m en CJNE: ≈3,03 m el sáb 02/01 a las 05:00.",
-  "tipo": "aviso"
+  "cuerpo": "El pronóstico central supera el umbral de 3,00 m en CJNE: ≈3,03 m el sáb 02/01 a las 05:00."
  }
 }
