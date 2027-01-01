@@ -1,20 +1,17 @@
 {
  "version": 1,
- "leido": "2027-01-01T22:10:32Z",
- "revisado": "2027-01-01T22:10:32Z",
+ "leido": "2027-01-01T23:07:59Z",
+ "revisado": "2027-01-01T23:07:59Z",
  "corrida": "2027-01-01T12:00:00Z",
  "nivel": "warn",
  "motivo": [
   "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata."
  ],
- "info": [
-  "Río medido 4 cm por encima de lo más alto previsto a las 18:29, primera lectura: se confirma o no en 3 horas."
- ],
- "exceso": 42,
+ "info": [],
+ "exceso": 36,
  "serie": {
-  "t0": "2027-01-01T19:00:00Z",
+  "t0": "2027-01-01T20:00:00Z",
   "main": [
-   0.937,
    1.026,
    1.059,
    1.05,
@@ -90,10 +87,10 @@
    1.437,
    1.519,
    1.623,
-   1.674
+   1.674,
+   1.646
   ],
   "p05": [
-   0.506,
    0.594,
    0.628,
    0.619,
@@ -169,10 +166,10 @@
    1.006,
    1.088,
    1.191,
-   1.242
+   1.242,
+   1.215
   ],
   "p95": [
-   1.315,
    1.404,
    1.437,
    1.428,
@@ -248,46 +245,11 @@
    1.815,
    1.897,
    2.0,
-   2.052
+   2.052,
+   2.024
   ]
  },
  "medido": [
-  [
-   "2026-12-31T22:15:00Z",
-   1.141
-  ],
-  [
-   "2026-12-31T22:20:00Z",
-   1.13
-  ],
-  [
-   "2026-12-31T22:29:00Z",
-   1.12
-  ],
-  [
-   "2026-12-31T22:30:00Z",
-   1.118
-  ],
-  [
-   "2026-12-31T22:39:00Z",
-   1.103
-  ],
-  [
-   "2026-12-31T22:45:00Z",
-   1.095
-  ],
-  [
-   "2026-12-31T22:49:00Z",
-   1.09
-  ],
-  [
-   "2026-12-31T22:59:00Z",
-   1.074
-  ],
-  [
-   "2026-12-31T23:00:00Z",
-   1.073
-  ],
   [
    "2026-12-31T23:09:00Z",
    1.062
@@ -1219,6 +1181,50 @@
   [
    "2027-01-01T21:29:00Z",
    1.476
+  ],
+  [
+   "2027-01-01T21:30:00Z",
+   1.474
+  ],
+  [
+   "2027-01-01T21:39:00Z",
+   1.46
+  ],
+  [
+   "2027-01-01T21:45:00Z",
+   1.453
+  ],
+  [
+   "2027-01-01T21:49:00Z",
+   1.45
+  ],
+  [
+   "2027-01-01T21:59:00Z",
+   1.439
+  ],
+  [
+   "2027-01-01T22:00:00Z",
+   1.439
+  ],
+  [
+   "2027-01-01T22:08:00Z",
+   1.434
+  ],
+  [
+   "2027-01-01T22:09:00Z",
+   1.43
+  ],
+  [
+   "2027-01-01T22:15:00Z",
+   1.433
+  ],
+  [
+   "2027-01-01T22:19:00Z",
+   1.43
+  ],
+  [
+   "2027-01-01T22:29:00Z",
+   1.43
   ]
  ],
  "shn": {
@@ -1241,8 +1247,51 @@
   "items": [],
   "n": 102
  },
- "viento": null,
+ "viento": {
+  "fuente": "Open-Meteo (modelo), punto frente a CJNE",
+  "dias": [
+   {
+    "dia": "vie 01/01",
+    "dir": "Este-sudeste",
+    "vel": 16,
+    "raf": 30,
+    "ojo": false
+   },
+   {
+    "dia": "sáb 02/01",
+    "dir": "Este-sudeste",
+    "vel": 18,
+    "raf": 36,
+    "ojo": false
+   },
+   {
+    "dia": "dom 03/01",
+    "dir": "Este-noreste",
+    "vel": 13,
+    "raf": 28,
+    "ojo": false
+   },
+   {
+    "dia": "lun 04/01",
+    "dir": "Este-sudeste",
+    "vel": 15,
+    "raf": 34,
+    "ojo": false
+   }
+  ],
+  "ahora": {
+   "vel": 6,
+   "raf": 11,
+   "dir": "E",
+   "t": "2027-01-01T23:00:00Z"
+  }
+ },
  "fuentes": [
+  {
+   "nombre": "Viento, Open-Meteo",
+   "ok": true,
+   "txt": "4 días"
+  },
   {
    "nombre": "SHN, avisos de crecida",
    "ok": true,
@@ -1256,12 +1305,7 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "242 lecturas en 24 h"
-  },
-  {
-   "nombre": "Viento, Open-Meteo",
-   "ok": false,
-   "txt": "HTTP Error 429: Too Many Requests"
+   "txt": "244 lecturas en 24 h"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
@@ -1273,7 +1317,6 @@
  "ultimo_aviso": {
   "emitido": "2027-01-01T22:10:32Z",
   "texto": "🟡 Aviso de crecida del SHN: ≈2,73 m en CJNE hacia las 06:30 del 02/01/2027; el INA prevé ≈2,98 m el sáb 02/01 05:00",
-  "cuerpo": "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.",
-  "tipo": "aviso"
+  "cuerpo": "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata."
  }
 }
