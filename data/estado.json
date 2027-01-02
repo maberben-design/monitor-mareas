@@ -1,17 +1,16 @@
 {
  "version": 1,
- "leido": "2027-01-02T11:11:28Z",
- "revisado": "2027-01-02T11:11:28Z",
+ "leido": "2027-01-02T12:04:08Z",
+ "revisado": "2027-01-02T12:04:08Z",
  "corrida": "2027-01-01T18:00:00Z",
  "nivel": "ok",
  "motivo": [],
  "info": [],
- "exceso": -2,
+ "exceso": 2,
  "serie": {
-  "t0": "2027-01-02T08:00:00Z",
+  "t0": "2027-01-02T09:00:00Z",
   "main": [
-   2.481,
-   2.317,
+   2.316,
    2.132,
    1.916,
    1.699,
@@ -21,21 +20,21 @@
    1.182,
    1.133,
    1.099,
-   1.087,
+   1.086,
    1.093,
    1.117,
    1.119,
    1.093,
-   1.061,
+   1.06,
    1.061,
    1.134,
    1.278,
    1.473,
-   1.651,
+   1.65,
    1.797,
    1.851,
    1.836,
-   1.778,
+   1.777,
    1.659,
    1.515,
    1.337,
@@ -61,7 +60,7 @@
    1.589,
    1.592,
    1.562,
-   1.499,
+   1.498,
    1.407,
    1.269,
    1.116,
@@ -73,33 +72,33 @@
    1.476,
    1.559,
    1.645,
-   1.678,
+   1.677,
    1.64,
    1.571,
-   1.525,
+   1.524,
    1.538,
    1.647,
-   1.855,
+   1.854,
    2.048,
-   2.168,
+   2.167,
    2.233,
    2.234,
-   2.168,
+   2.167,
    2.05,
-   1.871
+   1.871,
+   1.671
   ],
   "p05": [
-   2.061,
    1.896,
    1.711,
    1.496,
    1.278,
    1.074,
-   0.938,
+   0.937,
    0.842,
    0.761,
    0.712,
-   0.679,
+   0.678,
    0.666,
    0.673,
    0.697,
@@ -137,15 +136,15 @@
    0.824,
    0.977,
    1.098,
-   1.169,
+   1.168,
    1.171,
-   1.142,
+   1.141,
    1.078,
-   0.987,
+   0.986,
    0.849,
    0.696,
-   0.603,
-   0.603,
+   0.602,
+   0.602,
    0.698,
    0.822,
    0.954,
@@ -153,137 +152,102 @@
    1.139,
    1.224,
    1.257,
-   1.22,
+   1.219,
    1.15,
    1.104,
-   1.118,
+   1.117,
    1.226,
    1.434,
-   1.628,
+   1.627,
    1.747,
+   1.812,
    1.813,
-   1.814,
    1.747,
-   1.63,
-   1.451
+   1.629,
+   1.45,
+   1.25
   ],
   "p95": [
-   2.865,
-   2.701,
+   2.7,
    2.516,
    2.3,
-   2.083,
-   1.879,
+   2.082,
+   1.878,
    1.742,
-   1.647,
+   1.646,
    1.566,
    1.517,
    1.483,
-   1.471,
+   1.47,
    1.477,
    1.501,
    1.503,
    1.477,
+   1.444,
    1.445,
-   1.446,
    1.518,
    1.662,
-   1.858,
-   2.035,
+   1.857,
+   2.034,
    2.181,
    2.235,
-   2.221,
-   2.162,
+   2.22,
+   2.161,
    2.043,
    1.899,
    1.721,
    1.538,
    1.387,
    1.306,
-   1.267,
-   1.254,
    1.266,
-   1.291,
+   1.254,
+   1.265,
+   1.29,
    1.297,
    1.325,
    1.35,
    1.339,
    1.302,
    1.254,
-   1.237,
-   1.29,
-   1.447,
+   1.236,
+   1.289,
+   1.446,
    1.628,
-   1.782,
-   1.903,
+   1.781,
+   1.902,
    1.973,
    1.976,
    1.946,
-   1.883,
+   1.882,
    1.791,
    1.653,
    1.5,
    1.407,
    1.407,
    1.502,
-   1.627,
+   1.626,
    1.758,
    1.86,
    1.943,
    2.029,
-   2.062,
+   2.061,
    2.024,
-   1.955,
-   1.909,
+   1.954,
+   1.908,
    1.922,
-   2.031,
-   2.239,
+   2.03,
+   2.238,
    2.432,
-   2.552,
+   2.551,
    2.617,
    2.618,
-   2.552,
+   2.551,
    2.434,
-   2.255
+   2.255,
+   2.055
   ]
  },
  "medido": [
-  [
-   "2027-01-01T11:15:00Z",
-   1.166
-  ],
-  [
-   "2027-01-01T11:19:00Z",
-   1.16
-  ],
-  [
-   "2027-01-01T11:29:00Z",
-   1.139
-  ],
-  [
-   "2027-01-01T11:30:00Z",
-   1.137
-  ],
-  [
-   "2027-01-01T11:39:00Z",
-   1.119
-  ],
-  [
-   "2027-01-01T11:45:00Z",
-   1.108
-  ],
-  [
-   "2027-01-01T11:49:00Z",
-   1.1
-  ],
-  [
-   "2027-01-01T11:59:00Z",
-   1.083
-  ],
-  [
-   "2027-01-01T12:00:00Z",
-   1.08
-  ],
   [
    "2027-01-01T12:08:00Z",
    1.066
@@ -1215,27 +1179,66 @@
   [
    "2027-01-02T10:29:00Z",
    2.005
+  ],
+  [
+   "2027-01-02T10:30:00Z",
+   2.001
+  ],
+  [
+   "2027-01-02T10:39:00Z",
+   1.978
+  ],
+  [
+   "2027-01-02T10:45:00Z",
+   1.962
+  ],
+  [
+   "2027-01-02T10:49:00Z",
+   1.95
+  ],
+  [
+   "2027-01-02T10:57:00Z",
+   1.926
+  ],
+  [
+   "2027-01-02T10:59:00Z",
+   1.92
+  ],
+  [
+   "2027-01-02T11:00:00Z",
+   1.915
+  ],
+  [
+   "2027-01-02T11:09:00Z",
+   1.891
+  ],
+  [
+   "2027-01-02T11:15:00Z",
+   1.875
+  ],
+  [
+   "2027-01-02T11:19:00Z",
+   1.86
+  ],
+  [
+   "2027-01-02T11:29:00Z",
+   1.832
   ]
  ],
  "shn": {
   "estado": "sin",
   "vigente": false,
-  "none": false,
-  "cese": true,
-  "title": "CESE DE AVISO POR CRECIDA Nro. 2 para Río de la Plata, CABA,  Zona Costera Norte y Sur del Conurbano Bonaerense",
-  "desc": "CESE DE AVISO POR CRECIDA Nro. 2 para Río de la Plata, CABA, Zona Costera Norte y Sur del Conurbano Bonaerense 02/01/2027 06:42 HS EL CENTRO DE PREVENCIÓN DE CRECIDAS DEL SERVICIO DE HIDROGRAFÍA NAVAL DEPENDIENTE DEL MINISTERIO DE DEFENSA, INFORMA QUE DEBIDO A CAMBIOS EN LAS CONDICIONES HIDROMETEOROLOGICAS, SE ESTABLECE EL CESE DEL AVISO POR CRECIDA N°2 EMITIDO EL 01/01/2027 A LAS 22:15.- Se registraron las siguientes alturas: Puerto Altura (m) Hora Fecha Puerto La Plata 2.56 01:00 02/01/2027 Puerto De Buenos Aires (Muelle De Pescadores) 2.91 02:00 02/01/2027 San Fernando 2.79 03:00 02/01/2027 Centro de Prevención de Crecidas - Sección Pronóstico Mareológico Email: pronomarea@hidro.gov.ar Tel. (0054 11) 4301-0062 / 4301-0064 / 4301-0066 / 4301-0067 INTs. 4046 y 4028 Más información en https://www.hidro.gob.ar/oceanografia/AACRioPla.asp",
-  "sf": {
-   "h": 2.79,
-   "hora": "03:00",
-   "fecha": "02/01/2027"
-  },
-  "sent": "Sat, 02 Jan 2027 06:42:00 -0300",
+  "none": true,
+  "cese": false,
+  "title": "SHN - Avisos, Alertas y Ceses del Río de la Plata",
+  "desc": "NO HAY NINGÚN AVISO / ALERTA o CESE VIGENTE Más información en https://www.hidro.gob.ar/oceanografia/AACRioPla.asp",
+  "sf": null,
+  "sent": "",
   "src": "RSS del SHN"
  },
  "smn": {
-  "estado": "sin",
-  "items": [],
-  "n": 106
+  "estado": "nd",
+  "items": null
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
@@ -1270,10 +1273,10 @@
    }
   ],
   "ahora": {
-   "vel": 9,
-   "raf": 20,
+   "vel": 8,
+   "raf": 21,
    "dir": "NE",
-   "t": "2027-01-02T11:00:00Z"
+   "t": "2027-01-02T12:00:00Z"
   }
  },
  "fuentes": [
@@ -1285,7 +1288,7 @@
   {
    "nombre": "SHN, avisos de crecida",
    "ok": true,
-   "txt": "cese (RSS del SHN)"
+   "txt": "sin avisos vigentes (RSS del SHN)"
   },
   {
    "nombre": "INA, pronóstico San Fernando",
@@ -1295,12 +1298,12 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "242 lecturas en 24 h"
+   "txt": "244 lecturas en 24 h"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
-   "ok": true,
-   "txt": "0 alerta(s) para la zona, 106 en el país"
+   "ok": false,
+   "txt": "respuesta inesperada (RSS CAP SMN body{ font-family:Arial, Helvetica, sans-serif; background:#f2f2f2; )"
   }
  ],
  "suscribir": null,
