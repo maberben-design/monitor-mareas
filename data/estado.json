@@ -1,7 +1,7 @@
 {
  "version": 1,
- "leido": "2027-01-02T02:48:38Z",
- "revisado": "2027-01-02T02:48:38Z",
+ "leido": "2027-01-02T03:47:06Z",
+ "revisado": "2027-01-02T03:47:06Z",
  "corrida": "2027-01-01T12:00:00Z",
  "nivel": "warn",
  "motivo": [
@@ -10,9 +10,8 @@
  "info": [],
  "exceso": 31,
  "serie": {
-  "t0": "2027-01-01T23:00:00Z",
+  "t0": "2027-01-02T00:00:00Z",
   "main": [
-   1.103,
    1.251,
    1.501,
    1.769,
@@ -88,10 +87,10 @@
    1.649,
    1.6,
    1.554,
-   1.549
+   1.549,
+   1.627
   ],
   "p05": [
-   0.675,
    0.824,
    1.074,
    1.342,
@@ -167,10 +166,10 @@
    1.221,
    1.172,
    1.127,
-   1.121
+   1.121,
+   1.2
   ],
   "p95": [
-   1.486,
    1.634,
    1.884,
    2.152,
@@ -246,42 +245,11 @@
    2.032,
    1.983,
    1.937,
-   1.932
+   1.932,
+   2.01
   ]
  },
  "medido": [
-  [
-   "2027-01-01T02:49:00Z",
-   1.29
-  ],
-  [
-   "2027-01-01T02:59:00Z",
-   1.374
-  ],
-  [
-   "2027-01-01T03:00:00Z",
-   1.382
-  ],
-  [
-   "2027-01-01T03:08:00Z",
-   1.444
-  ],
-  [
-   "2027-01-01T03:09:00Z",
-   1.45
-  ],
-  [
-   "2027-01-01T03:15:00Z",
-   1.492
-  ],
-  [
-   "2027-01-01T03:30:00Z",
-   1.582
-  ],
-  [
-   "2027-01-01T03:45:00Z",
-   1.657
-  ],
   [
    "2027-01-01T03:59:00Z",
    1.716
@@ -1253,6 +1221,30 @@
   [
    "2027-01-02T02:29:00Z",
    2.201
+  ],
+  [
+   "2027-01-02T02:30:00Z",
+   2.206
+  ],
+  [
+   "2027-01-02T02:39:00Z",
+   2.247
+  ],
+  [
+   "2027-01-02T02:40:00Z",
+   2.25
+  ],
+  [
+   "2027-01-02T02:45:00Z",
+   2.273
+  ],
+  [
+   "2027-01-02T02:49:00Z",
+   2.29
+  ],
+  [
+   "2027-01-02T02:59:00Z",
+   2.33
   ]
  ],
  "shn": {
@@ -1273,7 +1265,7 @@
  "smn": {
   "estado": "sin",
   "items": [],
-  "n": 100
+  "n": 99
  },
  "viento": {
   "fuente": "Open-Meteo (modelo), punto frente a CJNE",
@@ -1309,9 +1301,9 @@
   ],
   "ahora": {
    "vel": 14,
-   "raf": 28,
+   "raf": 26,
    "dir": "E",
-   "t": "2027-01-02T02:45:00Z"
+   "t": "2027-01-02T03:45:00Z"
   }
  },
  "fuentes": [
@@ -1333,19 +1325,18 @@
   {
    "nombre": "INA, altura medida San Fernando",
    "ok": true,
-   "txt": "251 lecturas en 24 h"
+   "txt": "249 lecturas en 24 h"
   },
   {
    "nombre": "SMN, alertas (feed CAP)",
    "ok": true,
-   "txt": "0 alerta(s) para la zona, 100 en el país"
+   "txt": "0 alerta(s) para la zona, 99 en el país"
   }
  ],
  "suscribir": null,
  "ultimo_aviso": {
   "emitido": "2027-01-02T02:48:38Z",
   "texto": "🟡 Actualización: ahora ≈2,67 m en CJNE, 31 cm por encima de lo previsto",
-  "cuerpo": "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata.",
-  "tipo": "actualizacion"
+  "cuerpo": "Hidrografía Naval (SHN) tiene un aviso o alerta de crecida vigente para el Río de la Plata."
  }
 }
